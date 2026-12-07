@@ -2,7 +2,7 @@
 
 个人内容沉淀站。内容存 GitHub，VitePress 构建，GitHub Pages 托管，**任何智能体都能通过 API 直接发文章**。
 
-线上地址：https://1544931328-netizen.github.io/my-blog/
+线上地址：**https://ballonecuan.com**（备用：https://1544931328-netizen.github.io/my-blog/）
 
 ## 本地跑起来
 
@@ -69,4 +69,4 @@ git add -A && git commit -m "新增文章" && git push
 
 `.github/workflows/deploy.yml`：Node 22 → `npm ci` → `npm run build` → 发布到 GitHub Pages。
 
-绑定独立域名后，把 workflow 里的 `BLOG_BASE` 从 `/my-blog/` 改成 `/`，并在仓库 Settings → Pages 里填 Custom domain。
+自定义域名 `ballonecuan.com` 已绑定：仓库 Settings → Pages 里 Custom domain = `ballonecuan.com`，workflow 里 `BLOG_BASE` 为 `/`。DNS 在阿里云云解析：4 条 A 记录（`@`）指向 185.199.108~111.153，`www` CNAME 指向 `1544931328-netizen.github.io`。
