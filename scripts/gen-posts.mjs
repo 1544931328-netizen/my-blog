@@ -37,13 +37,17 @@ ${y.posts.map((p) => renderPostItem(p, BASE)).join('\n')}
   .join('\n\n')
 
 const archiveMd = `---
-title: 全部文章
+title: 观澜亭
 outline: false
 sidebar: false
+prev: false
+next: false
 ---
 
 <div class="archive-head">
-  <p>共 <strong>${posts.length}</strong> 篇文章，按时间倒序排列。也可以直接按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 全文搜索。</p>
+  <h1 class="module-title">观澜亭</h1>
+  <p class="module-lead">长文与随笔</p>
+  <p>共 <strong>${posts.length}</strong> 篇，按时间倒序。也可以按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 全文搜索。</p>
 </div>
 
 ${archiveSections || '<p>还没有文章，发布第一篇吧。</p>'}
@@ -62,7 +66,12 @@ const tagsIndexMd = `---
 title: 标签
 outline: false
 sidebar: false
+prev: false
+next: false
 ---
+
+<h1 class="module-title">标签</h1>
+<p class="module-lead">按主题翻</p>
 
 <div class="tag-cloud">
 ${tagCloud || '<p>还没有标签。</p>'}
@@ -79,10 +88,15 @@ for (const t of tags) {
 title: ${yamlStr('标签：' + t.tag)}
 outline: false
 sidebar: false
+prev: false
+next: false
 ---
 
+<h1 class="module-title">标签 · ${escapeHtml(t.tag)}</h1>
+<p class="module-lead">同类文章</p>
+
 <div class="archive-head">
-  <p>标签「<strong>${escapeHtml(t.tag)}</strong>」下共 ${t.posts.length} 篇，<a href="${BASE}tags/">返回全部标签</a>。</p>
+  <p>共 ${t.posts.length} 篇，<a href="${BASE}tags/">返回全部标签</a>。</p>
 </div>
 
 <div class="post-list">

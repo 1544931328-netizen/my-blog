@@ -290,8 +290,15 @@ body::before {
 }
 
 .vp-doc .header-anchor {
-  color: var(--ink-3);
-  opacity: 0.5;
+  color: var(--zhu);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.vp-doc h1:hover .header-anchor,
+.vp-doc h2:hover .header-anchor,
+.vp-doc h3:hover .header-anchor {
+  opacity: 0.42;
 }
 
 .vp-doc blockquote {
@@ -560,6 +567,16 @@ body::before {
 
 
 
+.yuan-num {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  opacity: 0.75;
+}
+
 .yuan-num:empty {
   display: none;
 }
@@ -653,10 +670,19 @@ body::before {
    模块页
    ========================================================================== */
 
+.module-title {
+  margin: 8px 0 14px;
+  font-family: var(--serif, "Songti SC", "Noto Serif SC", serif);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+}
+
 .module-lead {
-  margin: 0 0 44px;
-  font-size: 13px;
-  letter-spacing: 0.24em;
+  margin: 0 0 52px;
+  font-size: 12.5px;
+  letter-spacing: 0.26em;
   color: var(--ink-3);
 }
 
@@ -961,4 +987,101 @@ body::before {
     flex-direction: column;
     gap: 6px;
   }
+}
+/* ---------- 观澜亭 · 归档与标签 ---------- */
+.archive-head { margin-bottom: 24px; }
+.archive-head .module-title { margin-top: 0; }
+.archive-head p { font-size: 12.5px; letter-spacing: 0.1em; color: var(--ink-3); }
+
+.year-title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 58px 0 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: var(--ink);
+}
+
+.year-count { font-size: 11px; letter-spacing: 0.1em; color: var(--ink-3); }
+
+.post-item { padding: 26px 0; border-bottom: 1px solid var(--line-soft); }
+
+.post-item-title {
+  display: inline-block;
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.35s var(--ease);
+}
+
+.post-item-title:hover { color: var(--zhu); }
+
+.post-item-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.post-tag {
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+
+.post-item-summary {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--ink-body);
+}
+
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+
+.tag-pill {
+  padding: 7px 15px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--ink-body);
+  text-decoration: none;
+  transition: border-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+.tag-pill:hover { border-color: var(--zhu); color: var(--zhu); }
+
+.tag-count { margin-left: 8px; font-size: 10.5px; color: var(--ink-3); }
+
+/* ---------- 小屏兜底 ---------- */
+@media (max-width: 720px) {
+  html,
+  body { overflow-x: hidden; }
+
+  .home { max-width: 100%; padding: 0 18px 84px; }
+  .home-hero { padding: 76px 0 62px; }
+  .home-title { font-size: 34px; letter-spacing: 0.14em; }
+  .home-desc { max-width: 100%; font-size: 13.5px; }
+  .home-section { margin-top: 82px; }
+  .home-label { margin-bottom: 16px; }
+  .yuan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .yuan-name { font-size: 16px; letter-spacing: 0.14em; }
+  .module-title { font-size: 27px; }
+}
+
+.post-item:last-child { border-bottom: none; }
+
+.ml-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }

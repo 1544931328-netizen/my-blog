@@ -38,6 +38,8 @@ aside: false
 import items from '../../data/${m.data}.json'
 </script>
 
+<h1 class="module-title">${m.name}</h1>
+
 <p class="module-lead">${m.subtitle}</p>
 
 <ModuleList kind="${m.kind}" :items="items" hint=${JSON.stringify(HINTS[m.data] || '')} />
