@@ -15,6 +15,9 @@ const tagsDir = path.join(docsDir, 'tags')
 const site = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf-8'))
 const yamlStr = (s) => JSON.stringify(String(s))
 
+// 部署在子路径时（如 GitHub Pages 的 /my-blog/）通过 BLOG_BASE 指定，默认根路径
+const BASE = (process.env.BLOG_BASE || '/').replace(/\/+$/, '/')
+
 const posts = readPosts(postsDir).filter((p) => !p.draft)
 const years = groupByYear(posts)
 const tags = collectTags(posts)
@@ -41,10 +44,10 @@ hero:
 <div class="home-section">
   <div class="home-section-head">
     <span class="home-section-title">最新文章</span>
-    <a class="home-section-more" href="/posts/">全部 ${posts.length} 篇 →</a>
+    <a class="home-section-more" href="${BASE}posts/">全部 ${posts.length} 篇 →</a>
   </div>
   <div class="post-list">
-${latest.map(renderPostItem).join('\n')}
+${latest.map((p) => renderPostItem(p, BASE)).join('\n')}
   </div>
 </div>
 `
@@ -55,7 +58,7 @@ const archiveSections = years
   .map(
     (y) => `<h2 class="year-title" id="y${y.year}">${y.year} 年<span class="year-count">${y.posts.length} 篇</span></h2>
 <div class="post-list">
-${y.posts.map(renderPostItem).join('\n')}
+${y.posts.map((p) => renderPostItem(p, BASE)).join('\n')}
 </div>`
   )
   .join('\n\n')
@@ -78,7 +81,7 @@ fs.writeFileSync(path.join(postsDir, 'index.md'), archiveMd, 'utf-8')
 const tagCloud = tags
   .map(
     (t) =>
-      `<a class="tag-pill" href="/tags/${encodeURI(t.slug)}">${escapeHtml(t.tag)}<span class="tag-count">${t.posts.length}</span></a>`
+      `<a class="tag-pill" href="${BASE}tags/${encodeURI(t.slug)}">${escapeHtml(t.tag)}<span class="tag-count">${t.posts.length}</span></a>`
   )
   .join('\n')
 
@@ -106,11 +109,11 @@ sidebar: false
 ---
 
 <div class="archive-head">
-  <p>标签「<strong>${escapeHtml(t.tag)}</strong>」下共 ${t.posts.length} 篇，<a href="/tags/">返回全部标签</a>。</p>
+  <p>标签「<strong>${escapeHtml(t.tag)}</strong>」下共 ${t.posts.length} 篇，<a href="${BASE}tags/">返回全部标签</a>。</p>
 </div>
 
 <div class="post-list">
-${t.posts.map(renderPostItem).join('\n')}
+${t.posts.map((p) => renderPostItem(p, BASE)).join('\n')}
 </div>
 `
   fs.writeFileSync(path.join(tagsDir, fileName), md, 'utf-8')

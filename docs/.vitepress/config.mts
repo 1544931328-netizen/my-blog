@@ -9,6 +9,9 @@ const site = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'ut
 const posts = readPosts(path.join(root, 'docs/posts')).filter((p) => !p.draft)
 const years = groupByYear(posts)
 
+// 部署在子路径时（如 GitHub Pages 的 /my-blog/）通过 BLOG_BASE 指定，默认根路径
+const base = (process.env.BLOG_BASE || '/').replace(/\/*$/, '/')
+
 const sidebar = [
   {
     text: '浏览',
@@ -36,9 +39,10 @@ export default defineConfig({
   lang: site.lang || 'zh-CN',
   title: site.title,
   description: site.description,
+  base,
   cleanUrls: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
     ['meta', { name: 'author', content: site.author || '' }],
     ['meta', { name: 'theme-color', content: '#3a5a8c' }]
   ],

@@ -122,13 +122,13 @@ export function escapeHtml(str) {
     .replace(/"/g, '&quot;')
 }
 
-/** 渲染一条文章卡片 */
-export function renderPostItem(p) {
+/** 渲染一条文章卡片；base 用于 GitHub Pages 子路径部署 */
+export function renderPostItem(p, base = '/') {
   const tags = p.tags
     .map((t) => `<span class="post-tag">${escapeHtml(t)}</span>`)
     .join('')
   return `<div class="post-item">
-  <a class="post-item-title" href="${p.link}">${escapeHtml(p.title)}</a>
+  <a class="post-item-title" href="${base}${p.link.replace(/^\//, '')}">${escapeHtml(p.title)}</a>
   <div class="post-item-meta"><time>${p.date}</time>${tags}</div>
   <p class="post-item-summary">${escapeHtml(p.summary)}</p>
 </div>`
