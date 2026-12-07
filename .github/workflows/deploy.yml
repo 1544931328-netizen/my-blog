@@ -18,9 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # 仓库名 my-blog → 站点发布在 https://<用户名>.github.io/my-blog/
-      # 绑定独立域名后，把这里改成 / 即可
-      BLOG_BASE: /my-blog/
+      # 已绑定独立域名 ballonecuan.com → 站点根路径直接发布
+      BLOG_BASE: /
     steps:
       - name: Checkout
         uses: actions/checkout@v4
