@@ -24,34 +24,7 @@ const tags = collectTags(posts)
 
 fs.mkdirSync(tagsDir, { recursive: true })
 
-// ---------- 首页 ----------
-const latest = posts.slice(0, 8)
-const homeMd = `---
-layout: home
-hero:
-  name: ${yamlStr(site.title)}
-  text: ${yamlStr(site.tagline)}
-  tagline: ${yamlStr(site.description)}
-  actions:
-    - theme: brand
-      text: 全部文章
-      link: /posts/
-    - theme: alt
-      text: 关于我
-      link: /about
----
-
-<div class="home-section">
-  <div class="home-section-head">
-    <span class="home-section-title">最新文章</span>
-    <a class="home-section-more" href="${BASE}posts/">全部 ${posts.length} 篇 →</a>
-  </div>
-  <div class="post-list">
-${latest.map((p) => renderPostItem(p, BASE)).join('\n')}
-  </div>
-</div>
-`
-fs.writeFileSync(path.join(docsDir, 'index.md'), homeMd, 'utf-8')
+// ---------- 首页由 gen-home.mjs 生成 ----------
 
 // ---------- 归档页 ----------
 const archiveSections = years

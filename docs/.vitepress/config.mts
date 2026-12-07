@@ -12,26 +12,22 @@ const years = groupByYear(posts)
 // 部署在子路径时（如 GitHub Pages 的 /my-blog/）通过 BLOG_BASE 指定，默认根路径
 const base = (process.env.BLOG_BASE || '/').replace(/\/*$/, '/')
 
+const modules = JSON.parse(fs.readFileSync(path.join(root, 'data/modules.json'), 'utf-8'))
+const groups = [...new Set(modules.map((m) => m.group))]
+const moduleSection = (g) => modules.filter((m) => m.group === g).map((m) => ({ text: m.name, link: m.route }))
+
 const sidebar = [
+  ...groups.map((g) => ({ text: g, items: moduleSection(g) })),
   {
-    text: '浏览',
+    text: '编年',
     items: [
       { text: '全部文章', link: '/posts/' },
-      { text: '标签', link: '/tags/' },
-      { text: '相册', link: '/photos/' },
-      { text: '视频', link: '/videos/' },
-      { text: '分享', link: '/shares/' },
-      { text: '推荐', link: '/products/' }
+      { text: '标签', link: '/tags/' }
     ]
   },
-  ...years.map((y, i) => ({
-    text: `${y.year} 年`,
-    collapsed: i > 1,
-    items: y.posts.map((p) => ({ text: p.title, link: p.link }))
-  })),
   {
     text: '关于',
-    items: [{ text: '关于我', link: '/about' }]
+    items: [{ text: '其人', link: '/about' }]
   }
 ]
 
@@ -45,10 +41,12 @@ export default defineConfig({
   description: site.description,
   base,
   cleanUrls: true,
+  // 宣纸质感是这套设计的底子，默认固定浅色（需要深色时把下面一行去掉即可恢复切换）
+  appearance: false,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
     ['meta', { name: 'author', content: site.author || '' }],
-    ['meta', { name: 'theme-color', content: '#3B2A20' }]
+    ['meta', { name: 'theme-color', content: '#FAF7F1' }]
   ],
   markdown: {
     lineNumbers: true,
@@ -62,12 +60,9 @@ export default defineConfig({
     logo: '/favicon.svg',
     nav: [
       { text: '首页', link: '/' },
-      { text: '文章', link: '/posts/' },
-      { text: '相册', link: '/photos/' },
-      { text: '视频', link: '/videos/' },
-      { text: '分享', link: '/shares/' },
-      { text: '推荐', link: '/products/' },
-      { text: '关于', link: '/about' }
+      { text: '园图', link: '/#yuan' },
+      { text: '观澜亭', link: '/posts/' },
+      { text: '其人', link: '/about' }
     ],
     sidebar,
     outline: { level: [2, 3], label: '本页目录' },
@@ -78,7 +73,7 @@ export default defineConfig({
     lightModeSwitchTitle: '切换到浅色模式',
     darkModeSwitchTitle: '切换到深色模式',
     lastUpdated: {
-      text: '最后更新',
+      text: '订于',
       formatOptions: { dateStyle: 'short', timeStyle: 'short' }
     },
     search: {
@@ -100,8 +95,8 @@ export default defineConfig({
     },
     socialLinks,
     footer: {
-      message: `© ${new Date().getFullYear()} ${site.author || site.title}${site.email ? ' · ' + site.email : ''}`,
-      copyright: `${site.title} · 由 VitePress 构建 · 内容存于 GitHub`
+      message: `© ${new Date().getFullYear()} ${site.author || site.title}`,
+      copyright: `${site.title} · 微信同号 ${site.phone || ''}`
     }
   }
 })

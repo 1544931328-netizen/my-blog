@@ -1,0 +1,12 @@
+[
+  { "key": "posts", "name": "观澜亭", "subtitle": "长文与随笔", "group": "文", "kind": "posts", "route": "/posts/" },
+  { "key": "novels", "name": "曲院回廊", "subtitle": "小说与连载", "group": "文", "kind": "list", "data": "novels", "route": "/novels/" },
+  { "key": "notes", "name": "养心阁", "subtitle": "心得与随手记", "group": "文", "kind": "list", "data": "notes", "route": "/notes/" },
+  { "key": "photography", "name": "留影轩", "subtitle": "摄影作品", "group": "影", "kind": "gallery", "data": "photography", "route": "/photography/" },
+  { "key": "gallery", "name": "拾光池", "subtitle": "日常影像", "group": "影", "kind": "gallery", "data": "gallery", "route": "/gallery/" },
+  { "key": "videos", "name": "观戏台", "subtitle": "视频", "group": "影", "kind": "media", "data": "videos", "route": "/videos/" },
+  { "key": "music", "name": "听松小榭", "subtitle": "歌单与声音", "group": "声", "kind": "media", "data": "music", "route": "/music/" },
+  { "key": "places", "name": "游踪亭", "subtitle": "打卡点", "group": "游", "kind": "grid", "data": "places", "route": "/places/" },
+  { "key": "objects", "name": "格物斋", "subtitle": "器物与产品", "group": "物", "kind": "grid", "data": "objects", "route": "/objects/" },
+  { "key": "games", "name": "讲武堂", "subtitle": "游戏", "group": "戏", "kind": "grid", "data": "games", "route": "/games/" }
+]
