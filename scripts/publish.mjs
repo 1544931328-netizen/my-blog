@@ -9,6 +9,8 @@
  *   echo "# 标题" | node scripts/publish.mjs --stdin   从标准输入读取内容
  *   node scripts/publish.mjs --list                   列出线上已有文章
  *   node scripts/publish.mjs --delete --slug my-post  删除一篇文章
+ *   node scripts/publish.mjs --image 照片.jpg         上传图片到 docs/public/photos/
+ *   node scripts/publish.mjs --image 照片.jpg --name 西湖.jpg --update
  *   node scripts/publish.mjs --check                  检查 Token 与仓库是否可用
  *
  * 配置来源：环境变量或项目根目录 .env
@@ -210,6 +212,54 @@ async function publish() {
   console.log(`  线上地址（构建约 30-60 秒后生效）：/posts/${slug}`)
 }
 
+async function publishImage() {
+  requireConfig()
+  const src = opt('image')
+  if (!src) die('请用 --image <图片路径> 指定要上传的文件')
+  const abs = path.resolve(src)
+  if (!fs.existsSync(abs)) die(`找不到文件：${abs}`)
+
+  const buf = fs.readFileSync(abs)
+  const maxMB = 20
+  if (buf.length > maxMB * 1024 * 1024) die(`图片超过 ${maxMB}MB，请先压缩`)
+
+  const rawName = opt('name') || path.basename(abs)
+  const ext = (path.extname(rawName) || '.jpg').toLowerCase()
+  const stem = path
+    .basename(rawName, path.extname(rawName))
+    .replace(/[^\w\u4e00-\u9fa5.-]+/g, '-')
+    .replace(/^-|-$/g, '')
+  const fileName = `${stem}${ext}`
+  const filePath = `docs/public/photos/${fileName}`
+  const sha = await getFileSha(filePath)
+
+  if (sha && !flags.has('--update')) {
+    die(`线上已存在 ${filePath}\n  如需覆盖请加 --update，或换一个 --name`)
+  }
+
+  const body = {
+    message: `${sha ? '更新' : '新增'}图片：${fileName}`,
+    content: buf.toString('base64'),
+    branch: BRANCH
+  }
+  if (sha) body.sha = sha
+
+  const r = await gh('PUT', `/repos/${REPO}/contents/${encodeURIComponent(filePath).replace(/%2F/g, '/')}`, body)
+  if (!r.ok) {
+    if (r.status === 401) die('Token 无效或已过期')
+    if (r.status === 403) die('Token 权限不足，需要 repo（或 public_repo）权限')
+    die(`上传失败：HTTP ${r.status} ${JSON.stringify(r.data)}`)
+  }
+
+  const urlPath = `/photos/${fileName}`
+  console.log(`✔ ${sha ? '已更新' : '已上传'}：${filePath}`)
+  console.log(`  线上地址（构建后生效）：https://ballonecuan.com${urlPath}`)
+  console.log(`\n  把这条加进 data/photos.json 即可出现在相册：`)
+  console.log(
+    `  { "file": "${urlPath}", "title": "", "date": "${today()}", "place": "", "note": "" }`
+  )
+}
+
 async function remove() {
   requireConfig()
   const slug = opt('slug')
@@ -232,6 +282,8 @@ const main = flags.has('--check')
     ? list
     : flags.has('--delete')
       ? remove
-      : publish
+      : flags.has('--image')
+        ? publishImage
+        : publish
 
 main().catch((e) => die(e?.message || String(e)))

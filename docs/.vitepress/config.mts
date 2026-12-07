@@ -17,7 +17,11 @@ const sidebar = [
     text: '浏览',
     items: [
       { text: '全部文章', link: '/posts/' },
-      { text: '标签', link: '/tags/' }
+      { text: '标签', link: '/tags/' },
+      { text: '相册', link: '/photos/' },
+      { text: '视频', link: '/videos/' },
+      { text: '分享', link: '/shares/' },
+      { text: '推荐', link: '/products/' }
     ]
   },
   ...years.map((y, i) => ({
@@ -50,12 +54,19 @@ export default defineConfig({
     lineNumbers: true,
     image: { lazyLoading: true }
   },
+  // 页面会直接 import 仓库根目录 data/*.json，dev server 需要放行上一级目录
+  vite: {
+    server: { fs: { allow: ['..'] } }
+  },
   themeConfig: {
     logo: '/favicon.svg',
     nav: [
       { text: '首页', link: '/' },
       { text: '文章', link: '/posts/' },
-      { text: '标签', link: '/tags/' },
+      { text: '相册', link: '/photos/' },
+      { text: '视频', link: '/videos/' },
+      { text: '分享', link: '/shares/' },
+      { text: '推荐', link: '/products/' },
       { text: '关于', link: '/about' }
     ],
     sidebar,
