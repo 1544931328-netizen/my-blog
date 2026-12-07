@@ -4,6 +4,8 @@ description: 视频随手记
 aside: false
 ---
 
+# 视频
+
 <script setup>
 import videos from '../../data/videos.json'
 

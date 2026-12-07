@@ -4,6 +4,8 @@ description: 照片墙
 aside: false
 ---
 
+# 相册
+
 <script setup>
 import photos from '../../data/photos.json'
 
@@ -11,7 +13,6 @@ const list = [...photos].sort((a, b) => String(b.date || '').localeCompare(Strin
 </script>
 
 <p class="module-lead">随手拍下的、值得留下的。点开看大图。</p>
-
 <div v-if="!list.length" class="module-empty">
   <p class="module-empty-title">还没有照片</p>
   <p>把图片放进 <code>docs/public/photos/</code>，然后在 <code>data/photos.json</code> 里加一条记录，页面会自动出现。</p>

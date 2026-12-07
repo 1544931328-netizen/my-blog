@@ -4,6 +4,8 @@ description: 短想法、链接和随手记
 aside: false
 ---
 
+# 分享
+
 <script setup>
 import shares from '../../data/shares.json'
 

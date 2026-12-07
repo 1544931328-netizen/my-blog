@@ -2,7 +2,7 @@
 title: 这个博客是怎么搭起来的
 date: 2026-12-07
 tags: [建站, VitePress, 自动化]
-summary: 记录这套静态博客的完整结构：内容存 GitHub、VitePress 构建、Vercel 托管、智能体通过 API 直接发文。
+summary: 内容存 GitHub、VitePress 构建、GitHub Pages 托管在 ballonecuan.com，智能体通过 API 直接发文。
 ---
 
 ## 一句话架构
@@ -10,7 +10,7 @@ summary: 记录这套静态博客的完整结构：内容存 GitHub、VitePress 
 写作就是往仓库里丢一个 Markdown 文件，剩下的全部自动完成：
 
 ```
-写 Markdown → 存进 GitHub 仓库 → Vercel 自动构建 → 几十秒后线上更新
+写 Markdown → 存进 GitHub 仓库 → GitHub Actions 自动构建 → 几十秒后线上更新
 ```
 
 中间没有后台、没有数据库、没有服务器要维护。
@@ -25,15 +25,15 @@ summary: 记录这套静态博客的完整结构：内容存 GitHub、VitePress 
 
 VitePress 负责把 Markdown 变成网页：生成文章列表、归档页、标签页、侧边栏、全文搜索索引。构建脚本会扫描所有文章的 frontmatter，所以只要你按格式写，导航和归档会自动更新，不用手动维护任何列表。
 
-**第三层：托管层（Vercel）**
+**第三层：托管层（GitHub Pages）**
 
-Vercel 监听仓库变化，每次提交就自动重新构建并发布，自带 HTTPS 证书和全球 CDN。免费额度对个人博客来说非常宽裕。
+GitHub Actions 监听仓库变化，每次提交就重新构建并发布到 GitHub Pages，绑定自己的域名，HTTPS 证书由 GitHub 自动签发。免费、不用备案、不用管服务器。
 
 ## 智能体怎么发文
 
 这是这套方案最关键的设计：不需要自建后端接口，直接用 GitHub 官方的 Contents API。
 
-智能体拿着一个有 `repo` 权限的 Token，向仓库的指定路径 PUT 一个文件，内容是 Base64 编码的 Markdown。GitHub 收到就是一个普通提交，Vercel 感知到变化就会重新构建。
+智能体拿着一个有 `repo` 权限的 Token，向仓库的指定路径 PUT 一个文件，内容是 Base64 编码的 Markdown。GitHub 收到就是一个普通提交，GitHub Actions 感知到提交就会重新构建。
 
 于是任何能发 HTTP 请求的智能体都能发布文章，语言、框架都无所谓。
 

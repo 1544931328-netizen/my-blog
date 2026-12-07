@@ -4,6 +4,8 @@ description: 用过觉得值得的东西
 aside: false
 ---
 
+# 推荐
+
 <script setup>
 import products from '../../data/products.json'
 
