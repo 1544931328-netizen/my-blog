@@ -450,7 +450,7 @@ body::before {
 
 .home-hero {
   text-align: center;
-  padding: 132px 0 108px;
+  padding: 118px 0 78px;
 }
 
 .home-hero::before {
@@ -509,7 +509,7 @@ body::before {
 }
 
 .home-section {
-  margin-top: 128px;
+  margin-top: 104px;
 }
 
 .home-label {
