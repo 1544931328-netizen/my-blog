@@ -5,6 +5,8 @@ tags: [建站, VitePress, 自动化]
 summary: 内容存 GitHub、VitePress 构建、GitHub Pages 托管在 ballonecuan.com，智能体通过接口直接发文。
 ---
 
+# 这个博客是怎么搭起来的
+
 ## 起因
 
 想有个地方放东西：照片、几段文字、几首反复听的歌，还有几件用旧了才知道好的器物。不要社交平台的框，也不要每年续费的模板站。
