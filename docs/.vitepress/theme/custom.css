@@ -1085,3 +1085,50 @@ body::before {
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+
+/* ---------- 留言 ---------- */
+.comments {
+  margin-top: 92px;
+  padding-top: 44px;
+  border-top: 1px solid var(--line);
+}
+
+.comments-label {
+  position: relative;
+  padding-top: 18px;
+  margin-bottom: 30px;
+  font-size: 13px;
+  letter-spacing: 0.26em;
+  color: var(--ink-3);
+}
+
+.comments-label::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 1px;
+  background: var(--zhu);
+}
+
+/* ---------- 听松小榭 · 本地音频 ---------- */
+.ml-sound {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ml-sound-player {
+  width: 100%;
+  height: 38px;
+  filter: grayscale(1) sepia(0.08);
+}
+
+.comments-quiet {
+  margin: 0;
+  padding: 26px 0;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}

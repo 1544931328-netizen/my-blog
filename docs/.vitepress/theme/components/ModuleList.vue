@@ -18,6 +18,7 @@ const mediaSrc = (v) => {
 }
 
 const isMusic = (v) => v.type === 'netease'
+const isAudio = (v) => v.type === 'audio' || /\.(mp3|wav|m4a|ogg|flac)$/i.test(v.src || '')
 
 const titleOf = (it) => it.title || it.name || (it.text ? it.text.slice(0, 24) : '无题')
 </script>
@@ -70,6 +71,9 @@ const titleOf = (it) => it.title || it.name || (it.text ? it.text.slice(0, 24) :
       <article v-for="(v, i) in rows()" :key="i" class="ml-media-item">
         <div v-if="isMusic(v)" class="ml-audio">
           <iframe :src="mediaSrc(v)" frameborder="0" allow="autoplay" loading="lazy"></iframe>
+        </div>
+        <div v-else-if="isAudio(v)" class="ml-sound">
+          <audio :src="mediaSrc(v)" controls preload="metadata" class="ml-sound-player"></audio>
         </div>
         <div v-else class="ml-frame">
           <video v-if="v.type === 'local'" :src="mediaSrc(v)" :poster="v.poster || undefined" controls preload="metadata"></video>

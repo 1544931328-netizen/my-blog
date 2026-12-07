@@ -27,7 +27,10 @@ const sidebar = [
   },
   {
     text: '关于',
-    items: [{ text: '其人', link: '/about' }]
+    items: [
+      { text: '其人', link: '/about' },
+      { text: '订阅', link: '/subscribe' }
+    ]
   }
 ]
 
@@ -74,6 +77,7 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '园图', link: '/#yuan' },
       { text: '观澜亭', link: '/posts/' },
+      { text: '订阅', link: '/subscribe' },
       { text: '其人', link: '/about' }
     ],
     sidebar,
