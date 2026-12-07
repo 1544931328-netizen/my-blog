@@ -23,6 +23,8 @@
 
 所有内容以 Markdown 和 JSON 存在 GitHub 仓库里，随时可导出、可迁移，不怕平台关停。站点由 VitePress 构建，托管在 GitHub Pages，域名 `ballonecuan.com`。我本人或智能体都能通过接口直接发布。
 
+不想常来，也可以订阅：[RSS](/feed.xml)
+
 ## 联系
 
 - 微信同号：13858561202

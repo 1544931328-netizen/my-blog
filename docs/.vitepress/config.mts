@@ -45,9 +45,21 @@ export default defineConfig({
   appearance: false,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    [
+      'link',
+      {
+        rel: 'alternate',
+        type: 'application/rss+xml',
+        title: site.title || '订阅',
+        href: `${base}feed.xml`
+      }
+    ],
     ['meta', { name: 'author', content: site.author || '' }],
     ['meta', { name: 'theme-color', content: '#FAF7F1' }]
   ],
+  sitemap: {
+    hostname: (site.url || 'https://ballonecuan.com').replace(/\/+$/, '')
+  },
   markdown: {
     lineNumbers: true,
     image: { lazyLoading: true }

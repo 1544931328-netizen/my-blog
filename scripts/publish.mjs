@@ -212,16 +212,31 @@ async function publish() {
   console.log(`  线上地址（构建约 30-60 秒后生效）：/posts/${slug}`)
 }
 
+async function compress(buffer, ext) {
+  if (flags.has('--raw')) return { buffer, note: '原图直传（--raw）' }
+  if (ext === '.gif') return { buffer, note: 'GIF 不压缩' }
+  let sharp
+  try {
+    sharp = (await import('sharp')).default
+  } catch {
+    return { buffer, note: '未安装 sharp，原图直传' }
+  }
+  const MAX_W = 1600
+  let img = sharp(buffer).rotate()
+  const meta = await img.metadata()
+  if (meta.width && meta.width > MAX_W) img = img.resize({ width: MAX_W })
+  if (ext === '.png') img = img.png({ quality: 82, compressionLevel: 9, palette: true })
+  else img = img.jpeg({ quality: 82, mozjpeg: true })
+  const out = await img.toBuffer()
+  return { buffer: out, note: `${meta.width}px → ${Math.min(meta.width || MAX_W, MAX_W)}px` }
+}
+
 async function publishImage() {
   requireConfig()
   const src = opt('image')
   if (!src) die('请用 --image <图片路径> 指定要上传的文件')
   const abs = path.resolve(src)
   if (!fs.existsSync(abs)) die(`找不到文件：${abs}`)
-
-  const buf = fs.readFileSync(abs)
-  const maxMB = 20
-  if (buf.length > maxMB * 1024 * 1024) die(`图片超过 ${maxMB}MB，请先压缩`)
 
   const rawName = opt('name') || path.basename(abs)
   const ext = (path.extname(rawName) || '.jpg').toLowerCase()
@@ -230,6 +245,10 @@ async function publishImage() {
     .replace(/[^\w\u4e00-\u9fa5.-]+/g, '-')
     .replace(/^-|-$/g, '')
   const fileName = `${stem}${ext}`
+
+  const original = fs.readFileSync(abs)
+  const { buffer: buf, note } = await compress(original, ext)
+  if (buf.length > 20 * 1024 * 1024) die('压缩后仍超过 20MB，请先手动处理')
   const filePath = `docs/public/photos/${fileName}`
   const sha = await getFileSha(filePath)
 
@@ -252,9 +271,11 @@ async function publishImage() {
   }
 
   const urlPath = `/photos/${fileName}`
+  const kb = (n) => `${(n / 1024).toFixed(0)} KB`
   console.log(`✔ ${sha ? '已更新' : '已上传'}：${filePath}`)
+  console.log(`  体积：${kb(original.length)} → ${kb(buf.length)}（${note}）`)
   console.log(`  线上地址（构建后生效）：https://ballonecuan.com${urlPath}`)
-  console.log(`\n  把这条加进 data/photos.json 即可出现在相册：`)
+  console.log(`\n  把这条加进 data/photography.json（或 data/gallery.json）即可出现：`)
   console.log(
     `  { "file": "${urlPath}", "title": "", "date": "${today()}", "place": "", "note": "" }`
   )
