@@ -1,0 +1,15 @@
+node_modules/
+dist/
+docs/.vitepress/dist
+docs/.vitepress/cache
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db
+.vercel
+
+# 以下页面由 scripts/gen-posts.mjs 在构建时自动生成，无需提交
+docs/index.md
+docs/posts/index.md
+docs/tags/
