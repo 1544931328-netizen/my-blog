@@ -173,7 +173,13 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
           <audio :src="mediaSrc(v)" controls preload="metadata"></audio>
         </div>
         <div v-else class="ml-frame">
-          <video v-if="v.type === 'local'" :src="mediaSrc(v)" :poster="v.poster || undefined" controls preload="metadata"></video>
+          <video
+            v-if="v.type === 'local'"
+            :src="mediaSrc(v)"
+            :poster="v.poster || undefined"
+            :preload="v.poster ? 'none' : 'metadata'"
+            controls
+          ></video>
           <iframe
             v-else
             :src="mediaSrc(v)"

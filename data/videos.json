@@ -5,6 +5,7 @@
     "date": "2026-12-07",
     "type": "local",
     "src": "/videos/flower.mp4",
+    "poster": "/photos/opt/flower-poster-960.webp",
     "summary": "演示本地 mp4 的样子（CC0 素材）。换成自己的片子，压到十几兆以内最省心。",
     "body": [
       "本地 mp4 直接放进 `docs/public/videos/`，数据里 `type` 写 `local`、`src` 写 `/videos/文件名.mp4`，详情页会自动挂播放器。",
@@ -14,3 +15,4 @@
     "tags": ["演示"]
   }
 ]
+

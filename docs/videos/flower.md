@@ -17,7 +17,7 @@ next: false
 <p class="detail-lead">演示本地 mp4 的样子（CC0 素材）。换成自己的片子，压到十几兆以内最省心。</p>
 
 <div class="detail-media is-video">
-  <video src="/videos/flower.mp4" controls preload="metadata"></video>
+  <video src="/videos/flower.mp4" poster="/photos/opt/flower-poster-960.webp" controls preload="metadata"></video>
 </div>
 
 <div class="detail-body">
