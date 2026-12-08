@@ -12,7 +12,17 @@ const show = computed(() => {
   return p !== '' && p !== '/' && p !== '/index.html'
 })
 
-const mmdd = (d) => (d ? d.slice(5).replace('-', '.') : '')
+const mmdd = (d) => (d ? d.slice(5).replace('-', '.') : '—')
+
+const stats = computed(() => {
+  const c = status.value?.counts || {}
+  return [
+    { k: '日志', v: c.posts || 0, u: '篇' },
+    { k: '图片', v: c.images || 0, u: '张' },
+    { k: '视频', v: c.videos || 0, u: '段' },
+    { k: '品推', v: c.picks || 0, u: '件' }
+  ]
+})
 
 /* 站名点击兜底：已在首页就回顶部；否则路由没接管时直接跳转 */
 const onNavClick = (e) => {
@@ -35,32 +45,50 @@ onBeforeUnmount(() => document.removeEventListener('click', onNavClick))
 
 <template>
   <aside v-if="show" class="sr" aria-label="站点状态">
-    <p class="sr-label">状态</p>
-    <dl class="sr-rows">
-      <div v-if="status.updated" class="sr-row">
-        <dt>更新</dt>
-        <dd>{{ mmdd(status.updated) }}</dd>
+    <div class="sr-head">
+      <p class="sr-label">状态</p>
+      <p class="sr-date">{{ mmdd(status.updated) }}</p>
+    </div>
+
+    <div class="sr-grid">
+      <div v-for="s in stats" :key="s.k" class="sr-cell">
+        <span class="sr-k">{{ s.k }}</span>
+        <span class="sr-v">{{ s.v }}<i class="sr-u">{{ s.u }}</i></span>
       </div>
-      <div class="sr-row">
-        <dt>日志</dt>
-        <dd>{{ status.counts.posts }} 篇</dd>
+    </div>
+
+    <div v-if="status.writing" class="sr-block">
+      <div class="sr-line">
+        <span class="sr-k">在写</span>
+        <span class="sr-pct">{{ status.writingPct }}%</span>
       </div>
-      <div class="sr-row">
-        <dt>图片</dt>
-        <dd>{{ status.counts.images }} 张</dd>
+      <p class="sr-t">{{ status.writing }}</p>
+      <div class="sr-bar"><i :style="{ width: status.writingPct + '%' }" /></div>
+    </div>
+
+    <div v-if="status.reading" class="sr-block">
+      <div class="sr-line">
+        <span class="sr-k">在读</span>
+        <span class="sr-pct">{{ status.readingPct }}%</span>
       </div>
-      <div v-if="status.writing" class="sr-row">
-        <dt>在写</dt>
-        <dd>{{ status.writing }}</dd>
+      <p class="sr-t">{{ status.reading }}</p>
+      <div class="sr-bar"><i :style="{ width: status.readingPct + '%' }" /></div>
+    </div>
+
+    <div v-if="status.latest" class="sr-block sr-block-last">
+      <div class="sr-line">
+        <span class="sr-k">最近</span>
+        <span class="sr-pct">{{ status.latest.kind }} · {{ mmdd(status.latest.date) }}</span>
       </div>
-      <div v-if="status.reading" class="sr-row">
-        <dt>在读</dt>
-        <dd>{{ status.reading }}</dd>
+      <a class="sr-t sr-link" :href="status.latest.href">{{ status.latest.title }}</a>
+    </div>
+
+    <div class="sr-foot">
+      <span class="sr-week">本周 {{ status.week }} 条</span>
+      <div class="sr-links">
+        <a class="sr-pill" href="/feed.xml">订阅</a>
+        <a class="sr-pill" href="/now">现在</a>
       </div>
-    </dl>
-    <div class="sr-links">
-      <a class="sr-pill" href="/feed.xml">订阅</a>
-      <a class="sr-pill" href="/now">现在</a>
     </div>
   </aside>
 </template>

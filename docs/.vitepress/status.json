@@ -1,12 +1,21 @@
 {
   "updated": "2026-12-08",
+  "week": 12,
   "counts": {
     "posts": 1,
     "images": 5,
     "videos": 1,
     "picks": 3
   },
+  "latest": {
+    "date": "2026-12-08",
+    "title": "光",
+    "href": "/images/",
+    "kind": "图片"
+  },
   "writing": "长篇仙侠 · 卷二",
+  "writingPct": 38,
   "reading": "《仙剑神曲》",
+  "readingPct": 62,
   "rhythm": "不定时，写好了才发"
 }
