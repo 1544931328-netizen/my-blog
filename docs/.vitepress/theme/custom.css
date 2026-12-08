@@ -317,7 +317,7 @@ body .VPNavBarMenuLink.active {
   padding: 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: #12161c;
+  background: #eae5db;
   text-decoration: none;
   transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
 }
@@ -338,10 +338,11 @@ body .VPNavBarMenuLink.active {
   z-index: -1;
   background: linear-gradient(
     180deg,
-    rgba(14, 18, 24, 0.5) 0%,
-    rgba(14, 18, 24, 0.24) 44%,
-    rgba(14, 18, 24, 0.06) 68%,
-    rgba(14, 18, 24, 0) 86%
+    rgba(250, 248, 243, 0.94) 0%,
+    rgba(250, 248, 243, 0.74) 34%,
+    rgba(250, 248, 243, 0.34) 58%,
+    rgba(250, 248, 243, 0.06) 76%,
+    rgba(250, 248, 243, 0) 90%
   );
 }
 
@@ -365,7 +366,7 @@ body .VPNavBarMenuLink.active {
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(28, 33, 38, 0.62);
 }
 
 .tile-title {
@@ -374,8 +375,7 @@ body .VPNavBarMenuLink.active {
   font-size: clamp(23px, 2.4vw, 29px);
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #fff;
-  text-shadow: 0 1px 14px rgba(10, 14, 20, 0.42);
+  color: var(--ink);
 }
 
 .tile-desc {
@@ -384,9 +384,8 @@ body .VPNavBarMenuLink.active {
   margin: 10px 0 22px;
   font-size: 13px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.86);
+  color: #2b3239;
   letter-spacing: 0;
-  text-shadow: 0 1px 10px rgba(10, 14, 20, 0.4);
 }
 
 .tile-foot {
