@@ -7,6 +7,7 @@
       "name": "今日头条",
       "handle": "头条号 · 裘维瀚",
       "badge": "每天更新",
+      "profileUrl": "https://www.toutiao.com/c/user/3872908306560452/",
       "desc": "热点、时评、生活观察。写得多的时候，一天几篇；不追热点的时候，就写点身边的事。",
       "primary": {
         "label": "打开头条号后台",
@@ -14,6 +15,10 @@
         "external": true
       },
       "links": [
+        {
+          "label": "读最新一篇",
+          "url": "https://www.toutiao.com/article/7716736286677058082/"
+        },
         {
           "label": "我的头条主页",
           "url": "https://www.toutiao.com/c/user/3872908306560452/"
@@ -23,7 +28,49 @@
           "url": "https://mp.toutiao.com/profile_v4/graphic/publish"
         }
       ],
-      "note": "后台、主页、发布页，三个最常用的入口。"
+      "note": "后台、主页、发布页，三个最常用的入口。",
+      "items": [
+        {
+          "title": "纽约华人厨师遇害",
+          "date": "2026-12-08",
+          "url": "https://www.toutiao.com/article/7716736286677058082/"
+        },
+        {
+          "title": "大雪节气与冰雪那达慕",
+          "date": "2026-12-08",
+          "url": "https://www.toutiao.com/article/7716735675470447147/"
+        },
+        {
+          "title": "十余省上调最低工资",
+          "date": "2026-12-08",
+          "url": "https://www.toutiao.com/article/7716735189304508970/"
+        },
+        {
+          "title": "甲流与儿童脑病｜儿科急诊走廊",
+          "date": "2026-12-08",
+          "url": "https://www.toutiao.com/article/7716734066581651987/"
+        },
+        {
+          "title": "学区房最怕的不是降价，是老师开始换学校",
+          "date": "2026-12-06",
+          "url": "https://www.toutiao.com/article/7715421526325019177/"
+        },
+        {
+          "title": "中日决赛",
+          "date": "2026-12-06",
+          "url": "https://www.toutiao.com/article/7716072597183808019/"
+        },
+        {
+          "title": "\"科比姓科\"的人进去了，卖课的漏斗还在",
+          "date": "2026-12-06",
+          "url": "https://www.toutiao.com/article/7716072042663133737/"
+        },
+        {
+          "title": "薛之谦失聪",
+          "date": "2026-12-06",
+          "url": "https://www.toutiao.com/article/7716071790040072740/"
+        }
+      ]
     },
     {
       "key": "weixin",
@@ -31,7 +78,10 @@
       "name": "微信公众号",
       "handle": "裘yc的小西瓜",
       "badge": "长文",
+      "profileUrl": "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzYzNDA3MzYzOA==&scene=124#wechat_redirect",
       "desc": "酒、咖啡、香水，还有一些慢下来的事。更新不定时，写顺了才发。",
+      "qr": "/wechat-qr.png",
+      "qrCaption": "微信扫码关注",
       "primary": {
         "label": "打开公众平台",
         "url": "https://mp.weixin.qq.com/",
@@ -47,7 +97,14 @@
           "url": "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzYzNDA3MzYzOA==&scene=124#wechat_redirect"
         }
       ],
-      "note": "公众号主页要在微信里打开，浏览器里可能只提示跳转。"
+      "note": "公众号主页要在微信里打开，浏览器里可能只提示跳转。",
+      "items": [
+        {
+          "title": "护城河到“移动博物馆”：蔚来换电走到了绝路",
+          "date": "2026-12-08",
+          "url": "https://mp.weixin.qq.com/s/sNy7Jo3tg71trcS31WfECw"
+        }
+      ]
     },
     {
       "key": "douyin",
@@ -89,34 +146,34 @@
   ],
   "recent": [
     {
-      "title": "护城河到“移动博物馆”：蔚来换电走到了绝路",
-      "source": "公众号 · 裘yc的小西瓜",
+      "title": "纽约华人厨师遇害",
       "date": "2026-12-08",
-      "url": "https://mp.weixin.qq.com/s/sNy7Jo3tg71trcS31WfECw"
+      "url": "https://www.toutiao.com/article/7716736286677058082/",
+      "source": "今日头条"
     },
     {
-      "title": "30米，11时59分",
-      "source": "今日头条",
-      "date": "2026-12-06",
-      "url": "https://www.toutiao.com/article/7716070948943692351/"
+      "title": "大雪节气与冰雪那达慕",
+      "date": "2026-12-08",
+      "url": "https://www.toutiao.com/article/7716735675470447147/",
+      "source": "今日头条"
     },
     {
-      "title": "薛之谦失聪",
-      "source": "今日头条",
-      "date": "2026-12-06",
-      "url": "https://www.toutiao.com/article/7716071790040072740/"
+      "title": "十余省上调最低工资",
+      "date": "2026-12-08",
+      "url": "https://www.toutiao.com/article/7716735189304508970/",
+      "source": "今日头条"
     },
     {
-      "title": "成都把落户的门槛拆了，然后呢？",
-      "source": "今日头条",
-      "date": "2026-12-04",
-      "url": "https://www.toutiao.com/article/7715326798732509696/"
+      "title": "甲流与儿童脑病｜儿科急诊走廊",
+      "date": "2026-12-08",
+      "url": "https://www.toutiao.com/article/7716734066581651987/",
+      "source": "今日头条"
     },
     {
-      "title": "20多岁姑娘在古道同一位置晕倒三次",
-      "source": "今日头条",
-      "date": "2026-11-26",
-      "url": "https://www.toutiao.com/article/7712285950122000939/"
+      "title": "护城河到“移动博物馆”：蔚来换电走到了绝路",
+      "date": "2026-12-08",
+      "url": "https://mp.weixin.qq.com/s/sNy7Jo3tg71trcS31WfECw",
+      "source": "公众号 · 裘yc的小西瓜"
     }
   ]
 }
