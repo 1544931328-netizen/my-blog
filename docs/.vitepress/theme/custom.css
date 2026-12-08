@@ -2162,7 +2162,8 @@ body:has(.splash) {
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: #0d0d0f;
+  background:
+    radial-gradient(120% 85% at 50% 38%, #b8b3aa 0%, #8e8981 46%, #3a3833 78%, #141312 100%);
   color: #fff;
   text-decoration: none;
   cursor: pointer;

@@ -51,6 +51,36 @@ export default defineConfig({
   sitemap: {
     hostname: (site.url || 'https://ballonecuan.com').replace(/\/+$/, '')
   },
+  transformHead({ pageData }: any) {
+    const head: any[] = []
+    if (pageData?.relativePath === 'index.md') {
+      head.push([
+        'link',
+        {
+          rel: 'preload',
+          as: 'image',
+          href: `${base}photos/opt/poster-1440.webp`,
+          imagesrcset: `${base}photos/opt/poster-960.webp 960w, ${base}photos/opt/poster-1440.webp 1440w`,
+          imagesizes: '100vw',
+          fetchpriority: 'high'
+        }
+      ])
+    }
+    if (pageData?.relativePath === 'home.md') {
+      head.push([
+        'link',
+        {
+          rel: 'preload',
+          as: 'image',
+          href: `${base}photos/opt/hero-1440.webp`,
+          imagesrcset: `${base}photos/opt/hero-960.webp 960w, ${base}photos/opt/hero-1440.webp 1440w`,
+          imagesizes: '(max-width: 900px) 100vw, 52vw',
+          fetchpriority: 'high'
+        }
+      ])
+    }
+    return head
+  },
   markdown: {
     lineNumbers: true,
     image: { lazyLoading: true }
