@@ -1287,6 +1287,13 @@ html.rv-ready .reveal.is-in {
   text-decoration: none;
 }
 
+/* 正文里的圆形按钮别被 vp-doc 的链接蓝色覆盖 */
+.vp-doc a.icon-btn,
+.vp-doc a.icon-btn:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
 .icon-btn:active {
   transform: scale(0.94);
 }
