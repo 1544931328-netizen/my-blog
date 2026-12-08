@@ -31,7 +31,7 @@ const total = computed(() =>
         target="_blank"
         rel="noopener"
       >
-        <img :src="coverOf(w.cover)" :alt="`《${w.title}》封面`" loading="lazy" decoding="async" />
+        <img :src="coverOf(w.cover)" :alt="`《${w.title}》封面`" loading="eager" decoding="async" />
         <span class="work-mini-title">{{ w.title }}</span>
         <span class="work-mini-meta">{{ w.genre.split(' · ')[0] }} · {{ w.words || w.chapters }}</span>
       </a>

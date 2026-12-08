@@ -34,7 +34,7 @@ const total = computed(() =>
     <div class="work-list">
       <article v-for="w in works" :key="w.key" class="work-card reveal">
         <a class="work-cover" :href="w.href" target="_blank" rel="noopener">
-          <img :src="coverOf(w.cover)" :alt="`《${w.title}》封面`" loading="lazy" decoding="async" />
+          <img :src="coverOf(w.cover)" :alt="`《${w.title}》封面`" loading="eager" decoding="async" />
         </a>
         <div class="work-body">
           <p class="work-genre">{{ w.genre }} · {{ w.platform }}</p>
