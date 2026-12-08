@@ -1870,8 +1870,8 @@ html.rv-ready .reveal.is-in {
 .sr {
   position: fixed;
   top: 118px;
-  left: 44px;
-  width: 212px;
+  left: 36px;
+  width: 204px;
   z-index: 20;
 }
 
