@@ -24,6 +24,11 @@ const stats = computed(() => {
   ]
 })
 
+const volumes = computed(() => {
+  const list = status.value?.writingVolumes
+  return Array.isArray(list) ? list.filter((v) => v && v.name) : []
+})
+
 /* 站名点击兜底：已在首页就回顶部；否则路由没接管时直接跳转 */
 const onNavClick = (e) => {
   const a = e.target.closest && e.target.closest('.VPNavBarTitle a')
@@ -63,7 +68,16 @@ onBeforeUnmount(() => document.removeEventListener('click', onNavClick))
         <span class="sr-pct">{{ status.writingPct }}%</span>
       </div>
       <p class="sr-t">{{ status.writing }}</p>
-      <div class="sr-bar"><i :style="{ width: status.writingPct + '%' }" /></div>
+      <div v-if="volumes.length" class="sr-vols">
+        <div v-for="v in volumes" :key="v.name" class="sr-vol">
+          <div class="sr-vol-head">
+            <span class="sr-vol-name">{{ v.name }}</span>
+            <span class="sr-vol-pct">{{ v.pct }}%</span>
+          </div>
+          <div class="sr-bar"><i :style="{ width: v.pct + '%' }" /></div>
+        </div>
+      </div>
+      <div v-else class="sr-bar"><i :style="{ width: status.writingPct + '%' }" /></div>
     </div>
 
     <div v-if="status.reading" class="sr-block">

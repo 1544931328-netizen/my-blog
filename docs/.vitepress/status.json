@@ -13,8 +13,18 @@
     "href": "/images/",
     "kind": "图片"
   },
-  "writing": "长篇仙侠 · 卷二",
+  "writing": "长篇仙侠",
   "writingPct": 38,
+  "writingVolumes": [
+    {
+      "name": "卷一",
+      "pct": 60
+    },
+    {
+      "name": "卷二",
+      "pct": 38
+    }
+  ],
   "reading": "《仙剑神曲》",
   "readingPct": 62,
   "rhythm": "不定时，写好了才发"

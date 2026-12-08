@@ -40,6 +40,12 @@ const week = bits.filter((x) => x.date >= weekAgo && x.date <= today).length
 
 const clampPct = (v) => Math.max(0, Math.min(100, Number(v) || 0))
 
+const volumes = Array.isArray(manual.writingVolumes)
+  ? manual.writingVolumes
+      .filter((v) => v && v.name)
+      .map((v) => ({ name: String(v.name), pct: clampPct(v.pct) }))
+  : []
+
 const status = {
   updated,
   week,
@@ -52,6 +58,7 @@ const status = {
   latest,
   writing: manual.writing || '',
   writingPct: clampPct(manual.writingPct),
+  writingVolumes: volumes,
   reading: manual.reading || '',
   readingPct: clampPct(manual.readingPct),
   rhythm: manual.rhythm || ''
