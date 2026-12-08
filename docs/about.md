@@ -7,6 +7,8 @@ outline: false
 <h1 class="page-title">关于</h1>
 <p class="page-lead">裘维瀚。写字、拍照、修东西。</p>
 
+<p class="page-chips"><a class="chip" href="/now">现在</a><a class="chip" href="/archive/">归档</a><a class="chip" href="/tags/">标签</a></p>
+
 ## 这个站是干什么的
 
 把散在各处的东西收回来。日志、图片、视频、用过的东西、看好看坏的心得、攒下来的知识——都有自己的位置，不混在一起。

@@ -10,6 +10,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const docsDir = path.join(root, 'docs')
 const modules = JSON.parse(fs.readFileSync(path.join(root, 'data/modules.json'), 'utf-8'))
 
+const BASE = (process.env.BLOG_BASE || '/').replace(/\/+$/, '/')
+
 // 每个模块的空态提示，顺便当字段说明
 const HINTS = {
   images: '图片的字段：`file`（路径）、`title`、`date`、`place`、`note`。图片放 `docs/public/photos/`，数据在 `data/images.json`。',
@@ -39,7 +41,7 @@ lastUpdated: false
 import items from '../../data/${m.data}.json'
 </script>
 
-<ModuleList kind="${m.kind}" :items="items" hint=${JSON.stringify(HINTS[m.data] || '')} />
+<ModuleList kind="${m.kind}" :items="items" base="/${m.key}" prefix="${BASE}" hint=${JSON.stringify(HINTS[m.data] || '')} />
 `
   fs.writeFileSync(path.join(dir, 'index.md'), md, 'utf-8')
   written++

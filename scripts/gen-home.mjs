@@ -94,6 +94,10 @@ lastUpdated: false
 
   <section class="statement reveal">
     <p>不追热点，不迎合算法。<br>只放真正想留下来的东西。</p>
+    <p class="statement-actions">
+      <a class="btn btn-ghost" href="${url('/now')}">现在在做什么</a>
+      <a class="btn btn-text" href="${url('/archive/')}">看归档 <i aria-hidden="true">›</i></a>
+    </p>
   </section>
 
 </div>

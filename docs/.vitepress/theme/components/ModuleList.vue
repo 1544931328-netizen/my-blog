@@ -1,14 +1,20 @@
 <script setup>
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+
 const props = defineProps({
   kind: { type: String, default: 'list' },
   items: { type: Array, default: () => [] },
-  hint: { type: String, default: '' }
+  hint: { type: String, default: '' },
+  base: { type: String, default: '' },
+  prefix: { type: String, default: '/' }
 })
+
+const activeTag = ref('')
 
 const sortByDate = (arr) =>
   [...arr].sort((a, b) => String(b.date || b.published || '').localeCompare(String(a.date || a.published || '')))
 
-const rows = () => sortByDate(props.items)
+const titleOf = (it) => it.title || it.name || (it.text ? it.text.slice(0, 24) : '无题')
 
 const mediaSrc = (v) => {
   if (v.type === 'bilibili') return `https://player.bilibili.com/player.html?bvid=${v.id}&page=1&high_quality=1&autoplay=0`
@@ -17,11 +23,90 @@ const mediaSrc = (v) => {
 }
 
 const isAudio = (v) => v.type === 'audio' || /\.(mp3|wav|m4a|ogg|flac)$/i.test(v.src || '')
-const titleOf = (it) => it.title || it.name || (it.text ? it.text.slice(0, 24) : '无题')
+
+const join = (p) => props.prefix.replace(/\/+$/, '') + p
+
+const detailLink = (it) => {
+  if (it.link) return join(it.link)
+  if (!it.slug) return ''
+  return join(`${props.base}/${it.slug}`)
+}
+
+const allTags = computed(() => {
+  const map = new Map()
+  for (const it of props.items) {
+    for (const t of it.tags || []) map.set(t, (map.get(t) || 0) + 1)
+  }
+  return [...map.entries()].sort((a, b) => b[1] - a[1])
+})
+
+const filtered = computed(() =>
+  activeTag.value ? props.items.filter((it) => (it.tags || []).includes(activeTag.value)) : props.items
+)
+
+const rows = () => sortByDate(filtered.value)
+
+/* ---------- 图片灯箱 ---------- */
+
+const lbIndex = ref(null)
+const galleryItems = computed(() => sortByDate(props.items))
+
+const openLb = (i) => {
+  if (props.kind !== 'gallery') return
+  lbIndex.value = i
+  if (typeof document !== 'undefined') document.documentElement.style.overflow = 'hidden'
+}
+const closeLb = () => {
+  lbIndex.value = null
+  if (typeof document !== 'undefined') document.documentElement.style.overflow = ''
+}
+const step = (d) => {
+  const n = galleryItems.value.length
+  if (!n || lbIndex.value === null) return
+  lbIndex.value = (lbIndex.value + d + n) % n
+}
+
+watch(
+  () => props.items,
+  () => {
+    if (lbIndex.value !== null && lbIndex.value >= props.items.length) closeLb()
+  }
+)
+
+const onKey = (e) => {
+  if (lbIndex.value === null) return
+  if (e.key === 'Escape') closeLb()
+  if (e.key === 'ArrowLeft') step(-1)
+  if (e.key === 'ArrowRight') step(1)
+}
+
+onMounted(() => window.addEventListener('keydown', onKey))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  if (typeof document !== 'undefined') document.documentElement.style.overflow = ''
+})
+
+const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.value[lbIndex.value] || null))
 </script>
 
 <template>
   <div class="ml">
+    <div v-if="allTags.length" class="ml-filters" role="group" aria-label="按标签筛选">
+      <button type="button" class="chip" :class="{ 'is-active': !activeTag }" @click="activeTag = ''">
+        全部<span class="chip-count">{{ items.length }}</span>
+      </button>
+      <button
+        v-for="[t, c] in allTags"
+        :key="t"
+        type="button"
+        class="chip"
+        :class="{ 'is-active': activeTag === t }"
+        @click="activeTag = activeTag === t ? '' : t"
+      >
+        {{ t }}<span class="chip-count">{{ c }}</span>
+      </button>
+    </div>
+
     <div v-if="!rows().length" class="ml-empty">
       <p class="ml-empty-title">这里还空着</p>
       <p v-if="hint" class="ml-empty-hint">{{ hint }}</p>
@@ -33,7 +118,7 @@ const titleOf = (it) => it.title || it.name || (it.text ? it.text.slice(0, 24) :
         <div class="ml-row-body">
           <time v-if="it.date" class="ml-date">{{ it.date }}</time>
           <h3 class="ml-row-title">
-            <a v-if="it.link" :href="it.link">{{ titleOf(it) }}</a>
+            <a v-if="detailLink(it)" :href="detailLink(it)">{{ titleOf(it) }}</a>
             <template v-else>{{ titleOf(it) }}</template>
           </h3>
           <p v-if="it.summary" class="ml-row-sum">{{ it.summary }}</p>
@@ -45,10 +130,10 @@ const titleOf = (it) => it.title || it.name || (it.text ? it.text.slice(0, 24) :
       </article>
     </div>
 
-    <!-- 图片墙 -->
+    <!-- 图片墙（点击开灯箱） -->
     <div v-else-if="kind === 'gallery'" class="ml-gallery">
       <figure v-for="(p, i) in rows()" :key="i" class="ml-figure reveal">
-        <a :href="p.file" target="_blank" rel="noopener" class="ml-figure-link">
+        <a :href="p.file" class="ml-figure-link" @click.prevent="openLb(i)">
           <img :src="p.file" :alt="p.title || ''" loading="lazy" />
         </a>
         <figcaption class="ml-cap">
@@ -81,7 +166,10 @@ const titleOf = (it) => it.title || it.name || (it.text ? it.text.slice(0, 24) :
           ></iframe>
         </div>
         <div class="ml-media-body">
-          <h3 class="ml-row-title">{{ v.title }}</h3>
+          <h3 class="ml-row-title">
+            <a v-if="detailLink(v)" :href="detailLink(v)">{{ v.title }}</a>
+            <template v-else>{{ v.title }}</template>
+          </h3>
           <p class="ml-meta">
             <time v-if="v.date">{{ v.date }}</time>
             <template v-if="v.summary"> · {{ v.summary }}</template>
@@ -93,13 +181,13 @@ const titleOf = (it) => it.title || it.name || (it.text ? it.text.slice(0, 24) :
     <!-- 卡片：品推 -->
     <div v-else class="ml-grid">
       <article v-for="(it, i) in rows()" :key="i" class="ml-card reveal">
-        <a v-if="it.image" class="ml-card-media" :href="it.url || it.image" target="_blank" rel="noopener">
+        <a v-if="it.image" class="ml-card-media" :href="detailLink(it) || it.image">
           <img :src="it.image" :alt="titleOf(it)" loading="lazy" />
         </a>
         <div class="ml-card-body">
           <div class="ml-card-head">
             <h3 class="ml-row-title">
-              <a v-if="it.url" :href="it.url" target="_blank" rel="noopener">{{ titleOf(it) }}</a>
+              <a v-if="detailLink(it)" :href="detailLink(it)">{{ titleOf(it) }}</a>
               <template v-else>{{ titleOf(it) }}</template>
             </h3>
             <span v-if="it.price" class="ml-price">{{ it.price }}</span>
@@ -115,5 +203,19 @@ const titleOf = (it) => it.title || it.name || (it.text ? it.text.slice(0, 24) :
         </div>
       </article>
     </div>
+
+    <!-- 灯箱 -->
+    <Teleport to="body">
+      <div v-if="lbItem" class="lb" role="dialog" aria-modal="true" @click.self="closeLb">
+        <button type="button" class="lb-close icon-btn" aria-label="关闭" @click="closeLb">×</button>
+        <button type="button" class="lb-step lb-prev icon-btn" aria-label="上一张" @click="step(-1)">‹</button>
+        <img class="lb-img" :src="lbItem.file" :alt="lbItem.title || ''" />
+        <button type="button" class="lb-step lb-next icon-btn" aria-label="下一张" @click="step(1)">›</button>
+        <p class="lb-cap">
+          <span class="lb-title">{{ lbItem.title }}</span>
+          <span class="lb-meta"><time v-if="lbItem.date">{{ lbItem.date }}</time><template v-if="lbItem.place"> · {{ lbItem.place }}</template></span>
+        </p>
+      </div>
+    </Teleport>
   </div>
 </template>

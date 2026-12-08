@@ -13,4 +13,4 @@ lastUpdated: false
 import items from '../../data/picks.json'
 </script>
 
-<ModuleList kind="grid" :items="items" hint="品推的字段：`name`、`date`、`image`、`url`、`price`、`comment`、`tags`。数据在 `data/picks.json`。" />
+<ModuleList kind="grid" :items="items" base="/picks" prefix="/" hint="品推的字段：`name`、`date`、`image`、`url`、`price`、`comment`、`tags`。数据在 `data/picks.json`。" />

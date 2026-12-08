@@ -13,4 +13,4 @@ lastUpdated: false
 import items from '../../data/wiki.json'
 </script>
 
-<ModuleList kind="list" :items="items" hint="知识库的字段：`title`、`date`、`summary`、`tags`、`link`（可指向站内文章）。数据在 `data/wiki.json`。" />
+<ModuleList kind="list" :items="items" base="/wiki" prefix="/" hint="知识库的字段：`title`、`date`、`summary`、`tags`、`link`（可指向站内文章）。数据在 `data/wiki.json`。" />

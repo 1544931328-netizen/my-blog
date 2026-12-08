@@ -13,4 +13,4 @@ lastUpdated: false
 import items from '../../data/images.json'
 </script>
 
-<ModuleList kind="gallery" :items="items" hint="图片的字段：`file`（路径）、`title`、`date`、`place`、`note`。图片放 `docs/public/photos/`，数据在 `data/images.json`。" />
+<ModuleList kind="gallery" :items="items" base="/images" prefix="/" hint="图片的字段：`file`（路径）、`title`、`date`、`place`、`note`。图片放 `docs/public/photos/`，数据在 `data/images.json`。" />

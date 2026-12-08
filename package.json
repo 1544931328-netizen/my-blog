@@ -4,7 +4,7 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "gen": "node scripts/gen-modules.mjs && node scripts/gen-posts.mjs && node scripts/gen-home.mjs && node scripts/gen-rss.mjs",
+    "gen": "node scripts/gen-modules.mjs && node scripts/gen-details.mjs && node scripts/gen-posts.mjs && node scripts/gen-home.mjs && node scripts/gen-rss.mjs",
     "dev": "npm run gen && vitepress dev docs",
     "build": "npm run gen && vitepress build docs",
     "preview": "vitepress preview docs",
