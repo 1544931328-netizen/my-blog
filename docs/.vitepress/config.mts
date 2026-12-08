@@ -70,10 +70,7 @@ export default defineConfig({
     darkModeSwitchLabel: '主题',
     lightModeSwitchTitle: '切换到浅色模式',
     darkModeSwitchTitle: '切换到深色模式',
-    lastUpdated: {
-      text: '更新于',
-      formatOptions: { dateStyle: 'short', timeStyle: 'short' }
-    },
+
     search: {
       provider: 'local',
       options: {
