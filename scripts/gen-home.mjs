@@ -50,7 +50,7 @@ const cards = homeModules
     const unit = UNIT[m.kind] || '项'
     const base = TILE_IMG[m.key]
     const media = base
-      ? `<img class="tile-bg" ${optSet(base, '(max-width: 900px) 92vw, 46vw')} alt="" loading="lazy" decoding="async">`
+      ? `<img class="tile-bg" ${optSet(base, '(max-width: 900px) 92vw, 46vw')} alt="" loading="eager" decoding="async">`
       : '<span class="tile-bg"></span>'
     return `<a class="tile reveal" href="${url(m.route)}">
         ${media}
