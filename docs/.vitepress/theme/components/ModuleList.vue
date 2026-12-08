@@ -26,6 +26,17 @@ const isAudio = (v) => v.type === 'audio' || /\.(mp3|wav|m4a|ogg|flac)$/i.test(v
 
 const join = (p) => props.prefix.replace(/\/+$/, '') + p
 
+/* 本地图片走优化后的多尺寸 webp，列表里只拉小图 */
+const isLocalPhoto = (file) => typeof file === 'string' && file.startsWith('/photos/')
+const optUrl = (file, w) => {
+  if (!isLocalPhoto(file)) return file
+  const base = file.replace(/^\/photos\//, '').replace(/\.(jpe?g|png)$/i, '')
+  return `/photos/opt/${base}-${w}.webp`
+}
+const srcSetOf = (file) =>
+  isLocalPhoto(file) ? `${optUrl(file, 480)} 480w, ${optUrl(file, 960)} 960w` : ''
+const srcOf = (file) => (isLocalPhoto(file) ? optUrl(file, 960) : file)
+
 const detailLink = (it) => {
   if (it.link) return join(it.link)
   if (!it.slug) return ''
@@ -135,7 +146,14 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
     <div v-else-if="kind === 'gallery'" class="ml-gallery">
       <figure v-for="(p, i) in rows()" :key="i" class="ml-figure reveal">
         <a :href="p.file" class="ml-figure-link" @click.prevent="openLb(i)">
-          <img :src="p.file" :alt="p.title || ''" loading="lazy" />
+          <img
+            :src="srcOf(p.file)"
+            :srcset="srcSetOf(p.file) || undefined"
+            sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 360px"
+            :alt="p.title || ''"
+            loading="lazy"
+            decoding="async"
+          />
         </a>
         <figcaption class="ml-cap">
           <span class="ml-cap-title">{{ p.title }}</span>
@@ -183,7 +201,14 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
     <div v-else class="ml-grid">
       <article v-for="(it, i) in rows()" :key="i" class="ml-card reveal">
         <a v-if="it.image" class="ml-card-media" :href="detailLink(it) || it.image">
-          <img :src="it.image" :alt="titleOf(it)" loading="lazy" />
+          <img
+            :src="srcOf(it.image)"
+            :srcset="srcSetOf(it.image) || undefined"
+            sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 540px"
+            :alt="titleOf(it)"
+            loading="lazy"
+            decoding="async"
+          />
         </a>
         <div class="ml-card-body">
           <div class="ml-card-head">

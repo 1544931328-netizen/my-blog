@@ -61,6 +61,7 @@ export default defineConfig({
   },
   themeConfig: {
     logo: '/favicon.svg',
+    logoLink: '/home',
     status,
     nav: [
       { text: '日志', link: '/journal/' },

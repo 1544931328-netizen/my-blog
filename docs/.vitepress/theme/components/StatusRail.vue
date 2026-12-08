@@ -9,7 +9,7 @@ const status = computed(() => theme.value.status || null)
 const show = computed(() => {
   if (!status.value) return false
   const p = route.path.replace(/\/+$/, '') || '/'
-  return p !== '' && p !== '/' && p !== '/index.html'
+  return !['', '/', '/index.html', '/home', '/home/index.html', '/home'].includes(p)
 })
 
 const mmdd = (d) => (d ? d.slice(5).replace('-', '.') : '—')

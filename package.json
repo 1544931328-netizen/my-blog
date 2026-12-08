@@ -4,7 +4,7 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "gen": "node scripts/gen-modules.mjs && node scripts/gen-details.mjs && node scripts/gen-posts.mjs && node scripts/gen-home.mjs && node scripts/gen-rss.mjs && node scripts/gen-status.mjs",
+    "gen": "node scripts/gen-modules.mjs && node scripts/gen-details.mjs && node scripts/gen-posts.mjs && node scripts/gen-home.mjs && node scripts/gen-rss.mjs && node scripts/gen-status.mjs && node scripts/gen-images.mjs",
     "dev": "npm run gen && vitepress dev docs",
     "build": "npm run gen && vitepress build docs",
     "preview": "vitepress preview docs",
@@ -16,3 +16,4 @@
     "vitepress": "^1.6.4"
   }
 }
+

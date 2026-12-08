@@ -145,12 +145,33 @@ body {
 }
 
 .hero {
-  text-align: center;
-  padding: 96px 0 74px;
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  align-items: center;
+  gap: 60px;
+  padding: 60px 0 76px;
+}
+
+.hero-media {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.hero-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hero-copy {
+  min-width: 0;
 }
 
 .hero-eyebrow {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -159,19 +180,19 @@ body {
 }
 
 .hero-title {
-  margin: 0 auto;
-  font-size: clamp(38px, 6vw, 72px);
-  line-height: 1.07;
+  margin: 0;
+  font-size: clamp(32px, 3.9vw, 54px);
+  line-height: 1.1;
   font-weight: 600;
   letter-spacing: -0.035em;
   color: var(--ink);
 }
 
 .hero-sub {
-  max-width: 34em;
-  margin: 26px auto 0;
-  font-size: clamp(16px, 1.9vw, 21px);
-  line-height: 1.45;
+  max-width: 26em;
+  margin: 22px 0 0;
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.55;
   color: var(--ink-2);
   letter-spacing: 0;
 }
@@ -179,9 +200,9 @@ body {
 .hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 26px;
-  margin-top: 34px;
+  justify-content: flex-start;
+  gap: 22px;
+  margin-top: 28px;
   flex-wrap: wrap;
 }
 
@@ -1031,7 +1052,12 @@ html.rv-ready .reveal.is-in {
     padding: 0 20px 32px;
   }
   .hero {
-    padding: 72px 0 56px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 34px 0 48px;
+  }
+  .hero-media img {
+    aspect-ratio: 3 / 2;
   }
   .tile-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2115,5 +2141,121 @@ body .VPLocalSearchBox .footer .keyboard-key {
   .VPNavBarMenuLink {
     padding: 0 10px;
     font-size: 12px;
+  }
+}
+
+
+/* =========================================================
+   入口海报（/）：铺满一屏，点任意处进入模块页
+   ========================================================= */
+
+html:has(.splash),
+body:has(.splash) {
+  overflow: hidden;
+  background: #0d0d0f;
+}
+
+.splash {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #0d0d0f;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.splash-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 2.2s var(--ease-out);
+}
+
+.splash:hover .splash-bg {
+  transform: scale(1.07);
+}
+
+.splash-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 10, 12, 0.34) 0%, rgba(10, 10, 12, 0.06) 34%, rgba(10, 10, 12, 0.2) 62%, rgba(10, 10, 12, 0.86) 100%),
+    radial-gradient(120% 90% at 50% 36%, rgba(10, 10, 12, 0) 0%, rgba(10, 10, 12, 0.32) 100%);
+}
+
+.splash-copy {
+  position: absolute;
+  left: 6vw;
+  bottom: 12vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform: translateY(0);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.splash:hover .splash-copy {
+  transform: translateY(-4px);
+}
+
+.splash-mark {
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: #fff;
+}
+
+.splash-tag {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.splash-enter {
+  position: absolute;
+  right: 6vw;
+  bottom: 12vh;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.92);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.splash:hover .splash-enter {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.66);
+}
+
+@media (max-width: 720px) {
+  .splash-copy {
+    left: 24px;
+    bottom: 18vh;
+  }
+
+  .splash-enter {
+    right: 24px;
+    bottom: 12vh;
+  }
+
+  .splash-bg {
+    object-position: 38% center;
   }
 }
