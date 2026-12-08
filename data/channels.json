@@ -1,0 +1,122 @@
+{
+  "updated": "2026-12-08",
+  "channels": [
+    {
+      "key": "toutiao",
+      "en": "Toutiao",
+      "name": "今日头条",
+      "handle": "头条号 · 裘维瀚",
+      "badge": "每天更新",
+      "desc": "热点、时评、生活观察。写得多的时候，一天几篇；不追热点的时候，就写点身边的事。",
+      "primary": {
+        "label": "打开头条号后台",
+        "url": "https://mp.toutiao.com/profile_v4/index",
+        "external": true
+      },
+      "links": [
+        {
+          "label": "我的头条主页",
+          "url": "https://www.toutiao.com/c/user/3872908306560452/"
+        },
+        {
+          "label": "写一篇",
+          "url": "https://mp.toutiao.com/profile_v4/graphic/publish"
+        }
+      ],
+      "note": "后台、主页、发布页，三个最常用的入口。"
+    },
+    {
+      "key": "weixin",
+      "en": "WeChat",
+      "name": "微信公众号",
+      "handle": "裘yc的小西瓜",
+      "badge": "长文",
+      "desc": "酒、咖啡、香水，还有一些慢下来的事。更新不定时，写顺了才发。",
+      "primary": {
+        "label": "打开公众平台",
+        "url": "https://mp.weixin.qq.com/",
+        "external": true
+      },
+      "links": [
+        {
+          "label": "读最新一篇",
+          "url": "https://mp.weixin.qq.com/s/sNy7Jo3tg71trcS31WfECw"
+        },
+        {
+          "label": "公众号主页",
+          "url": "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzYzNDA3MzYzOA==&scene=124#wechat_redirect"
+        }
+      ],
+      "note": "公众号主页要在微信里打开，浏览器里可能只提示跳转。"
+    },
+    {
+      "key": "douyin",
+      "en": "Douyin",
+      "name": "抖音",
+      "handle": "创作者中心",
+      "badge": "随手拍",
+      "desc": "影像、图文和短句。拍到了就发，不拍就不发。",
+      "primary": {
+        "label": "打开创作者中心",
+        "url": "https://creator.douyin.com/creator-micro/home",
+        "external": true
+      },
+      "links": [
+        {
+          "label": "在抖音找我",
+          "url": "https://www.douyin.com/search/%E8%A3%98%E7%BB%B4%E7%80%9A"
+        }
+      ],
+      "note": "作品页的链接还在补；先用搜索找。"
+    },
+    {
+      "key": "harness",
+      "en": "Harness",
+      "name": "DeepSeek Harness",
+      "handle": "本机 · AI 工作台",
+      "badge": "仅本机",
+      "desc": "查资料、写初稿、跑流程。装在这台电脑上，只有开机、并且把它跑起来的时候才在。",
+      "primary": {
+        "label": "打开本机工作台",
+        "url": "http://127.0.0.1:51887/",
+        "external": true
+      },
+      "links": [],
+      "command": "dsh web --port 51887",
+      "note": "第一次用终端里带 token 的那个地址进一次，浏览器会记住；之后这个链接就能直接开。",
+      "special": "harness"
+    }
+  ],
+  "recent": [
+    {
+      "title": "护城河到“移动博物馆”：蔚来换电走到了绝路",
+      "source": "公众号 · 裘yc的小西瓜",
+      "date": "2026-12-08",
+      "url": "https://mp.weixin.qq.com/s/sNy7Jo3tg71trcS31WfECw"
+    },
+    {
+      "title": "30米，11时59分",
+      "source": "今日头条",
+      "date": "2026-12-06",
+      "url": "https://www.toutiao.com/article/7716070948943692351/"
+    },
+    {
+      "title": "薛之谦失聪",
+      "source": "今日头条",
+      "date": "2026-12-06",
+      "url": "https://www.toutiao.com/article/7716071790040072740/"
+    },
+    {
+      "title": "成都把落户的门槛拆了，然后呢？",
+      "source": "今日头条",
+      "date": "2026-12-04",
+      "url": "https://www.toutiao.com/article/7715326798732509696/"
+    },
+    {
+      "title": "20多岁姑娘在古道同一位置晕倒三次",
+      "source": "今日头条",
+      "date": "2026-11-26",
+      "url": "https://www.toutiao.com/article/7712285950122000939/"
+    }
+  ]
+}
