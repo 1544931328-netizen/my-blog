@@ -1570,8 +1570,7 @@ html.rv-ready .reveal.is-in {
   display: grid;
   grid-template-columns: 92px minmax(0, 1fr);
   gap: 22px;
-  padding: 34px 0 10px;
-  border-top: 1px solid var(--line);
+  padding: 40px 0 10px;
   margin-top: 34px;
 }
 
@@ -1579,7 +1578,9 @@ html.rv-ready .reveal.is-in {
   margin-top: 26px;
 }
 
+/* 年份不要压到条目文字上，留一侧呼吸 */
 .tl-year {
+  padding-top: 2px;
   font-size: 26px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1589,6 +1590,7 @@ html.rv-ready .reveal.is-in {
 .tl-rows {
   display: flex;
   flex-direction: column;
+  border-top: 1px solid var(--line);
 }
 
 .tl-year-count {
