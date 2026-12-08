@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue'
-import { withBase } from 'vitepress'
 import channels from '../../../../data/channels.json'
 
 const copied = ref('')
@@ -30,16 +29,7 @@ const copyText = async (text) => {
 </script>
 
 <template>
-  <div class="desk-ai-strip">
-    <div class="desk-ai-copy">
-      <span class="desk-ai-label">ASK</span>
-      <strong>站内 AI</strong>
-      <span>关于这个站、这些文章，或者随便什么问题，都可以问。</span>
-    </div>
-    <a class="desk-ai-link" :href="withBase('/ask')">去问 AI <i aria-hidden="true">→</i></a>
-  </div>
-
-  <div class="desk-grid">
+  <div class="desk-grid" :class="{ 'is-single': channels.channels.length === 1 }">
     <article v-for="c in channels.channels" :key="c.key" class="desk-card" :class="`is-${c.key}`">
       <div class="desk-top">
         <span class="desk-en">{{ c.en }}</span>
@@ -93,7 +83,7 @@ const copyText = async (text) => {
   <section v-if="channels.recent && channels.recent.length" class="desk-recent">
     <div class="section-head">
       <h2>最近发的</h2>
-      <p>挑几篇放在这里，完整的在各平台。</p>
+      <p>按发布时间排，最新的在前。</p>
     </div>
     <ol class="post-list">
       <li v-for="r in channels.recent" :key="r.url" class="post-row">
@@ -106,5 +96,5 @@ const copyText = async (text) => {
     </ol>
   </section>
 
-  <p class="desk-foot">这些后台都要登录。这个页面只记入口，不存账号，也不碰密码。</p>
+  <p class="desk-foot">后台要登录。这个页面只记入口，不存账号，也不碰密码。</p>
 </template>

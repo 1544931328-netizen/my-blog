@@ -71,77 +71,6 @@
           "url": "https://www.toutiao.com/article/7716071790040072740/"
         }
       ]
-    },
-    {
-      "key": "weixin",
-      "en": "WeChat",
-      "name": "微信公众号",
-      "handle": "裘yc的小西瓜",
-      "badge": "长文",
-      "profileUrl": "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzYzNDA3MzYzOA==&scene=124#wechat_redirect",
-      "desc": "酒、咖啡、香水，还有一些慢下来的事。更新不定时，写顺了才发。",
-      "qr": "/wechat-qr.png",
-      "qrCaption": "微信扫码关注",
-      "primary": {
-        "label": "打开公众平台",
-        "url": "https://mp.weixin.qq.com/",
-        "external": true
-      },
-      "links": [
-        {
-          "label": "读最新一篇",
-          "url": "https://mp.weixin.qq.com/s/sNy7Jo3tg71trcS31WfECw"
-        },
-        {
-          "label": "公众号主页",
-          "url": "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzYzNDA3MzYzOA==&scene=124#wechat_redirect"
-        }
-      ],
-      "note": "公众号主页要在微信里打开，浏览器里可能只提示跳转。",
-      "items": [
-        {
-          "title": "护城河到“移动博物馆”：蔚来换电走到了绝路",
-          "date": "2026-12-08",
-          "url": "https://mp.weixin.qq.com/s/sNy7Jo3tg71trcS31WfECw"
-        }
-      ]
-    },
-    {
-      "key": "douyin",
-      "en": "Douyin",
-      "name": "抖音",
-      "handle": "创作者中心",
-      "badge": "随手拍",
-      "desc": "影像、图文和短句。拍到了就发，不拍就不发。",
-      "primary": {
-        "label": "打开创作者中心",
-        "url": "https://creator.douyin.com/creator-micro/home",
-        "external": true
-      },
-      "links": [
-        {
-          "label": "在抖音找我",
-          "url": "https://www.douyin.com/search/%E8%A3%98%E7%BB%B4%E7%80%9A"
-        }
-      ],
-      "note": "作品页的链接还在补；先用搜索找。"
-    },
-    {
-      "key": "harness",
-      "en": "Harness",
-      "name": "DeepSeek Harness",
-      "handle": "本机 · AI 工作台",
-      "badge": "仅本机",
-      "desc": "查资料、写初稿、跑流程。装在这台电脑上，只有开机、并且把它跑起来的时候才在。",
-      "primary": {
-        "label": "打开本机工作台",
-        "url": "http://127.0.0.1:51887/",
-        "external": true
-      },
-      "links": [],
-      "command": "dsh web --port 51887",
-      "note": "第一次用终端里带 token 的那个地址进一次，浏览器会记住；之后这个链接就能直接开。",
-      "special": "harness"
     }
   ],
   "recent": [
@@ -170,10 +99,16 @@
       "source": "今日头条"
     },
     {
-      "title": "护城河到“移动博物馆”：蔚来换电走到了绝路",
-      "date": "2026-12-08",
-      "url": "https://mp.weixin.qq.com/s/sNy7Jo3tg71trcS31WfECw",
-      "source": "公众号 · 裘yc的小西瓜"
+      "title": "学区房最怕的不是降价，是老师开始换学校",
+      "date": "2026-12-06",
+      "url": "https://www.toutiao.com/article/7715421526325019177/",
+      "source": "今日头条"
+    },
+    {
+      "title": "中日决赛",
+      "date": "2026-12-06",
+      "url": "https://www.toutiao.com/article/7716072597183808019/",
+      "source": "今日头条"
     }
   ]
 }

@@ -126,8 +126,7 @@ export default defineConfig({
       { text: '作品', link: '/works/' },
       { text: '美学笔记', link: '/aesthetics/' },
       { text: '知识库', link: '/wiki/' },
-      { text: '工作台', link: '/desk' },
-      { text: '问 AI', link: '/ask' },
+      { text: '头条', link: '/desk' },
       { text: '关于', link: '/about' },
       { text: '联系', link: '/contact' }
     ],

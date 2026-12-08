@@ -1,5 +1,4 @@
-// 把三个平台的新内容抓回 data/channels.json。
-// 头条走公开主页；抖音走公开主页（需要先填 profileUrl）；公众号暂时保留手工最新一篇。
+// 只同步今日头条：走公开主页的 feed 接口，不需要登录。
 // 失败时保留旧数据，不覆盖。
 
 import fs from 'node:fs/promises';
@@ -24,7 +23,7 @@ function ymd(unixSeconds) {
   }).format(new Date(unixSeconds * 1000));
 }
 
-async function withBrowser(fn) {
+async function fetchToutiao(profileUrl) {
   const browser = await chromium.launch({
     channel: 'msedge',
     headless: true,
@@ -37,14 +36,6 @@ async function withBrowser(fn) {
       userAgent: UA,
       viewport: { width: 1366, height: 900 },
     });
-    return await fn(context);
-  } finally {
-    await browser.close().catch(() => {});
-  }
-}
-
-async function fetchToutiao(profileUrl) {
-  return withBrowser(async (context) => {
     const page = await context.newPage();
     let payload = null;
     page.on('response', async (res) => {
@@ -59,7 +50,7 @@ async function fetchToutiao(profileUrl) {
     for (let i = 0; i < 25 && !payload; i += 1) await page.waitForTimeout(1000);
     if (!payload || !Array.isArray(payload.data)) throw new Error('头条接口没有返回内容');
     return payload.data
-      .filter((it) => it && it.title && it.group_id)
+      .filter((it) => it && it.title && it.group_id && it.source === '裘维瀚')
       .map((it) => ({
         title: String(it.title).trim(),
         date: ymd(it.publish_time || it.behot_time),
@@ -67,135 +58,34 @@ async function fetchToutiao(profileUrl) {
       }))
       .filter((it) => it.title && it.date)
       .slice(0, 8);
-  });
-}
-
-async function fetchDouyin(profileUrl) {
-  return withBrowser(async (context) => {
-    const page = await context.newPage();
-    let payload = null;
-    page.on('response', async (res) => {
-      const url = res.url();
-      if (payload || !url.includes('aweme/v1/web/aweme/post')) return;
-      try {
-        payload = await res.json();
-      } catch {
-        /* 忽略 */
-      }
-    });
-    await page.goto(profileUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    for (let i = 0; i < 25 && !payload; i += 1) await page.waitForTimeout(1000);
-    if (!payload || !Array.isArray(payload.aweme_list)) throw new Error('抖音接口没有返回作品');
-    return payload.aweme_list
-      .map((it) => ({
-        title: String(it.desc || '').split('\n')[0].trim() || '抖音作品',
-        date: ymd(it.create_time),
-        url: it.share_url || `https://www.douyin.com/video/${it.aweme_id}`,
-      }))
-      .filter((it) => it.date)
-      .slice(0, 8);
-  });
-}
-
-async function fetchWechat(latestUrl) {
-  return withBrowser(async (context) => {
-    const page = await context.newPage();
-    await page.goto(latestUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForTimeout(4000);
-    const info = await page.evaluate(() => ({
-      title:
-        (window.msg_title && String(window.msg_title).trim()) ||
-        (document.querySelector('meta[property="og:title"]')?.content || '').trim(),
-      ct: window.ct || '',
-      link: window.msg_link || location.href,
-    }));
-    if (!info.title) throw new Error('公众号文章没有解析出标题');
-    const date = info.ct
-      ? new Intl.DateTimeFormat('en-CA', {
-          timeZone: 'Asia/Shanghai',
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-        }).format(new Date(Number(info.ct) * 1000))
-      : '';
-    return [{ title: info.title, date, url: info.link || latestUrl }];
-  });
-}
-
-function mergeRecent(channels) {
-  const labels = { toutiao: '今日头条', weixin: '公众号 · 裘yc的小西瓜', douyin: '抖音' };
-  const all = [];
-  for (const c of channels) {
-    for (const item of c.items || []) {
-      all.push({ ...item, source: labels[c.key] || c.name });
-    }
+  } finally {
+    await browser.close().catch(() => {});
   }
-  const seen = new Set();
-  const perSource = {};
-  return all
-    .filter((it) => it.title && it.url)
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .filter((it) => {
-      if (seen.has(it.url)) return false;
-      seen.add(it.url);
-      perSource[it.source] = (perSource[it.source] || 0) + 1;
-      return perSource[it.source] <= 4;
-    })
-    .slice(0, 8);
 }
 
 async function main() {
   const dry = process.argv.includes('--dry');
   const data = JSON.parse(await fs.readFile(DATA_FILE, 'utf8'));
-  const byKey = Object.fromEntries(data.channels.map((c) => [c.key, c]));
+  const channel = data.channels.find((c) => c.key === 'toutiao');
+  if (!channel?.profileUrl) throw new Error('channels.json 里没有头条 profileUrl');
 
-  if (byKey.toutiao?.profileUrl) {
-    try {
-      const items = await fetchToutiao(byKey.toutiao.profileUrl);
-      byKey.toutiao.items = items;
-      if (items[0]) {
-        byKey.toutiao.links = [
-          { label: '读最新一篇', url: items[0].url },
-          ...(byKey.toutiao.links || []).filter((l) => l.label !== '读最新一篇'),
-        ];
-      }
-      log('头条', items.length, '条，最新：', items[0]?.title || '无');
-    } catch (err) {
-      log('头条失败，保留旧数据：', err.message);
+  try {
+    const items = await fetchToutiao(channel.profileUrl);
+    channel.items = items;
+    if (items[0]) {
+      channel.links = [
+        { label: '读最新一篇', url: items[0].url },
+        ...(channel.links || []).filter((l) => l.label !== '读最新一篇'),
+      ];
     }
+    data.recent = items.slice(0, 6).map((it) => ({ ...it, source: '今日头条' }));
+    data.updated = ymd(Math.floor(Date.now() / 1000));
+    log('头条', items.length, '条，最新：', items[0]?.title || '无');
+  } catch (err) {
+    log('头条失败，保留旧数据：', err.message);
+    process.exitCode = 1;
+    return;
   }
-
-  if (byKey.douyin?.profileUrl) {
-    try {
-      const items = await fetchDouyin(byKey.douyin.profileUrl);
-      byKey.douyin.items = items;
-      if (items[0]) {
-        byKey.douyin.links = [
-          { label: '读最新一条', url: items[0].url },
-          ...(byKey.douyin.links || []).filter((l) => l.label !== '读最新一条'),
-        ];
-      }
-      log('抖音', items.length, '条，最新：', items[0]?.title || '无');
-    } catch (err) {
-      log('抖音失败，保留旧数据：', err.message);
-    }
-  } else {
-    log('抖音还没填 profileUrl，跳过');
-  }
-
-  const wechatLatest = (byKey.weixin?.links || []).find((l) => l.label === '读最新一篇')?.url;
-  if (wechatLatest) {
-    try {
-      const items = await fetchWechat(wechatLatest);
-      byKey.weixin.items = items;
-      log('公众号', items[0]?.title || '无');
-    } catch (err) {
-      log('公众号失败，保留旧数据：', err.message);
-    }
-  }
-
-  data.recent = mergeRecent(data.channels);
-  data.updated = ymd(Math.floor(Date.now() / 1000));
 
   if (dry) {
     console.log(JSON.stringify(data.recent, null, 2));

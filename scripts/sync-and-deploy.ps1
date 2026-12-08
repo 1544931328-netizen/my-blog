@@ -2,8 +2,8 @@
   [switch]$NoPush
 )
 
-# 每天把三平台的新内容同步进 data/channels.json，构建并推送。
-# 头条不需要登录；抖音需要 channels.json 里有 profileUrl；公众号目前只刷新手工指定的最新一篇。
+# 每天把今日头条的新内容同步进 data/channels.json，构建并推送。
+# 头条公开主页不需要登录。
 
 $ErrorActionPreference = 'Continue'
 
