@@ -16,6 +16,21 @@ const url = (p) => (BASE === '/' ? p : BASE.replace(/\/$/, '') + p)
 
 const UNIT = { posts: '篇', gallery: '张', media: '段', cards: '件' }
 
+// 各板块封面：优先用已有照片（webp 走 photos/opt）
+const TILE_IMG = {
+  journal: 'chuangyu',
+  images: 'seed1',
+  videos: 'flower-poster',
+  picks: 'seed3',
+  aesthetics: 'seed2',
+  wiki: 'pen',
+}
+
+const optSet = (base, sizes) => {
+  const p = (w) => url(`/photos/opt/${base}-${w}.webp`)
+  return `src="${p(960)}" srcset="${p(480)} 480w, ${p(960)} 960w, ${p(1440)} 1440w" sizes="${sizes}"`
+}
+
 const countOf = (m) => {
   if (m.kind === 'posts') return posts.length
   try {
@@ -26,14 +41,25 @@ const countOf = (m) => {
   }
 }
 
-const cards = modules
+// 模块页只放内容板块，联系方式不进这个页面
+const homeModules = modules.filter((m) => m.key !== 'contact')
+
+const cards = homeModules
   .map((m) => {
     const n = countOf(m)
     const unit = UNIT[m.kind] || '项'
+    const base = TILE_IMG[m.key]
+    const media = base
+      ? `<img class="tile-bg" ${optSet(base, '(max-width: 900px) 92vw, 46vw')} alt="" loading="lazy" decoding="async">`
+      : '<span class="tile-bg"></span>'
     return `<a class="tile reveal" href="${url(m.route)}">
-        <span class="tile-en">${m.en}</span>
-        <h2 class="tile-title">${m.name}</h2>
-        <p class="tile-desc">${m.desc}</p>
+        ${media}
+        <span class="tile-scrim" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-en">${m.en}</span>
+          <span class="tile-title">${m.name}</span>
+          <span class="tile-desc">${m.desc}</span>
+        </span>
         <span class="tile-foot">${n > 0 ? `${n} ${unit}` : '看看'} <i aria-hidden="true">›</i></span>
       </a>`
   })
@@ -71,7 +97,7 @@ lastUpdated: false
       <img
         src="${url(`${imageBase}-1440.webp`)}"
         srcset="${url(`${imageBase}-480.webp`)} 480w, ${url(`${imageBase}-960.webp`)} 960w, ${url(`${imageBase}-1440.webp`)} 1440w"
-        sizes="(max-width: 900px) 100vw, 52vw"
+        sizes="(max-width: 900px) 100vw, 760px"
         alt="清晨光线下的木桌、白瓷杯与摊开的笔记本"
         loading="eager"
         fetchpriority="high"
@@ -80,7 +106,7 @@ lastUpdated: false
     </figure>
     <div class="hero-copy">
       <p class="hero-eyebrow reveal">${site.tagline || ''}</p>
-      <h1 class="hero-title reveal">把喜欢的东西，<br>一件一件放好。</h1>
+      <h1 class="hero-title reveal">把喜欢的，<br>放在看得见的地方。</h1>
       <p class="hero-sub reveal">${site.description}</p>
       <div class="hero-actions reveal">
         <a class="btn btn-solid" href="${url('/journal/')}">读日志</a>
@@ -90,10 +116,6 @@ lastUpdated: false
   </section>
 
   <section class="module-section" id="modules">
-    <div class="section-head reveal">
-      <h2>七个板块</h2>
-      <p>写的、拍的、用的、想的，各放一处。</p>
-    </div>
     <div class="tile-grid">
       ${cards}
     </div>
@@ -111,11 +133,21 @@ lastUpdated: false
   </section>
 
   <section class="statement reveal">
-    <p>不追热点，不迎合算法。<br>只放真正想留下来的东西。</p>
-    <p class="statement-actions">
-      <a class="btn btn-ghost" href="${url('/now')}">现在在做什么</a>
-      <a class="btn btn-text" href="${url('/archive/')}">看归档 <i aria-hidden="true">›</i></a>
-    </p>
+    <img
+      class="statement-bg"
+      ${optSet('duanqiao', '(max-width: 900px) 92vw, 1064px')}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="statement-veil" aria-hidden="true"></span>
+    <div class="statement-inner">
+      <p>不追热点，不迎合算法。<br>只放真正想留下来的东西。</p>
+      <p class="statement-actions">
+        <a class="btn btn-ghost" href="${url('/now')}">现在在做什么</a>
+        <a class="btn btn-text" href="${url('/archive/')}">看归档 <i aria-hidden="true">›</i></a>
+      </p>
+    </div>
   </section>
 
 </div>
@@ -146,4 +178,4 @@ layout: false
 
 fs.writeFileSync(path.join(root, 'docs/home.md'), home, 'utf-8')
 fs.writeFileSync(path.join(root, 'docs/index.md'), splash, 'utf-8')
-console.log(`[home] 卡片 ${modules.length} 张 / 最新日志 ${latest.length} 篇 / 入口海报已生成`)
+console.log(`[home] 卡片 ${homeModules.length} 张 / 最新日志 ${latest.length} 篇 / 入口海报已生成`)

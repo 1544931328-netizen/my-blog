@@ -13,7 +13,7 @@ lastUpdated: false
       <img
         src="/photos/opt/hero-1440.webp"
         srcset="/photos/opt/hero-480.webp 480w, /photos/opt/hero-960.webp 960w, /photos/opt/hero-1440.webp 1440w"
-        sizes="(max-width: 900px) 100vw, 52vw"
+        sizes="(max-width: 900px) 100vw, 760px"
         alt="清晨光线下的木桌、白瓷杯与摊开的笔记本"
         loading="eager"
         fetchpriority="high"
@@ -22,7 +22,7 @@ lastUpdated: false
     </figure>
     <div class="hero-copy">
       <p class="hero-eyebrow reveal">影像 · 文字 · 器物</p>
-      <h1 class="hero-title reveal">把喜欢的东西，<br>一件一件放好。</h1>
+      <h1 class="hero-title reveal">把喜欢的，<br>放在看得见的地方。</h1>
       <p class="hero-sub reveal">裘维瀚的个人站：照片、视频、长文、随手分享，以及真心在用的东西。</p>
       <div class="hero-actions reveal">
         <a class="btn btn-solid" href="/journal/">读日志</a>
@@ -32,52 +32,66 @@ lastUpdated: false
   </section>
 
   <section class="module-section" id="modules">
-    <div class="section-head reveal">
-      <h2>七个板块</h2>
-      <p>写的、拍的、用的、想的，各放一处。</p>
-    </div>
     <div class="tile-grid">
       <a class="tile reveal" href="/journal/">
-        <span class="tile-en">Journal</span>
-        <h2 class="tile-title">日志</h2>
-        <p class="tile-desc">长文、随笔、过程记录。想到什么写什么，不按题材分类。</p>
+        <img class="tile-bg" src="/photos/opt/chuangyu-960.webp" srcset="/photos/opt/chuangyu-480.webp 480w, /photos/opt/chuangyu-960.webp 960w, /photos/opt/chuangyu-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <span class="tile-scrim" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-en">Journal</span>
+          <span class="tile-title">日志</span>
+          <span class="tile-desc">长文、随笔、过程记录。想到什么写什么，不按题材分类。</span>
+        </span>
         <span class="tile-foot">1 篇 <i aria-hidden="true">›</i></span>
       </a>
       <a class="tile reveal" href="/images/">
-        <span class="tile-en">Images</span>
-        <h2 class="tile-title">图片</h2>
-        <p class="tile-desc">认真拍的和随手记的，都放一处。点开看原图。</p>
+        <img class="tile-bg" src="/photos/opt/seed1-960.webp" srcset="/photos/opt/seed1-480.webp 480w, /photos/opt/seed1-960.webp 960w, /photos/opt/seed1-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <span class="tile-scrim" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-en">Images</span>
+          <span class="tile-title">图片</span>
+          <span class="tile-desc">认真拍的和随手记的，都放一处。点开看原图。</span>
+        </span>
         <span class="tile-foot">5 张 <i aria-hidden="true">›</i></span>
       </a>
       <a class="tile reveal" href="/videos/">
-        <span class="tile-en">Films</span>
-        <h2 class="tile-title">视频</h2>
-        <p class="tile-desc">自己拍、自己剪的短片，也收几段觉得值得反复看的。</p>
+        <img class="tile-bg" src="/photos/opt/flower-poster-960.webp" srcset="/photos/opt/flower-poster-480.webp 480w, /photos/opt/flower-poster-960.webp 960w, /photos/opt/flower-poster-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <span class="tile-scrim" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-en">Films</span>
+          <span class="tile-title">视频</span>
+          <span class="tile-desc">自己拍、自己剪的短片，也收几段觉得值得反复看的。</span>
+        </span>
         <span class="tile-foot">1 段 <i aria-hidden="true">›</i></span>
       </a>
       <a class="tile reveal" href="/picks/">
-        <span class="tile-en">Picks</span>
-        <h2 class="tile-title">品推</h2>
-        <p class="tile-desc">用得久了才敢推荐。写优点，也写它不适合谁。</p>
+        <img class="tile-bg" src="/photos/opt/seed3-960.webp" srcset="/photos/opt/seed3-480.webp 480w, /photos/opt/seed3-960.webp 960w, /photos/opt/seed3-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <span class="tile-scrim" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-en">Picks</span>
+          <span class="tile-title">品推</span>
+          <span class="tile-desc">用得久了才敢推荐。写优点，也写它不适合谁。</span>
+        </span>
         <span class="tile-foot">3 项 <i aria-hidden="true">›</i></span>
       </a>
       <a class="tile reveal" href="/aesthetics/">
-        <span class="tile-en">Aesthetics</span>
-        <h2 class="tile-title">美学笔记</h2>
-        <p class="tile-desc">留白、比例、光线、材质。看见好的，记一笔。</p>
+        <img class="tile-bg" src="/photos/opt/seed2-960.webp" srcset="/photos/opt/seed2-480.webp 480w, /photos/opt/seed2-960.webp 960w, /photos/opt/seed2-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <span class="tile-scrim" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-en">Aesthetics</span>
+          <span class="tile-title">美学笔记</span>
+          <span class="tile-desc">留白、比例、光线、材质。看见好的，记一笔。</span>
+        </span>
         <span class="tile-foot">3 项 <i aria-hidden="true">›</i></span>
       </a>
       <a class="tile reveal" href="/wiki/">
-        <span class="tile-en">Library</span>
-        <h2 class="tile-title">知识库</h2>
-        <p class="tile-desc">踩过的坑、查过的资料、能复用的做法。按主题归档。</p>
+        <img class="tile-bg" src="/photos/opt/pen-960.webp" srcset="/photos/opt/pen-480.webp 480w, /photos/opt/pen-960.webp 960w, /photos/opt/pen-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <span class="tile-scrim" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-en">Library</span>
+          <span class="tile-title">知识库</span>
+          <span class="tile-desc">踩过的坑、查过的资料、能复用的做法。按主题归档。</span>
+        </span>
         <span class="tile-foot">4 项 <i aria-hidden="true">›</i></span>
-      </a>
-      <a class="tile reveal" href="/contact">
-        <span class="tile-en">Contact</span>
-        <h2 class="tile-title">联系方式</h2>
-        <p class="tile-desc">微信、邮箱、GitHub。约片、聊事，或者只是说句话。</p>
-        <span class="tile-foot">看看 <i aria-hidden="true">›</i></span>
       </a>
     </div>
   </section>
@@ -100,11 +114,21 @@ lastUpdated: false
   </section>
 
   <section class="statement reveal">
-    <p>不追热点，不迎合算法。<br>只放真正想留下来的东西。</p>
-    <p class="statement-actions">
-      <a class="btn btn-ghost" href="/now">现在在做什么</a>
-      <a class="btn btn-text" href="/archive/">看归档 <i aria-hidden="true">›</i></a>
-    </p>
+    <img
+      class="statement-bg"
+      src="/photos/opt/duanqiao-960.webp" srcset="/photos/opt/duanqiao-480.webp 480w, /photos/opt/duanqiao-960.webp 960w, /photos/opt/duanqiao-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 1064px"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="statement-veil" aria-hidden="true"></span>
+    <div class="statement-inner">
+      <p>不追热点，不迎合算法。<br>只放真正想留下来的东西。</p>
+      <p class="statement-actions">
+        <a class="btn btn-ghost" href="/now">现在在做什么</a>
+        <a class="btn btn-text" href="/archive/">看归档 <i aria-hidden="true">›</i></a>
+      </p>
+    </div>
   </section>
 
 </div>
