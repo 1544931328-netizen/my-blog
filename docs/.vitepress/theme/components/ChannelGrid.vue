@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { withBase } from 'vitepress'
 import channels from '../../../../data/channels.json'
 
 const copied = ref('')
@@ -29,6 +30,15 @@ const copyText = async (text) => {
 </script>
 
 <template>
+  <div class="desk-ai-strip">
+    <div class="desk-ai-copy">
+      <span class="desk-ai-label">ASK</span>
+      <strong>站内 AI</strong>
+      <span>关于这个站、这些文章，或者随便什么问题，都可以问。</span>
+    </div>
+    <a class="desk-ai-link" :href="withBase('/ask')">去问 AI <i aria-hidden="true">→</i></a>
+  </div>
+
   <div class="desk-grid">
     <article v-for="c in channels.channels" :key="c.key" class="desk-card" :class="`is-${c.key}`">
       <div class="desk-top">
@@ -36,8 +46,16 @@ const copyText = async (text) => {
         <span v-if="c.badge" class="desk-badge">{{ c.badge }}</span>
       </div>
 
-      <h2 class="desk-name">{{ c.name }}</h2>
-      <p class="desk-handle">{{ c.handle }}</p>
+      <div class="desk-head-row">
+        <div class="desk-head-copy">
+          <h2 class="desk-name">{{ c.name }}</h2>
+          <p class="desk-handle">{{ c.handle }}</p>
+        </div>
+        <figure v-if="c.qr" class="desk-qr">
+          <img :src="c.qr" :alt="`${c.name}二维码`" loading="lazy" />
+          <figcaption v-if="c.qrCaption">{{ c.qrCaption }}</figcaption>
+        </figure>
+      </div>
       <p class="desk-desc">{{ c.desc }}</p>
 
       <div class="desk-actions">
