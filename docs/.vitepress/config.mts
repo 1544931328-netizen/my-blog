@@ -56,9 +56,13 @@ export default defineConfig({
         name: '裘维瀚',
         alternateName: ['川屹C/Y', '川屹'],
         url: 'https://ballonecuan.com/about',
-        jobTitle: '作家、医药科技公司负责人',
+        jobTitle: '作家、医药科技公司质量安全负责人',
         description:
-          '裘维瀚，杭州人。起点中文网连载《九州填坑实操指南》《缄月》《阴符：被捡来捡去的无用之人》《黑书诡案：死者的倒影》四部长篇；杭州达维先医药科技有限公司负责人；2013 年在《中成药》发表《葛根煨制前后成分的比较研究》。',
+          '裘维瀚，杭州人，上海中医药大学中药学学士。起点中文网连载《九州填坑实操指南》《缄月》《阴符：被捡来捡去的无用之人》《黑书诡案：死者的倒影》四部长篇；杭州达维先医药科技有限公司质量安全负责人兼管理者代表；2013 年在《中成药》发表《葛根煨制前后成分的比较研究》，署名五件发明专利。',
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: '上海中医药大学'
+        },
         sameAs: [
           'https://www.qidian.com/book/1051714148/',
           'https://www.qidian.com/book/1051878034/',
