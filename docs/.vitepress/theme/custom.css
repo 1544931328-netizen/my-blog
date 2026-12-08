@@ -62,9 +62,9 @@ body {
 /* ---------- 顶部导航 ---------- */
 
 .VPNavBar {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid var(--line-soft);
 }
 
@@ -88,22 +88,28 @@ body {
 }
 
 .VPNavBarMenuLink {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin: 0 2px;
+  padding: 0 13px;
+  border-radius: 980px;
   font-size: 12.5px;
   font-weight: 400;
-  color: var(--ink);
-  opacity: 0.78;
+  color: var(--ink-2);
+  opacity: 1;
   letter-spacing: 0.01em;
-  padding: 0 11px;
+  transition: background 0.22s var(--ease), color 0.22s var(--ease);
 }
 
 .VPNavBarMenuLink:hover {
-  opacity: 1;
+  background: var(--bg-soft);
   color: var(--ink);
 }
 
 .VPNavBarMenuLink.active {
-  color: var(--blue);
-  opacity: 1;
+  background: var(--ink);
+  color: #fff;
 }
 
 .VPNavBarAppearance {
@@ -706,11 +712,11 @@ body {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform 0.8s var(--ease-out);
+  transition: transform 0.45s var(--ease-out);
 }
 
 .ml-figure:hover img {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 
 .ml-cap {
@@ -815,11 +821,11 @@ body {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  transition: transform 0.8s var(--ease-out);
+  transition: transform 0.45s var(--ease-out);
 }
 
 .ml-card-media:hover img {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 
 .ml-card-body {
@@ -997,9 +1003,8 @@ body {
 
 html.rv-ready .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
-  will-change: opacity, transform;
+  transform: translateY(8px);
+  transition: opacity 0.36s var(--ease-out), transform 0.36s var(--ease-out);
 }
 
 html.rv-ready .reveal.is-in {
@@ -1723,4 +1728,221 @@ html.rv-ready .reveal.is-in {
 }
 .statement .btn-ghost:hover {
   background: #ebebef;
+}
+
+/* =========================================================
+   左侧状态栏（/ 首页以外、宽屏可见）
+   ========================================================= */
+
+.sr {
+  position: fixed;
+  top: 128px;
+  left: 44px;
+  width: 196px;
+  z-index: 20;
+}
+
+@media (max-width: 1279px) {
+  .sr {
+    display: none;
+  }
+}
+
+.sr-label {
+  margin: 0 0 14px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+
+.sr-rows {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sr-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sr-row dt {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+
+.sr-row dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink);
+  text-align: right;
+  letter-spacing: -0.003em;
+}
+
+.sr-links {
+  margin-top: 18px;
+  display: flex;
+  gap: 8px;
+}
+
+.sr-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 980px;
+  background: var(--bg-soft);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  text-decoration: none;
+  transition: background 0.22s var(--ease), color 0.22s var(--ease);
+}
+
+.sr-pill:hover {
+  background: #e8e8ed;
+  color: var(--ink);
+}
+
+/* =========================================================
+   顶部搜索：胶囊按钮
+   ========================================================= */
+
+body .DocSearch.DocSearch-Button {
+  height: 30px;
+  margin-left: 6px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 980px;
+  background: var(--bg-soft);
+  box-shadow: none;
+  color: var(--ink-2);
+}
+
+body .DocSearch.DocSearch-Button:hover {
+  background: #e8e8ed;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+body .DocSearch-Button-Placeholder {
+  font-size: 12.5px;
+  padding: 0 6px;
+}
+
+body .DocSearch-Search-Icon {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-3);
+}
+
+body .DocSearch-Button-Keys {
+  gap: 4px;
+  margin-left: 8px;
+}
+
+body .DocSearch-Button-Key {
+  width: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: none;
+  color: var(--ink-3);
+  font-size: 10px;
+  line-height: 16px;
+}
+
+/* =========================================================
+   搜索弹层（对齐整站的圆角卡片语言）
+   ========================================================= */
+
+body .VPLocalSearchBox .backdrop {
+  background: rgba(18, 18, 20, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body .VPLocalSearchBox .shell {
+  width: min(600px, calc(100vw - 40px));
+  margin: 13vh auto 0;
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 34px 90px -30px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+body .VPLocalSearchBox .search-bar {
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 0;
+  background: #fff;
+}
+
+body .VPLocalSearchBox .search-bar:focus-within {
+  border-color: var(--line-soft);
+  box-shadow: none;
+}
+
+body .VPLocalSearchBox .search-bar input {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+body .VPLocalSearchBox .search-bar input::placeholder {
+  color: var(--ink-3);
+}
+
+body .VPLocalSearchBox .results {
+  padding: 8px 8px 12px;
+}
+
+body .VPLocalSearchBox .result {
+  border-radius: 12px;
+}
+
+body .VPLocalSearchBox .result:hover {
+  background: var(--bg-soft);
+}
+
+body .VPLocalSearchBox .result .title {
+  color: var(--ink);
+  font-size: 13.5px;
+}
+
+body .VPLocalSearchBox .result .text {
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+
+body .VPLocalSearchBox .footer {
+  border-top: 1px solid var(--line-soft);
+  background: #fff;
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+body .VPLocalSearchBox .footer .keyboard-key {
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--ink-2);
+}
+
+/* 导航在窄屏时收一收间距，避免挤成一条 */
+@media (max-width: 1180px) {
+  .VPNavBarMenuLink {
+    padding: 0 10px;
+    font-size: 12px;
+  }
 }

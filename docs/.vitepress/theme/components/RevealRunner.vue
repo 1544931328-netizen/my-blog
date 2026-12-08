@@ -61,7 +61,7 @@ onMounted(() => {
   // SPA 切页 / 列表渲染出新卡片时，节点会不断冒出来，用监听兜住
   mo = new MutationObserver(() => {
     if (!document.querySelector('.reveal:not(.is-in)')) return
-    sync(120)
+    sync(60)
   })
   mo.observe(document.getElementById('app') || document.body, { childList: true, subtree: true })
 })
@@ -69,11 +69,14 @@ onMounted(() => {
 watch(
   () => route.path,
   () => {
-    sync(60)
-    setTimeout(() => {
+    clearTimeout(tick)
+    collect()
+    flush()
+    nextTick(() => {
       collect()
       flush()
-    }, 500)
+      setTimeout(flush, 120)
+    })
   }
 )
 

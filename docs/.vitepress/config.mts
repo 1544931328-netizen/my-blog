@@ -9,6 +9,15 @@ const site = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'ut
 const posts = readPosts(path.join(root, 'docs/journal')).filter((p) => !p.draft)
 const years = groupByYear(posts)
 
+// 由 scripts/gen-status.mjs 生成：更新日期、各板块数量、在写/在读
+const statusPath = path.join(root, 'docs', '.vitepress', 'status.json')
+let status: Record<string, any> | null = null
+try {
+  status = JSON.parse(fs.readFileSync(statusPath, 'utf-8'))
+} catch {
+  status = null
+}
+
 // 部署在子路径时（如 GitHub Pages 的 /my-blog/）通过 BLOG_BASE 指定，默认根路径
 const base = (process.env.BLOG_BASE || '/').replace(/\/*$/, '/')
 
@@ -52,6 +61,7 @@ export default defineConfig({
   },
   themeConfig: {
     logo: '/favicon.svg',
+    status,
     nav: [
       { text: '日志', link: '/journal/' },
       { text: '图片', link: '/images/' },

@@ -4,6 +4,7 @@ import { h } from 'vue'
 import ModuleList from './components/ModuleList.vue'
 import Comments from './components/Comments.vue'
 import RevealRunner from './components/RevealRunner.vue'
+import StatusRail from './components/StatusRail.vue'
 import './custom.css'
 
 export default {
@@ -11,7 +12,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'doc-after': () => h(Comments),
-      'layout-bottom': () => h(RevealRunner)
+      'layout-bottom': () => [h(StatusRail), h(RevealRunner)]
     })
   },
   enhanceApp({ app }) {
