@@ -46,7 +46,27 @@ export default defineConfig({
       }
     ],
     ['meta', { name: 'author', content: site.author || '' }],
-    ['meta', { name: 'theme-color', content: '#ffffff' }]
+    ['meta', { name: 'theme-color', content: '#ffffff' }],
+    [
+      'script',
+      { type: 'application/ld+json' },
+      JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: '裘维瀚',
+        alternateName: ['川屹C/Y', '川屹'],
+        url: 'https://ballonecuan.com/about',
+        jobTitle: '作家、摄影师',
+        description:
+          '阅文集团作家，在起点中文网与起点女生网连载《九州填坑实操指南》《缄月》《阴符：被捡来捡去的无用之人》《黑书诡案：死者的倒影》四部长篇，同时拍摄影像、经营个人站 ballonecuan.com。',
+        sameAs: [
+          'https://www.qidian.com/book/1051714148/',
+          'https://www.qdmm.com/book/1051878034/',
+          'https://www.qidian.com/book/1051878331/',
+          'https://www.qidian.com/book/1051938914/'
+        ]
+      })
+    ]
   ],
   sitemap: {
     hostname: (site.url || 'https://ballonecuan.com').replace(/\/+$/, '')
@@ -98,6 +118,7 @@ export default defineConfig({
       { text: '图片', link: '/images/' },
       { text: '视频', link: '/videos/' },
       { text: '品推', link: '/picks/' },
+      { text: '作品', link: '/works/' },
       { text: '美学笔记', link: '/aesthetics/' },
       { text: '知识库', link: '/wiki/' },
       { text: '关于', link: '/about' },

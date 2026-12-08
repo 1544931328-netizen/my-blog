@@ -30,7 +30,7 @@ next: false
 
 
 
-<p class="detail-tags"><span>演示</span></p>
+<p class="detail-tags"><span>短片</span></p>
 
 
 

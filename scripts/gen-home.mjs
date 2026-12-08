@@ -121,6 +121,8 @@ lastUpdated: false
     </div>
   </section>
 
+  <WorksStrip />
+
   <section class="latest-section">
     <div class="section-head reveal">
       <h2>最新日志</h2>
