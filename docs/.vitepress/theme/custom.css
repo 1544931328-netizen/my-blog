@@ -862,6 +862,19 @@ body {
   color: var(--ink-3);
 }
 
+/* giscus 自带直角和细线，套一层圆角容器把边角收住 */
+.comments .giscus {
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.comments .giscus iframe {
+  display: block;
+  width: 100% !important;
+}
+
 /* ---------- 归档 / 标签 ---------- */
 
 .archive-head {
