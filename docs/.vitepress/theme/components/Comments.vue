@@ -14,10 +14,11 @@ const enabled = computed(() => isPost.value && frontmatter.value?.comments !== f
 onMounted(() => {
   if (!enabled.value) return
 
-  // giscus 未安装/配置有误时不要露出英文报错，安静收起来
+  // 只有「没装」「没配」这类硬错误才收起；「还没人评论」属于正常状态，不能藏
   window.addEventListener('message', (e) => {
     if (e.origin !== 'https://giscus.app') return
-    if (e.data?.giscus?.error) broken.value = true
+    const err = e.data && e.data.giscus && e.data.giscus.error
+    if (err && /not installed|not configured|invalid/i.test(String(err))) broken.value = true
   })
 
   if (!holder.value || holder.value.querySelector('script')) return
