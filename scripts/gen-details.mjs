@@ -70,20 +70,19 @@ const heroMedia = (it, kind) => {
   return ''
 }
 
-/** 底部导航 */
+/** 底部导航（编辑部文字链风格） */
 const navBlock = (m, prev, next) => {
   const home = `/${m.key}/`
-  const up =
-    prev
-      ? `<a class="icon-btn" href="${url('/' + m.key + '/' + prev.slug)}" aria-label="上一条">‹ 上一条</a>`
-      : '<span class="icon-btn is-disabled" aria-hidden="true">‹ 上一条</span>'
-  const down =
-    next
-      ? `<a class="icon-btn" href="${url('/' + m.key + '/' + next.slug)}" aria-label="下一条">下一条 ›</a>`
-      : '<span class="icon-btn is-disabled" aria-hidden="true">下一条 ›</span>'
-  return `<nav class="detail-nav">
-  <a class="btn btn-ghost" href="${url(home)}"><i aria-hidden="true">‹</i> 全部${esc(m.name)}</a>
-  <div class="detail-pager">${up}${down}</div>
+  const up = prev
+    ? `<a class="detail-nav-link" href="${url('/' + m.key + '/' + prev.slug)}" aria-label="上一条">← 上一条</a>`
+    : '<span class="detail-nav-link is-disabled" aria-hidden="true">← 上一条</span>'
+  const down = next
+    ? `<a class="detail-nav-link" href="${url('/' + m.key + '/' + next.slug)}" aria-label="下一条">下一条 →</a>`
+    : '<span class="detail-nav-link is-disabled" aria-hidden="true">下一条 →</span>'
+  return `<nav class="detail-nav" aria-label="条目导航">
+  ${up}
+  <a class="detail-nav-link detail-nav-index" href="${url(home)}">回到${esc(m.name)}</a>
+  ${down}
 </nav>`
 }
 

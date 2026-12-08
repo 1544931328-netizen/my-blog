@@ -60,7 +60,7 @@ const rows = () => sortByDate(filtered.value)
 /* ---------- 图片灯箱 ---------- */
 
 const lbIndex = ref(null)
-const galleryItems = computed(() => sortByDate(props.items))
+const galleryItems = computed(() => sortByDate(filtered.value))
 
 const openLb = (i) => {
   if (props.kind !== 'gallery') return
@@ -138,7 +138,7 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
             <span v-for="t in it.tags" :key="t">{{ t }}</span>
           </p>
         </div>
-        <a v-if="detailLink(it)" class="ml-row-go icon-btn" :href="detailLink(it)" :aria-label="`查看：${titleOf(it)}`">查看 ›</a>
+        <a v-if="detailLink(it)" class="ml-row-go" :href="detailLink(it)" :aria-label="`阅读：${titleOf(it)}`">阅读 →</a>
       </article>
     </div>
 
@@ -236,17 +236,22 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
       </article>
     </div>
 
-    <!-- 灯箱 -->
+    <!-- 画廊灯箱 -->
     <Teleport to="body">
       <div v-if="lbItem" class="lb" role="dialog" aria-modal="true" @click.self="closeLb">
-        <button type="button" class="lb-close icon-btn" aria-label="关闭" @click="closeLb">关闭</button>
-        <button type="button" class="lb-step lb-prev icon-btn" aria-label="上一张" @click="step(-1)">‹ 上一张</button>
-        <img class="lb-img" :src="lbItem.file" :alt="lbItem.title || ''" />
-        <button type="button" class="lb-step lb-next icon-btn" aria-label="下一张" @click="step(1)">下一张 ›</button>
-        <p class="lb-cap">
-          <span class="lb-title">{{ lbItem.title }}</span>
-          <span class="lb-meta"><time v-if="lbItem.date">{{ lbItem.date }}</time><template v-if="lbItem.place"> · {{ lbItem.place }}</template></span>
-        </p>
+        <div class="lb-bar">
+          <span class="lb-counter">{{ lbIndex + 1 }} / {{ galleryItems.length }}</span>
+          <button type="button" class="lb-close" aria-label="关闭" @click="closeLb">关闭 ×</button>
+        </div>
+        <button type="button" class="lb-step lb-prev" aria-label="上一张" @click="step(-1)">←</button>
+        <figure class="lb-stage">
+          <img class="lb-img" :src="lbItem.file" :alt="lbItem.title || ''" />
+          <figcaption class="lb-cap">
+            <span class="lb-title">{{ lbItem.title }}</span>
+            <span class="lb-meta"><time v-if="lbItem.date">{{ lbItem.date }}</time><template v-if="lbItem.place"> · {{ lbItem.place }}</template></span>
+          </figcaption>
+        </figure>
+        <button type="button" class="lb-step lb-next" aria-label="下一张" @click="step(1)">→</button>
       </div>
     </Teleport>
   </div>

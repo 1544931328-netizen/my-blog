@@ -36,9 +36,10 @@ next: false
 
 <p class="detail-link"><a class="btn btn-solid" href="/journal/2026-12-07-how-this-blog-works">读全文 <i aria-hidden="true">›</i></a></p>
 
-<nav class="detail-nav">
-  <a class="btn btn-ghost" href="/wiki/"><i aria-hidden="true">‹</i> 全部知识库</a>
-  <div class="detail-pager"><span class="icon-btn is-disabled" aria-hidden="true">‹ 上一条</span><a class="icon-btn" href="/wiki/image-size" aria-label="下一条">下一条 ›</a></div>
+<nav class="detail-nav" aria-label="条目导航">
+  <span class="detail-nav-link is-disabled" aria-hidden="true">← 上一条</span>
+  <a class="detail-nav-link detail-nav-index" href="/wiki/">回到知识库</a>
+  <a class="detail-nav-link" href="/wiki/image-size" aria-label="下一条">下一条 →</a>
 </nav>
 
 </div>

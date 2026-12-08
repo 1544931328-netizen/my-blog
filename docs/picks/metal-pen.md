@@ -42,9 +42,10 @@ next: false
 
 
 
-<nav class="detail-nav">
-  <a class="btn btn-ghost" href="/picks/"><i aria-hidden="true">‹</i> 全部品推</a>
-  <div class="detail-pager"><a class="icon-btn" href="/picks/earbuds" aria-label="上一条">‹ 上一条</a><span class="icon-btn is-disabled" aria-hidden="true">下一条 ›</span></div>
+<nav class="detail-nav" aria-label="条目导航">
+  <a class="detail-nav-link" href="/picks/earbuds" aria-label="上一条">← 上一条</a>
+  <a class="detail-nav-link detail-nav-index" href="/picks/">回到品推</a>
+  <span class="detail-nav-link is-disabled" aria-hidden="true">下一条 →</span>
 </nav>
 
 </div>

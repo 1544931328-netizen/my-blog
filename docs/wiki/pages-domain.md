@@ -36,9 +36,10 @@ next: false
 
 
 
-<nav class="detail-nav">
-  <a class="btn btn-ghost" href="/wiki/"><i aria-hidden="true">‹</i> 全部知识库</a>
-  <div class="detail-pager"><a class="icon-btn" href="/wiki/image-size" aria-label="上一条">‹ 上一条</a><a class="icon-btn" href="/wiki/markdown-rules" aria-label="下一条">下一条 ›</a></div>
+<nav class="detail-nav" aria-label="条目导航">
+  <a class="detail-nav-link" href="/wiki/image-size" aria-label="上一条">← 上一条</a>
+  <a class="detail-nav-link detail-nav-index" href="/wiki/">回到知识库</a>
+  <a class="detail-nav-link" href="/wiki/markdown-rules" aria-label="下一条">下一条 →</a>
 </nav>
 
 </div>

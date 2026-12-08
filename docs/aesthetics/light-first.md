@@ -35,9 +35,10 @@ next: false
 
 
 
-<nav class="detail-nav">
-  <a class="btn btn-ghost" href="/aesthetics/"><i aria-hidden="true">‹</i> 全部美学笔记</a>
-  <div class="detail-pager"><a class="icon-btn" href="/aesthetics/one-thing" aria-label="上一条">‹ 上一条</a><span class="icon-btn is-disabled" aria-hidden="true">下一条 ›</span></div>
+<nav class="detail-nav" aria-label="条目导航">
+  <a class="detail-nav-link" href="/aesthetics/one-thing" aria-label="上一条">← 上一条</a>
+  <a class="detail-nav-link detail-nav-index" href="/aesthetics/">回到美学笔记</a>
+  <span class="detail-nav-link is-disabled" aria-hidden="true">下一条 →</span>
 </nav>
 
 </div>

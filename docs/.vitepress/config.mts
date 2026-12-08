@@ -46,7 +46,22 @@ export default defineConfig({
       }
     ],
     ['meta', { name: 'author', content: site.author || '' }],
-    ['meta', { name: 'theme-color', content: '#ffffff' }],
+    ['meta', { name: 'theme-color', content: '#faf9f6' }],
+    ['link', { rel: 'preconnect', href: 'https://cdn.jsdelivr.net', crossorigin: '' }],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.1/400.css'
+      }
+    ],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.1/500.css'
+      }
+    ],
     [
       'script',
       { type: 'application/ld+json' },
@@ -83,8 +98,8 @@ export default defineConfig({
         {
           rel: 'preload',
           as: 'image',
-          href: `${base}photos/opt/poster-1440.webp`,
-          imagesrcset: `${base}photos/opt/poster-960.webp 960w, ${base}photos/opt/poster-1440.webp 1440w`,
+          href: `${base}photos/opt/splash-1440.webp`,
+          imagesrcset: `${base}photos/opt/splash-960.webp 960w, ${base}photos/opt/splash-1440.webp 1440w`,
           imagesizes: '100vw',
           fetchpriority: 'high'
         }
@@ -119,16 +134,28 @@ export default defineConfig({
     status,
     nav: [
       { text: '日志', link: '/journal/' },
-      { text: '图片', link: '/images/' },
-      { text: '视频', link: '/videos/' },
+      {
+        text: '影像',
+        items: [
+          { text: '图片', link: '/images/' },
+          { text: '视频', link: '/videos/' }
+        ]
+      },
       { text: '品推', link: '/picks/' },
-      { text: '菜艺', link: '/recipes/' },
-      { text: '作品', link: '/works/' },
-      { text: '美学笔记', link: '/aesthetics/' },
-      { text: '知识库', link: '/wiki/' },
-      { text: '头条', link: '/desk' },
-      { text: '关于', link: '/about' },
-      { text: '联系', link: '/contact' }
+      { text: '作品', link: '/works' },
+      {
+        text: '更多',
+        items: [
+          { text: '美学笔记', link: '/aesthetics/' },
+          { text: '菜艺', link: '/recipes/' },
+          { text: '知识库', link: '/wiki/' },
+          { text: '头条', link: '/desk' },
+          { text: '现在', link: '/now' },
+          { text: '归档', link: '/archive/' },
+          { text: '联系', link: '/contact' }
+        ]
+      },
+      { text: '关于', link: '/about' }
     ],
     sidebar: false,
     outline: false,

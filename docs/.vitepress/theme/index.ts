@@ -6,7 +6,6 @@ import WorkGrid from './components/WorkGrid.vue'
 import ChannelGrid from './components/ChannelGrid.vue'
 import Comments from './components/Comments.vue'
 import RevealRunner from './components/RevealRunner.vue'
-import StatusRail from './components/StatusRail.vue'
 import './custom.css'
 
 export default {
@@ -14,7 +13,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'doc-after': () => h(Comments),
-      'layout-bottom': () => [h(StatusRail), h(RevealRunner)]
+      'layout-bottom': () => h(RevealRunner)
     })
   },
   enhanceApp({ app }) {

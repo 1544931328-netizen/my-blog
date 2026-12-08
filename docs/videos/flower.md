@@ -36,9 +36,10 @@ next: false
 
 
 
-<nav class="detail-nav">
-  <a class="btn btn-ghost" href="/videos/"><i aria-hidden="true">‹</i> 全部视频</a>
-  <div class="detail-pager"><span class="icon-btn is-disabled" aria-hidden="true">‹ 上一条</span><span class="icon-btn is-disabled" aria-hidden="true">下一条 ›</span></div>
+<nav class="detail-nav" aria-label="条目导航">
+  <span class="detail-nav-link is-disabled" aria-hidden="true">← 上一条</span>
+  <a class="detail-nav-link detail-nav-index" href="/videos/">回到视频</a>
+  <span class="detail-nav-link is-disabled" aria-hidden="true">下一条 →</span>
 </nav>
 
 </div>

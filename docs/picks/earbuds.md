@@ -42,9 +42,10 @@ next: false
 
 
 
-<nav class="detail-nav">
-  <a class="btn btn-ghost" href="/picks/"><i aria-hidden="true">‹</i> 全部品推</a>
-  <div class="detail-pager"><a class="icon-btn" href="/picks/yingqing-cup" aria-label="上一条">‹ 上一条</a><a class="icon-btn" href="/picks/metal-pen" aria-label="下一条">下一条 ›</a></div>
+<nav class="detail-nav" aria-label="条目导航">
+  <a class="detail-nav-link" href="/picks/yingqing-cup" aria-label="上一条">← 上一条</a>
+  <a class="detail-nav-link detail-nav-index" href="/picks/">回到品推</a>
+  <a class="detail-nav-link" href="/picks/metal-pen" aria-label="下一条">下一条 →</a>
 </nav>
 
 </div>

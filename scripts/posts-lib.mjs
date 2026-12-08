@@ -128,7 +128,7 @@ export function renderPostItem(p, base = '/') {
     .map((t) => `<span class="post-tag">${escapeHtml(t)}</span>`)
     .join('')
   return `<div class="post-item">
-  <a class="post-item-title" style="color:#1d1d1f" href="${base}${p.link.replace(/^\//, '')}">${escapeHtml(p.title)}</a>
+  <a class="post-item-title" href="${base}${p.link.replace(/^\//, '')}">${escapeHtml(p.title)}</a>
   <div class="post-item-meta"><time>${p.date}</time>${tags}</div>
   <p class="post-item-summary">${escapeHtml(p.summary)}</p>
 </div>`
