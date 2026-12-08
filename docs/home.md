@@ -14,7 +14,7 @@ lastUpdated: false
         src="/photos/opt/hero-1440.webp"
         srcset="/photos/opt/hero-480.webp 480w, /photos/opt/hero-960.webp 960w, /photos/opt/hero-1440.webp 1440w"
         sizes="(max-width: 900px) 100vw, 760px"
-        alt="清晨光线下的木桌、白瓷杯与摊开的笔记本"
+        alt="山间日式民宿里，坐在沙发上看书的女性"
         loading="eager"
         fetchpriority="high"
         decoding="async"
@@ -92,6 +92,16 @@ lastUpdated: false
           <span class="tile-desc">踩过的坑、查过的资料、能复用的做法。按主题归档。</span>
         </span>
         <span class="tile-foot">4 项 <i aria-hidden="true">›</i></span>
+      </a>
+      <a class="tile reveal" href="/recipes/">
+        <img class="tile-bg" src="/photos/opt/tile-recipes-960.webp" srcset="/photos/opt/tile-recipes-480.webp 480w, /photos/opt/tile-recipes-960.webp 960w, /photos/opt/tile-recipes-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="eager" decoding="async">
+        <span class="tile-scrim" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-en">Kitchen</span>
+          <span class="tile-title">菜艺</span>
+          <span class="tile-desc">私房菜的方子、火候和翻车记录。想吃了，照着做。</span>
+        </span>
+        <span class="tile-foot">3 道 <i aria-hidden="true">›</i></span>
       </a>
     </div>
   </section>

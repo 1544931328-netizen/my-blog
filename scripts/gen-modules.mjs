@@ -18,7 +18,8 @@ const HINTS = {
   videos: '视频的字段：`title`、`date`、`type`（`bilibili`/`youtube`/`local`）、`id` 或 `src`、`poster`、`summary`。数据在 `data/videos.json`。',
   picks: '品推的字段：`name`、`date`、`image`、`url`、`price`、`comment`、`tags`。数据在 `data/picks.json`。',
   aesthetics: '美学笔记的字段：`title`、`date`、`summary`、`tags`。数据在 `data/aesthetics.json`。',
-  wiki: '知识库的字段：`title`、`date`、`summary`、`tags`、`link`（可指向站内文章）。数据在 `data/wiki.json`。'
+  wiki: '知识库的字段：`title`、`date`、`summary`、`tags`、`link`（可指向站内文章）。数据在 `data/wiki.json`。',
+  recipes: '菜艺的字段：`file`（路径）、`title`、`date`、`place`、`note`（一句话做法）、`tags`。图片放 `docs/public/photos/`，数据在 `data/recipes.json`。'
 }
 
 let written = 0

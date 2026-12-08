@@ -5,6 +5,7 @@ sidebar: false
 aside: false
 outline: false
 lastUpdated: false
+pageClass: works-rail
 ---
 
 <WorkGrid />

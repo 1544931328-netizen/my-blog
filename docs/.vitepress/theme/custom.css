@@ -150,6 +150,14 @@ body .VPNavBarMenuLink.active {
   padding: 0 28px 40px;
 }
 
+@media (min-width: 1320px) {
+  .home {
+    max-width: none;
+    margin: 0;
+    padding: 0 44px 48px 284px;
+  }
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
@@ -168,7 +176,7 @@ body .VPNavBarMenuLink.active {
 .hero-media img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
@@ -408,7 +416,7 @@ body .VPNavBarMenuLink.active {
   margin-left: 2px;
 }
 
-/* 六段不同弧度：外圈大圆角，内圈收小，拼起来是一只玉环 */
+/* 七段不同弧度：外圈大圆角，内圈收小，拼起来是一只玉环 */
 
 .tile:nth-child(1) {
   border-radius: 92px 18px 18px 18px;
@@ -427,11 +435,18 @@ body .VPNavBarMenuLink.active {
 }
 
 .tile:nth-child(5) {
-  border-radius: 18px 18px 18px 92px;
+  border-radius: 46px 18px 18px 18px;
 }
 
 .tile:nth-child(6) {
-  border-radius: 18px 18px 92px 18px;
+  border-radius: 18px 46px 18px 18px;
+}
+
+/* 第七块：菜艺，跨两列收口，下缘压一道大弧 */
+.tile:nth-child(7) {
+  grid-column: 1 / -1;
+  min-height: 300px;
+  border-radius: 18px 18px 92px 92px;
 }
 
 .tile::after {
@@ -1232,6 +1247,11 @@ html.rv-ready .reveal.is-in {
   }
   .tile:nth-child(6) {
     border-radius: 18px 18px 48px 18px;
+  }
+  .tile:nth-child(7) {
+    grid-column: auto;
+    min-height: 240px;
+    border-radius: 48px 18px 18px 48px;
   }
   .tile-body {
     padding: 26px 24px 0;
@@ -2235,6 +2255,20 @@ body .DocSearch-Search-Icon {
 body .DocSearch-Button-Keys {
   gap: 4px;
   margin-left: auto;
+}
+
+@media (max-width: 1099px) {
+  body .VPNavBarMenuLink {
+    padding: 0 9px !important;
+    font-size: 12px !important;
+  }
+  body .DocSearch.DocSearch-Button {
+    max-width: 168px;
+  }
+  body .DocSearch-Button-Placeholder,
+  body .DocSearch-Button-Keys {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) {

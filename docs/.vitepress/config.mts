@@ -58,7 +58,7 @@ export default defineConfig({
         url: 'https://ballonecuan.com/about',
         jobTitle: '作家、医药科技公司质量安全负责人',
         description:
-          '裘维瀚，杭州人，上海中医药大学中药学学士。起点中文网连载《九州填坑实操指南》《缄月》《阴符：被捡来捡去的无用之人》《黑书诡案：死者的倒影》四部长篇；杭州达维先医药科技有限公司质量安全负责人兼管理者代表；2013 年在《中成药》发表《葛根煨制前后成分的比较研究》，署名五件发明专利。',
+          '裘维瀚，杭州人，上海中医药大学中药学学士。起点中文网连载《九州填坑实操指南》《缄月》《阴符：被捡来捡去的无用之人》《黑书诡案：死者的倒影》四部长篇；杭州达维先医药科技有限公司质量安全负责人兼管理者代表；2013 年在《中成药》发表《葛根煨制前后成分的比较研究》，署名四件发明专利。',
         alumniOf: {
           '@type': 'CollegeOrUniversity',
           name: '上海中医药大学'
@@ -122,6 +122,7 @@ export default defineConfig({
       { text: '图片', link: '/images/' },
       { text: '视频', link: '/videos/' },
       { text: '品推', link: '/picks/' },
+      { text: '菜艺', link: '/recipes/' },
       { text: '作品', link: '/works/' },
       { text: '美学笔记', link: '/aesthetics/' },
       { text: '知识库', link: '/wiki/' },

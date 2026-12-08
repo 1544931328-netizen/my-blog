@@ -59,6 +59,17 @@
     "route": "/wiki/"
   },
   {
+    "key": "recipes",
+    "name": "菜艺",
+    "en": "Kitchen",
+    "subtitle": "自己烧的菜",
+    "desc": "私房菜的方子、火候和翻车记录。想吃了，照着做。",
+    "unit": "道",
+    "kind": "gallery",
+    "data": "recipes",
+    "route": "/recipes/"
+  },
+  {
     "key": "contact",
     "name": "联系方式",
     "en": "Contact",

@@ -22,6 +22,7 @@ const TILE_IMG = {
   images: 'tile-images',
   videos: 'tile-videos',
   picks: 'tile-picks',
+  recipes: 'tile-recipes',
   aesthetics: 'tile-aesthetics',
   wiki: 'tile-wiki',
 }
@@ -47,7 +48,7 @@ const homeModules = modules.filter((m) => m.key !== 'contact')
 const cards = homeModules
   .map((m) => {
     const n = countOf(m)
-    const unit = UNIT[m.kind] || '项'
+    const unit = m.unit || UNIT[m.kind] || '项'
     const base = TILE_IMG[m.key]
     const media = base
       ? `<img class="tile-bg" ${optSet(base, '(max-width: 900px) 92vw, 46vw')} alt="" loading="eager" decoding="async">`
@@ -98,7 +99,7 @@ lastUpdated: false
         src="${url(`${imageBase}-1440.webp`)}"
         srcset="${url(`${imageBase}-480.webp`)} 480w, ${url(`${imageBase}-960.webp`)} 960w, ${url(`${imageBase}-1440.webp`)} 1440w"
         sizes="(max-width: 900px) 100vw, 760px"
-        alt="清晨光线下的木桌、白瓷杯与摊开的笔记本"
+        alt="山间日式民宿里，坐在沙发上看书的女性"
         loading="eager"
         fetchpriority="high"
         decoding="async"
@@ -172,7 +173,7 @@ layout: false
     <span class="splash-mark">${site.title}</span>
     <span class="splash-tag">${site.tagline}</span>
   </span>
-  <span class="splash-enter">点击进入 <i aria-hidden="true">›</i></span>
+  <span class="splash-enter">寻迹 <i aria-hidden="true">›</i></span>
 </a>
 `
 
