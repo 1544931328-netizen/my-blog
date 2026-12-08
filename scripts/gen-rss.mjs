@@ -12,7 +12,7 @@ const site = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'ut
 const BASE = (process.env.BLOG_BASE || '/').replace(/\/+$/, '/')
 
 const origin = (site.url || 'https://ballonecuan.com').replace(/\/+$/, '')
-const posts = readPosts(path.join(root, 'docs/posts')).filter((p) => !p.draft)
+const posts = readPosts(path.join(root, 'docs/journal')).filter((p) => !p.draft)
 
 const linkOf = (p) => `${origin}${BASE}${p.link.replace(/^\//, '')}`
 

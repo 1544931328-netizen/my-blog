@@ -9,7 +9,7 @@ import { readPosts, groupByYear, collectTags, renderPostItem, escapeHtml } from 
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const docsDir = path.join(root, 'docs')
-const postsDir = path.join(docsDir, 'posts')
+const postsDir = path.join(docsDir, 'journal')
 const tagsDir = path.join(docsDir, 'tags')
 
 const site = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf-8'))
@@ -37,20 +37,18 @@ ${y.posts.map((p) => renderPostItem(p, BASE)).join('\n')}
   .join('\n\n')
 
 const archiveMd = `---
-title: 观澜亭
+title: 日志
+aside: false
 outline: false
 sidebar: false
 prev: false
 next: false
 ---
 
-<div class="archive-head">
-  <h1 class="module-title">观澜亭</h1>
-  <p class="module-lead">长文与随笔</p>
-  <p>共 <strong>${posts.length}</strong> 篇，按时间倒序。也可以按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 全文搜索。</p>
-</div>
+<h1 class="page-title">日志</h1>
+<p class="page-lead">共 ${posts.length} 篇，按时间倒序。按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 可全文搜索。</p>
 
-${archiveSections || '<p>还没有文章，发布第一篇吧。</p>'}
+${archiveSections || '<p>还没有日志，发布第一篇吧。</p>'}
 `
 fs.writeFileSync(path.join(postsDir, 'index.md'), archiveMd, 'utf-8')
 
@@ -70,8 +68,8 @@ prev: false
 next: false
 ---
 
-<h1 class="module-title">标签</h1>
-<p class="module-lead">按主题翻</p>
+<h1 class="page-title">标签</h1>
+<p class="page-lead">按主题翻。</p>
 
 <div class="tag-cloud">
 ${tagCloud || '<p>还没有标签。</p>'}
@@ -92,8 +90,8 @@ prev: false
 next: false
 ---
 
-<h1 class="module-title">标签 · ${escapeHtml(t.tag)}</h1>
-<p class="module-lead">同类文章</p>
+<h1 class="page-title">${escapeHtml(t.tag)}</h1>
+<p class="page-lead">同类文章。</p>
 
 <div class="archive-head">
   <p>共 ${t.posts.length} 篇，<a href="${BASE}tags/">返回全部标签</a>。</p>

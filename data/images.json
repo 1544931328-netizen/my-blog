@@ -1,0 +1,37 @@
+[
+  {
+    "file": "/photos/glow.jpg",
+    "title": "光",
+    "date": "2026-12-08",
+    "place": "",
+    "note": "黑里的一点蓝紫，什么都不像。"
+  },
+  {
+    "file": "/photos/seed1.jpg",
+    "title": "远山晨雾",
+    "date": "2026-12-07",
+    "place": "杭州",
+    "note": "雾还没散，船先过去了。"
+  },
+  {
+    "file": "/photos/chuangyu.jpg",
+    "title": "雨天，窗",
+    "date": "2026-12-06",
+    "place": "家里",
+    "note": "雨下了整个下午，字没写成。"
+  },
+  {
+    "file": "/photos/seed2.jpg",
+    "title": "白墙枯枝",
+    "date": "2026-12-06",
+    "place": "西湖边",
+    "note": "冬天的影子比枝子好看。"
+  },
+  {
+    "file": "/photos/duanqiao.jpg",
+    "title": "断桥",
+    "date": "2026-12-03",
+    "place": "西湖",
+    "note": "六点到的，桥上只有扫地的师傅。"
+  }
+]

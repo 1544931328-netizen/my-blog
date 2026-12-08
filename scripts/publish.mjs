@@ -39,7 +39,7 @@ loadEnv()
 const TOKEN = process.env.BLOG_GITHUB_TOKEN || ''
 const REPO = process.env.BLOG_GITHUB_REPO || ''
 const BRANCH = process.env.BLOG_GITHUB_BRANCH || 'main'
-const POSTS_DIR = (process.env.BLOG_POSTS_DIR || 'docs/posts').replace(/^\/|\/$/g, '')
+const POSTS_DIR = (process.env.BLOG_POSTS_DIR || 'docs/journal').replace(/^\/|\/$/g, '')
 
 // ---------- 参数解析 ----------
 const argv = process.argv.slice(2)
@@ -209,7 +209,7 @@ async function publish() {
 
   console.log(`✔ ${sha ? '已更新' : '已发布'}：${filePath}`)
   console.log(`  提交：${r.data.commit?.html_url || ''}`)
-  console.log(`  线上地址（构建约 30-60 秒后生效）：/posts/${slug}`)
+  console.log(`  线上地址（构建约 30-60 秒后生效）：/journal/${slug}`)
 }
 
 async function compress(buffer, ext) {

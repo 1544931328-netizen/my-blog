@@ -36,7 +36,7 @@ site.config.json           # 站点标题、描述、作者、GitHub 链接
 
 ## 写文章
 
-在 `docs/posts/` 新建 `日期-英文短标题.md`：
+在 `docs/journal/` 新建 `日期-英文短标题.md`：
 
 ```markdown
 ---

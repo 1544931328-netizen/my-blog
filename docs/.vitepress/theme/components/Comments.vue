@@ -8,7 +8,7 @@ const holder = ref(null)
 const broken = ref(false)
 
 // 只在单篇文章下挂评论：模块页、归档、标签、关于都不挂
-const isPost = computed(() => /^\/posts\/[^/]+\/?$/.test(route.path))
+const isPost = computed(() => /^\/journal\/[^/]+\/?$/.test(route.path))
 const enabled = computed(() => isPost.value && frontmatter.value?.comments !== false)
 
 onMounted(() => {

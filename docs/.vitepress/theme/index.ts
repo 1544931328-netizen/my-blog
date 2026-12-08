@@ -3,13 +3,15 @@ import type { Theme } from 'vitepress'
 import { h } from 'vue'
 import ModuleList from './components/ModuleList.vue'
 import Comments from './components/Comments.vue'
+import RevealRunner from './components/RevealRunner.vue'
 import './custom.css'
 
 export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      'doc-after': () => h(Comments)
+      'doc-after': () => h(Comments),
+      'layout-bottom': () => h(RevealRunner)
     })
   },
   enhanceApp({ app }) {

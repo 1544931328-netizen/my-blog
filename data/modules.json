@@ -1,12 +1,70 @@
 [
-  { "key": "posts", "name": "观澜亭", "subtitle": "长文与随笔", "group": "文", "kind": "posts", "route": "/posts/" },
-  { "key": "novels", "name": "曲院回廊", "subtitle": "小说与连载", "group": "文", "kind": "list", "data": "novels", "route": "/novels/" },
-  { "key": "notes", "name": "养心阁", "subtitle": "心得与随手记", "group": "文", "kind": "list", "data": "notes", "route": "/notes/" },
-  { "key": "photography", "name": "留影轩", "subtitle": "摄影作品", "group": "影", "kind": "gallery", "data": "photography", "route": "/photography/" },
-  { "key": "gallery", "name": "拾光池", "subtitle": "日常影像", "group": "影", "kind": "gallery", "data": "gallery", "route": "/gallery/" },
-  { "key": "videos", "name": "观戏台", "subtitle": "视频", "group": "影", "kind": "media", "data": "videos", "route": "/videos/" },
-  { "key": "music", "name": "听松小榭", "subtitle": "歌单与声音", "group": "声", "kind": "media", "data": "music", "route": "/music/" },
-  { "key": "places", "name": "游踪亭", "subtitle": "打卡点", "group": "游", "kind": "grid", "data": "places", "route": "/places/" },
-  { "key": "objects", "name": "格物斋", "subtitle": "器物与产品", "group": "物", "kind": "grid", "data": "objects", "route": "/objects/" },
-  { "key": "games", "name": "讲武堂", "subtitle": "游戏", "group": "戏", "kind": "grid", "data": "games", "route": "/games/" }
+  {
+    "key": "journal",
+    "name": "日志",
+    "en": "Journal",
+    "subtitle": "写下来的事",
+    "desc": "长文、随笔、过程记录。想到什么写什么，不按题材分类。",
+    "kind": "posts",
+    "route": "/journal/"
+  },
+  {
+    "key": "images",
+    "name": "图片",
+    "en": "Images",
+    "subtitle": "拍的与留下的",
+    "desc": "认真拍的和随手记的，都放一处。点开看原图。",
+    "kind": "gallery",
+    "data": "images",
+    "route": "/images/"
+  },
+  {
+    "key": "videos",
+    "name": "视频",
+    "en": "Films",
+    "subtitle": "会动的片段",
+    "desc": "自己拍、自己剪的短片，也收几段觉得值得反复看的。",
+    "kind": "media",
+    "data": "videos",
+    "route": "/videos/"
+  },
+  {
+    "key": "picks",
+    "name": "品推",
+    "en": "Picks",
+    "subtitle": "真在用的东西",
+    "desc": "用得久了才敢推荐。写优点，也写它不适合谁。",
+    "kind": "grid",
+    "data": "picks",
+    "route": "/picks/"
+  },
+  {
+    "key": "aesthetics",
+    "name": "美学笔记",
+    "en": "Aesthetics",
+    "subtitle": "关于好看这件事",
+    "desc": "留白、比例、光线、材质。看见好的，记一笔。",
+    "kind": "list",
+    "data": "aesthetics",
+    "route": "/aesthetics/"
+  },
+  {
+    "key": "wiki",
+    "name": "知识库",
+    "en": "Library",
+    "subtitle": "整理过的答案",
+    "desc": "踩过的坑、查过的资料、能复用的做法。按主题归档。",
+    "kind": "list",
+    "data": "wiki",
+    "route": "/wiki/"
+  },
+  {
+    "key": "contact",
+    "name": "联系方式",
+    "en": "Contact",
+    "subtitle": "找到我",
+    "desc": "微信、邮箱、GitHub。约片、聊事，或者只是说句话。",
+    "kind": "page",
+    "route": "/contact"
+  }
 ]

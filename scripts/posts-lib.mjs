@@ -61,7 +61,7 @@ export function readPosts(postsDir) {
     return {
       file,
       slug,
-      link: `/posts/${slug}`,
+      link: `/journal/${slug}`,
       title: String(data.title || slug),
       date,
       year: date.slice(0, 4),

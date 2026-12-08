@@ -1,5 +1,5 @@
 /**
- * 构建前生成首页（园图式布局）
+ * 构建前生成首页（苹果式：大标题 + 卡片网格 + 最新日志）
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -9,7 +9,7 @@ import { readPosts } from './posts-lib.mjs'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const site = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf-8'))
 const modules = JSON.parse(fs.readFileSync(path.join(root, 'data/modules.json'), 'utf-8'))
-const posts = readPosts(path.join(root, 'docs/posts')).filter((p) => !p.draft)
+const posts = readPosts(path.join(root, 'docs/journal')).filter((p) => !p.draft)
 
 const BASE = (process.env.BLOG_BASE || '/').replace(/\/+$/, '/')
 const url = (p) => (BASE === '/' ? p : BASE.replace(/\/$/, '') + p)
@@ -24,10 +24,15 @@ const countOf = (m) => {
   }
 }
 
-const cells = modules
+const cards = modules
   .map((m) => {
     const n = countOf(m)
-    return `<a class="yuan-cell" href="${url(m.route)}"><span class="yuan-group">${m.group}</span><span class="yuan-num">${n > 0 ? n : ''}</span><span class="yuan-name">${m.name}</span><span class="yuan-sub">${m.subtitle}</span></a>`
+    return `<a class="tile reveal" href="${url(m.route)}">
+        <span class="tile-en">${m.en}</span>
+        <h2 class="tile-title">${m.name}</h2>
+        <p class="tile-desc">${m.desc}</p>
+        <span class="tile-foot">${n > 0 ? `${n} 篇` : '看看'} <i aria-hidden="true">›</i></span>
+      </a>`
   })
   .join('\n      ')
 
@@ -35,13 +40,16 @@ const latest = posts.slice(0, 4)
 const latestHtml = latest.length
   ? latest
       .map(
-        (p) => `<li>
-        <a href="${url(p.link)}">${p.title}</a>
-        <time>${p.date || ''}</time>
+        (p) => `<li class="post-row reveal">
+        <a class="post-row-main" href="${url(p.link)}">
+          <span class="post-row-title">${p.title}</span>
+          <span class="post-row-sum">${p.summary || ''}</span>
+        </a>
+        <time class="post-row-date">${p.date || ''}</time>
       </li>`
       )
       .join('\n      ')
-  : '<li class="is-empty">尚无一字。</li>'
+  : '<li class="post-row is-empty">还没有日志，等第一篇。</li>'
 
 const home = `---
 layout: page
@@ -52,33 +60,44 @@ lastUpdated: false
 ---
 
 <div class="home">
-  <header class="home-hero">
-    <span class="home-seal" aria-hidden="true">川</span>
-    <h1 class="home-title">${site.title}</h1>
-    <p class="home-sub">${site.tagline}</p>
-    <p class="home-desc">${site.description}</p>
-  </header>
 
-  <section class="home-section home-yuan" id="yuan">
-    <div class="home-label">园图</div>
-    <div class="yuan-grid">
-      ${cells}
+  <section class="hero">
+    <p class="hero-eyebrow reveal">${site.tagline || ''}</p>
+    <h1 class="hero-title reveal">把喜欢的东西，<br>一件一件放好。</h1>
+    <p class="hero-sub reveal">${site.description}</p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-solid" href="${url('/journal/')}">读日志</a>
+      <a class="btn btn-text" href="#modules">看看全部 <i aria-hidden="true">›</i></a>
     </div>
   </section>
 
-  <section class="home-section home-latest">
-    <div class="home-label">近作</div>
-    <ol class="home-latest-list">
-      ${latestHtml}
-    </ol>
+  <section class="module-section" id="modules">
+    <div class="section-head reveal">
+      <h2>七个板块</h2>
+      <p>写的、拍的、用的、想的，各放一处。</p>
+    </div>
+    <div class="tile-grid">
+      ${cards}
+    </div>
   </section>
 
-  <div class="home-quiet">
-    <span></span>
-    <p>慢一点，但东西都留得住。</p>
-  </div>
+  <section class="latest-section">
+    <div class="section-head reveal">
+      <h2>最新日志</h2>
+      <p>想到什么写什么。</p>
+    </div>
+    <ol class="post-list">
+      ${latestHtml}
+    </ol>
+    <a class="btn btn-text more-link reveal" href="${url('/journal/')}">全部日志 <i aria-hidden="true">›</i></a>
+  </section>
+
+  <section class="statement reveal">
+    <p>不追热点，不迎合算法。<br>只放真正想留下来的东西。</p>
+  </section>
+
 </div>
 `
 
 fs.writeFileSync(path.join(root, 'docs/index.md'), home, 'utf-8')
-console.log(`[home] 园图 ${modules.length} 处 / 近作 ${latest.length} 篇`)
+console.log(`[home] 卡片 ${modules.length} 张 / 最新日志 ${latest.length} 篇`)

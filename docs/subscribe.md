@@ -1,10 +1,15 @@
-# 订阅
+---
+title: 订阅
+aside: false
+outline: false
+---
 
-这里不追更新频率，写好了才发。不想反复来看，有几种安静的办法。
+<h1 class="page-title">订阅</h1>
+<p class="page-lead">写好了才发，不按更新频率。不想来回刷，有几种安静的办法。</p>
 
 ## 用阅读器
 
-RSS 地址就一个：
+RSS 就一个地址：
 
 `https://ballonecuan.com/feed.xml`
 
@@ -12,9 +17,9 @@ RSS 地址就一个：
 
 ## 用邮件
 
-不想装阅读器的话，让 [Blogtrottr](https://blogtrottr.com/?subscribe=https%3A%2F%2Fballonecuan.com%2Ffeed.xml) 把新文章转成邮件——填进去、确认一封验证信，就完事，不用注册账号。
+不想装阅读器，就让 [Blogtrottr](https://blogtrottr.com/?subscribe=https%3A%2F%2Fballonecuan.com%2Ffeed.xml) 把新文章转成邮件——填进去、确认一封验证信，就完事，不用注册账号。
 
-## 直接在微信问我
+## 直接问我
 
 想第一时间知道，或者只是想说句话：**微信同号 13858561202**。
 
