@@ -1159,12 +1159,13 @@ html.rv-ready .reveal.is-in {
   margin-bottom: 6px;
 }
 
-/* 列表行右侧：进入详情的小圆 */
+/* 列表行右侧：进入详情的胶囊 */
 .ml-row-go {
   flex: none;
-  width: 34px;
-  height: 34px;
-  font-size: 15px;
+  height: 32px;
+  min-width: 0;
+  padding: 0 13px;
+  font-size: 12.5px;
   color: var(--ink-2);
 }
 
@@ -1268,14 +1269,18 @@ html.rv-ready .reveal.is-in {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  gap: 4px;
+  min-width: 44px;
+  height: 34px;
+  padding: 0 14px;
   border: none;
-  border-radius: 50%;
+  border-radius: 980px;
   background: var(--bg-soft);
   color: var(--ink);
-  font-size: 18px;
+  font-size: 13px;
   line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition: background 0.22s var(--ease), transform 0.18s var(--ease), color 0.22s var(--ease);
@@ -1477,7 +1482,7 @@ html.rv-ready .reveal.is-in {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 88px 96px;
+  padding: 90px 124px;
   background: rgba(20, 20, 22, 0.82);
   backdrop-filter: saturate(180%) blur(24px);
   -webkit-backdrop-filter: saturate(180%) blur(24px);
@@ -1506,16 +1511,16 @@ html.rv-ready .reveal.is-in {
 .lb-close {
   top: 24px;
   right: 24px;
-  width: 40px;
-  height: 40px;
-  font-size: 20px;
+  height: 36px;
+  padding: 0 16px;
 }
 
 .lb-step {
   top: 50%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
 }
 
 .lb-step:active {

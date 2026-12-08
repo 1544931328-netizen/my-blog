@@ -37,7 +37,7 @@ next: false
 
 <nav class="detail-nav">
   <a class="btn btn-ghost" href="/aesthetics/"><i aria-hidden="true">‹</i> 全部美学笔记</a>
-  <div class="detail-pager"><a class="icon-btn" href="/aesthetics/blank-space" aria-label="上一条">‹</a><a class="icon-btn" href="/aesthetics/light-first" aria-label="下一条">›</a></div>
+  <div class="detail-pager"><a class="icon-btn" href="/aesthetics/blank-space" aria-label="上一条">‹ 上一条</a><a class="icon-btn" href="/aesthetics/light-first" aria-label="下一条">下一条 ›</a></div>
 </nav>
 
 </div>

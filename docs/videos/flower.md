@@ -38,7 +38,7 @@ next: false
 
 <nav class="detail-nav">
   <a class="btn btn-ghost" href="/videos/"><i aria-hidden="true">‹</i> 全部视频</a>
-  <div class="detail-pager"><span class="icon-btn is-disabled" aria-hidden="true">‹</span><span class="icon-btn is-disabled" aria-hidden="true">›</span></div>
+  <div class="detail-pager"><span class="icon-btn is-disabled" aria-hidden="true">‹ 上一条</span><span class="icon-btn is-disabled" aria-hidden="true">下一条 ›</span></div>
 </nav>
 
 </div>

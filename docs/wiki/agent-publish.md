@@ -38,7 +38,7 @@ next: false
 
 <nav class="detail-nav">
   <a class="btn btn-ghost" href="/wiki/"><i aria-hidden="true">‹</i> 全部知识库</a>
-  <div class="detail-pager"><span class="icon-btn is-disabled" aria-hidden="true">‹</span><a class="icon-btn" href="/wiki/image-size" aria-label="下一条">›</a></div>
+  <div class="detail-pager"><span class="icon-btn is-disabled" aria-hidden="true">‹ 上一条</span><a class="icon-btn" href="/wiki/image-size" aria-label="下一条">下一条 ›</a></div>
 </nav>
 
 </div>
