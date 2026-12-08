@@ -285,10 +285,25 @@ body .VPNavBarMenuLink.active {
   letter-spacing: 0;
 }
 
+/* 六大板块：同一只玉环切出的六段，外圈一道细玉线收口 */
+
 .tile-grid {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
+}
+
+.tile-grid::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  border-radius: 118px;
+  border: 1px solid rgba(116, 143, 123, 0.38);
+  box-shadow: inset 0 0 0 5px rgba(245, 246, 248, 0.6), inset 0 0 0 6px rgba(116, 143, 123, 0.14);
+  pointer-events: none;
 }
 
 /* 板块卡：整卡铺照片，底部一条渐变灰白光带放计数 */
@@ -323,10 +338,10 @@ body .VPNavBarMenuLink.active {
   z-index: -1;
   background: linear-gradient(
     180deg,
-    rgba(11, 15, 21, 0.64) 0%,
-    rgba(11, 15, 21, 0.34) 42%,
-    rgba(11, 15, 21, 0.1) 64%,
-    rgba(11, 15, 21, 0) 82%
+    rgba(14, 18, 24, 0.5) 0%,
+    rgba(14, 18, 24, 0.24) 44%,
+    rgba(14, 18, 24, 0.06) 68%,
+    rgba(14, 18, 24, 0) 86%
   );
 }
 
@@ -360,6 +375,7 @@ body .VPNavBarMenuLink.active {
   font-weight: 600;
   letter-spacing: -0.02em;
   color: #fff;
+  text-shadow: 0 1px 14px rgba(10, 14, 20, 0.42);
 }
 
 .tile-desc {
@@ -368,8 +384,9 @@ body .VPNavBarMenuLink.active {
   margin: 10px 0 22px;
   font-size: 13px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.86);
   letter-spacing: 0;
+  text-shadow: 0 1px 10px rgba(10, 14, 20, 0.4);
 }
 
 .tile-foot {
@@ -390,6 +407,42 @@ body .VPNavBarMenuLink.active {
 .tile-foot i {
   font-style: normal;
   margin-left: 2px;
+}
+
+/* 六段不同弧度：外圈大圆角，内圈收小，拼起来是一只玉环 */
+
+.tile:nth-child(1) {
+  border-radius: 92px 18px 18px 18px;
+}
+
+.tile:nth-child(2) {
+  border-radius: 18px 92px 18px 18px;
+}
+
+.tile:nth-child(3) {
+  border-radius: 46px 18px 18px 46px;
+}
+
+.tile:nth-child(4) {
+  border-radius: 18px 46px 46px 18px;
+}
+
+.tile:nth-child(5) {
+  border-radius: 18px 18px 18px 92px;
+}
+
+.tile:nth-child(6) {
+  border-radius: 18px 18px 92px 18px;
+}
+
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* 最新日志 */
@@ -1160,9 +1213,26 @@ html.rv-ready .reveal.is-in {
   }
   .tile-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .tile-grid::before {
+    inset: -12px;
+    border-radius: 60px;
   }
   .tile {
     min-height: 260px;
+  }
+  .tile:nth-child(1),
+  .tile:nth-child(4),
+  .tile:nth-child(5) {
+    border-radius: 48px 18px 18px 18px;
+  }
+  .tile:nth-child(2),
+  .tile:nth-child(3) {
+    border-radius: 18px 48px 18px 18px;
+  }
+  .tile:nth-child(6) {
+    border-radius: 18px 18px 48px 18px;
   }
   .tile-body {
     padding: 26px 24px 0;
@@ -2324,8 +2394,8 @@ body:has(.splash) {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(10, 10, 12, 0.34) 0%, rgba(10, 10, 12, 0.06) 34%, rgba(10, 10, 12, 0.2) 62%, rgba(10, 10, 12, 0.86) 100%),
-    radial-gradient(120% 90% at 50% 36%, rgba(10, 10, 12, 0) 0%, rgba(10, 10, 12, 0.32) 100%);
+    linear-gradient(180deg, rgba(10, 10, 12, 0.18) 0%, rgba(10, 10, 12, 0.03) 30%, rgba(10, 10, 12, 0.1) 56%, rgba(10, 10, 12, 0.62) 100%),
+    radial-gradient(120% 90% at 50% 36%, rgba(10, 10, 12, 0) 0%, rgba(10, 10, 12, 0.16) 100%);
 }
 
 .splash-copy {

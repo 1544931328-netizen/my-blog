@@ -16,14 +16,14 @@ const url = (p) => (BASE === '/' ? p : BASE.replace(/\/$/, '') + p)
 
 const UNIT = { posts: '篇', gallery: '张', media: '段', cards: '件' }
 
-// 各板块封面：优先用已有照片（webp 走 photos/opt）
+// 各板块封面：统一的东方美学静物系列（设计图，非风景）
 const TILE_IMG = {
-  journal: 'chuangyu',
-  images: 'seed1',
-  videos: 'flower-poster',
-  picks: 'seed3',
-  aesthetics: 'seed2',
-  wiki: 'pen',
+  journal: 'tile-journal',
+  images: 'tile-images',
+  videos: 'tile-videos',
+  picks: 'tile-picks',
+  aesthetics: 'tile-aesthetics',
+  wiki: 'tile-wiki',
 }
 
 const optSet = (base, sizes) => {
@@ -121,8 +121,6 @@ lastUpdated: false
     </div>
   </section>
 
-  <WorksStrip />
-
   <section class="latest-section">
     <div class="section-head reveal">
       <h2>最新日志</h2>
@@ -137,7 +135,7 @@ lastUpdated: false
   <section class="statement reveal">
     <img
       class="statement-bg"
-      ${optSet('duanqiao', '(max-width: 900px) 92vw, 1064px')}
+      ${optSet('statement', '(max-width: 900px) 92vw, 1064px')}
       alt=""
       loading="lazy"
       decoding="async"
@@ -162,8 +160,8 @@ layout: false
 <a class="splash" href="${url('/home/')}" aria-label="进入 ${site.title}">
   <img
     class="splash-bg"
-    src="${url('/photos/opt/poster-1440.webp')}"
-    srcset="${url('/photos/opt/poster-960.webp')} 960w, ${url('/photos/opt/poster-1440.webp')} 1440w"
+    src="${url('/photos/opt/splash-1440.webp')}"
+    srcset="${url('/photos/opt/splash-960.webp')} 960w, ${url('/photos/opt/splash-1440.webp')} 1440w"
     sizes="100vw"
     alt=""
     fetchpriority="high"

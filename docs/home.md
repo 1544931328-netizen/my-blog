@@ -34,7 +34,7 @@ lastUpdated: false
   <section class="module-section" id="modules">
     <div class="tile-grid">
       <a class="tile reveal" href="/journal/">
-        <img class="tile-bg" src="/photos/opt/chuangyu-960.webp" srcset="/photos/opt/chuangyu-480.webp 480w, /photos/opt/chuangyu-960.webp 960w, /photos/opt/chuangyu-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <img class="tile-bg" src="/photos/opt/tile-journal-960.webp" srcset="/photos/opt/tile-journal-480.webp 480w, /photos/opt/tile-journal-960.webp 960w, /photos/opt/tile-journal-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
         <span class="tile-scrim" aria-hidden="true"></span>
         <span class="tile-body">
           <span class="tile-en">Journal</span>
@@ -44,7 +44,7 @@ lastUpdated: false
         <span class="tile-foot">1 篇 <i aria-hidden="true">›</i></span>
       </a>
       <a class="tile reveal" href="/images/">
-        <img class="tile-bg" src="/photos/opt/seed1-960.webp" srcset="/photos/opt/seed1-480.webp 480w, /photos/opt/seed1-960.webp 960w, /photos/opt/seed1-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <img class="tile-bg" src="/photos/opt/tile-images-960.webp" srcset="/photos/opt/tile-images-480.webp 480w, /photos/opt/tile-images-960.webp 960w, /photos/opt/tile-images-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
         <span class="tile-scrim" aria-hidden="true"></span>
         <span class="tile-body">
           <span class="tile-en">Images</span>
@@ -54,7 +54,7 @@ lastUpdated: false
         <span class="tile-foot">5 张 <i aria-hidden="true">›</i></span>
       </a>
       <a class="tile reveal" href="/videos/">
-        <img class="tile-bg" src="/photos/opt/flower-poster-960.webp" srcset="/photos/opt/flower-poster-480.webp 480w, /photos/opt/flower-poster-960.webp 960w, /photos/opt/flower-poster-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <img class="tile-bg" src="/photos/opt/tile-videos-960.webp" srcset="/photos/opt/tile-videos-480.webp 480w, /photos/opt/tile-videos-960.webp 960w, /photos/opt/tile-videos-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
         <span class="tile-scrim" aria-hidden="true"></span>
         <span class="tile-body">
           <span class="tile-en">Films</span>
@@ -64,7 +64,7 @@ lastUpdated: false
         <span class="tile-foot">1 段 <i aria-hidden="true">›</i></span>
       </a>
       <a class="tile reveal" href="/picks/">
-        <img class="tile-bg" src="/photos/opt/seed3-960.webp" srcset="/photos/opt/seed3-480.webp 480w, /photos/opt/seed3-960.webp 960w, /photos/opt/seed3-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <img class="tile-bg" src="/photos/opt/tile-picks-960.webp" srcset="/photos/opt/tile-picks-480.webp 480w, /photos/opt/tile-picks-960.webp 960w, /photos/opt/tile-picks-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
         <span class="tile-scrim" aria-hidden="true"></span>
         <span class="tile-body">
           <span class="tile-en">Picks</span>
@@ -74,7 +74,7 @@ lastUpdated: false
         <span class="tile-foot">3 项 <i aria-hidden="true">›</i></span>
       </a>
       <a class="tile reveal" href="/aesthetics/">
-        <img class="tile-bg" src="/photos/opt/seed2-960.webp" srcset="/photos/opt/seed2-480.webp 480w, /photos/opt/seed2-960.webp 960w, /photos/opt/seed2-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <img class="tile-bg" src="/photos/opt/tile-aesthetics-960.webp" srcset="/photos/opt/tile-aesthetics-480.webp 480w, /photos/opt/tile-aesthetics-960.webp 960w, /photos/opt/tile-aesthetics-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
         <span class="tile-scrim" aria-hidden="true"></span>
         <span class="tile-body">
           <span class="tile-en">Aesthetics</span>
@@ -84,7 +84,7 @@ lastUpdated: false
         <span class="tile-foot">3 项 <i aria-hidden="true">›</i></span>
       </a>
       <a class="tile reveal" href="/wiki/">
-        <img class="tile-bg" src="/photos/opt/pen-960.webp" srcset="/photos/opt/pen-480.webp 480w, /photos/opt/pen-960.webp 960w, /photos/opt/pen-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
+        <img class="tile-bg" src="/photos/opt/tile-wiki-960.webp" srcset="/photos/opt/tile-wiki-480.webp 480w, /photos/opt/tile-wiki-960.webp 960w, /photos/opt/tile-wiki-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="" loading="lazy" decoding="async">
         <span class="tile-scrim" aria-hidden="true"></span>
         <span class="tile-body">
           <span class="tile-en">Library</span>
@@ -95,8 +95,6 @@ lastUpdated: false
       </a>
     </div>
   </section>
-
-  <WorksStrip />
 
   <section class="latest-section">
     <div class="section-head reveal">
@@ -118,7 +116,7 @@ lastUpdated: false
   <section class="statement reveal">
     <img
       class="statement-bg"
-      src="/photos/opt/duanqiao-960.webp" srcset="/photos/opt/duanqiao-480.webp 480w, /photos/opt/duanqiao-960.webp 960w, /photos/opt/duanqiao-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 1064px"
+      src="/photos/opt/statement-960.webp" srcset="/photos/opt/statement-480.webp 480w, /photos/opt/statement-960.webp 960w, /photos/opt/statement-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 1064px"
       alt=""
       loading="lazy"
       decoding="async"
