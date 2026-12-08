@@ -1159,6 +1159,23 @@ html.rv-ready .reveal.is-in {
   margin-bottom: 6px;
 }
 
+/* 列表行右侧：进入详情的小圆 */
+.ml-row-go {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.vp-doc a.ml-row-go {
+  color: var(--ink-2);
+}
+
+.vp-doc a.ml-row-go:hover {
+  color: var(--ink);
+}
+
 /* ============================================================
    二级 / 三级界面：筛选芯片、详情页、灯箱、归档时间线
    统一原则：只用圆角矩形与圆，不出现直角
@@ -1510,14 +1527,25 @@ html.rv-ready .reveal.is-in {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 26px;
+  bottom: 32px;
   margin: 0;
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 13.5px;
+  font-size: 14px;
+}
+
+.lb-title {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.lb-meta {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.55);
+  font-variant-numeric: tabular-nums;
 }
 
 .lb-title {
@@ -1533,8 +1561,8 @@ html.rv-ready .reveal.is-in {
 
 .tl-year-block {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 22px;
   padding: 34px 0 10px;
   border-top: 1px solid var(--line);
   margin-top: 34px;

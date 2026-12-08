@@ -127,6 +127,7 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
             <span v-for="t in it.tags" :key="t">{{ t }}</span>
           </p>
         </div>
+        <a v-if="detailLink(it)" class="ml-row-go icon-btn" :href="detailLink(it)" :aria-label="`查看：${titleOf(it)}`">›</a>
       </article>
     </div>
 
