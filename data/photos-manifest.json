@@ -109,6 +109,23 @@
     ],
     "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBQCdASoYABgAPuVgqk0pJaQiMBgMASAciWMAux/8gVtjgFG2ShcqlOQ8TCjxPXiYAP7AUW6H4ndIMciRoxt/tFMXwn4GcU3+mturatBUsv8qSOvwuXycQpZhIg1c/niKAcypP19elEkoiOyNZTrx8rtAFswuSoRoAAAA"
   },
+  "/photos/music-fengrenyuan.jpg": {
+    "w": 750,
+    "h": 750,
+    "widths": [
+      480
+    ],
+    "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwBACdASoYABgAPuluq1CpJqOiqAqpIB0JZwDE2BbJQrY681+fqGcLYHajOvykAP7sDq/zPFUoN4ckNaqhZvtD+n2IKNevbMENqin0h0k4tm6090EfRJpxk0palAhiRZyL3ZBPmbcDG8CWkWq/hAJoAAA="
+  },
+  "/photos/music-zonghuo.jpg": {
+    "w": 800,
+    "h": 800,
+    "widths": [
+      480,
+      960
+    ],
+    "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBQCdASoYABgAPulcqU4pJKOiMBgMASAdCWMAsOwMeWQlQ0P6jQpA/ytcqdnpMGIwAP7cbbYNMUFLZGVaN3KzikIXo2olErkb+gRDrGDKLalo+mIdFNwCgufK67vr9AtB5cmewYCSAAAA"
+  },
   "/photos/people-01.jpg": {
     "w": 1600,
     "h": 2844,

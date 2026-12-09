@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "title": "纵火",
+    "artist": "刘烁七",
+    "platform": "qq",
+    "id": "0041wMwb2Qo0l4",
+    "link": "https://c6.y.qq.com/base/fcgi-bin/u?__=1bBde8ZlqaHt",
+    "cover": "music-zonghuo",
+    "date": "2026-12-09"
+  },
+  {
+    "title": "疯人院",
+    "artist": "林子 / 袁顶顶",
+    "platform": "netease",
+    "id": "3433941406",
+    "link": "https://163cn.tv/bmZlWxUB",
+    "cover": "music-fengrenyuan",
+    "date": "2026-12-09"
+  }
+]

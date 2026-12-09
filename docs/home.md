@@ -99,10 +99,10 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Music</span>
-            <span class="tile-count">进入</span>
+            <span class="tile-count">2 首</span>
           </div>
           <h3 class="tile-title">音乐</h3>
-          <p class="tile-desc">网易云上循环的几首。点一下就能听。</p>
+          <p class="tile-desc">最近在循环的几首。点一下就能听。</p>
         </div>
       </a>
     </div>

@@ -1056,6 +1056,7 @@ body .VPLocalSearchBox .shell {
 .vp-doc .mw-title,
 .vp-doc .mw-sub,
 .vp-doc .mw-note,
+.vp-doc .mw-tip,
 .vp-doc .mw-empty-title,
 .vp-doc .mw-empty-hint {
   margin-top: 0;
@@ -1103,6 +1104,13 @@ body .VPLocalSearchBox .shell {
   font-size: 15px;
   line-height: 1.8;
   color: var(--ink-2);
+}
+
+.vp-doc .mw-tip {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-3);
 }
 
 .mw-list {
@@ -1162,7 +1170,9 @@ body .VPLocalSearchBox .shell {
 .mw-sub {
   margin: 4px 0 0;
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
   font-size: 13px;
   color: var(--ink-3);
 }
@@ -1170,6 +1180,25 @@ body .VPLocalSearchBox .shell {
 .mw-date {
   font-family: var(--vp-font-family-mono);
   font-size: 12px;
+}
+
+.mw-tag {
+  padding: 1px 9px 2px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.mw-cover {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 12px 22px -14px rgba(22, 21, 20, 0.6), var(--inner-top);
 }
 
 .mw-play {
@@ -1184,9 +1213,14 @@ body .VPLocalSearchBox .shell {
   color: #faf9f6;
   font-size: 13.5px;
   letter-spacing: 0.08em;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 12px 24px -14px rgba(22, 21, 20, 0.7);
   transition: transform var(--dur-1) var(--ease-soft), background var(--dur-1) var(--ease-soft);
+}
+
+a.mw-play {
+  text-decoration: none;
 }
 
 .mw-play:hover {
@@ -1569,5 +1603,18 @@ img {
   .lb-step {
     width: 44px;
     height: 44px;
+  }
+
+  .mw-head {
+    gap: 12px;
+  }
+
+  .mw-index {
+    display: none;
+  }
+
+  .mw-cover {
+    width: 48px;
+    height: 48px;
   }
 }

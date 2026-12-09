@@ -155,8 +155,8 @@ export default defineConfig({
     },
     socialLinks,
     footer: {
-      message: `© ${new Date().getFullYear()} ${site.author || site.title}`,
-      copyright: `${site.title} · 微信 ${site.phone || ''}`
+      message: `© ${new Date().getFullYear()} ${site.title}`,
+      copyright: `${site.tagline || ''} · 微信 ${site.phone || ''}`.replace(/^ · /, '')
     }
   }
 })
