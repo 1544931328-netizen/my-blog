@@ -1,5 +1,189 @@
 [
   {
+    "file": "/photos/people-01.jpg",
+    "title": "小熊和它的主人",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "出门前非要自己抱着，一路抱到路口。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-02.jpg",
+    "title": "黄卫衣",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "老街的影子落在她身上，站了半天不肯走。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-03.jpg",
+    "title": "林子里",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "蹲在树边研究一片叶子，叫了三声才回头。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-04.jpg",
+    "title": "红毛衣",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "刚睡醒，头顶还翘着一撮。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-05.jpg",
+    "title": "第一口",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "勺子递到嘴边，眉头先皱了一下。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-06.jpg",
+    "title": "西瓜球",
+    "date": "2026-12-09",
+    "place": "杭州",
+    "note": "围栏里的球一个一个往外搬，搬完还要再搬回来。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-07.jpg",
+    "title": "看风景的人",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "站在高处看了很久，一句话也没说。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-08.jpg",
+    "title": "和 M 豆",
+    "date": "2026-12-09",
+    "place": "杭州",
+    "note": "坐在大玩偶脚边，半天没挪窝。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-09.jpg",
+    "title": "草地",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "刚学会走，摇摇晃晃也要自己来。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-10.jpg",
+    "title": "窗边",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "光从窗户打进来，她正好回头。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-11.jpg",
+    "title": "下午茶",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "一口一块，吃得很认真。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-12.jpg",
+    "title": "喝奶",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "抱着奶瓶不撒手，喝到一半睡着了。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-13.jpg",
+    "title": "花墙下",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "路过一面画满花的墙，停下来拍了一张。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-14.jpg",
+    "title": "三个人的下午",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "姐姐在给妹妹喂东西，场面一度很忙。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-15.jpg",
+    "title": "沙滩上",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "挖沙的工具摆了一地，两个人各忙各的。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-16.jpg",
+    "title": "摇摇车",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "坐上去就不肯下来，音乐一响人就晃。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-17.jpg",
+    "title": "回头",
+    "date": "2026-12-09",
+    "place": "杭州",
+    "note": "走在前面忽然回头看我，站住不走了。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/people-18.jpg",
+    "title": "又是小熊",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "还是那只小熊，换了个地方抱。",
+    "tags": ["人"]
+  },
+  {
+    "file": "/photos/cat-01.jpg",
+    "title": "瘫着",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "占了整张沙发，谁也不许坐。",
+    "tags": ["猫"]
+  },
+  {
+    "file": "/photos/cat-02.jpg",
+    "title": "毛球",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "脸是黑的，胸是白的，坐着像一只毛绒玩具。",
+    "tags": ["猫"]
+  },
+  {
+    "file": "/photos/cat-03.jpg",
+    "title": "看镜头",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "难得正眼看我一回。",
+    "tags": ["猫"]
+  },
+  {
+    "file": "/photos/ginkgo.jpg",
+    "title": "银杏",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "天蓝得发假，衬着一树黄叶。",
+    "tags": ["风景"]
+  },
+  {
+    "file": "/photos/autumn-pond.jpg",
+    "title": "秋天的池塘",
+    "date": "2026-12-09",
+    "place": "",
+    "note": "水面上铺满落叶，红的那几棵最抢镜。",
+    "tags": ["风景"]
+  },
+  {
     "file": "/photos/glow.jpg",
     "title": "光",
     "date": "2026-12-08",

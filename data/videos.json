@@ -1,5 +1,103 @@
 [
   {
+    "title": "出门走走",
+    "slug": "walk-outside",
+    "date": "2026-12-09",
+    "type": "local",
+    "src": "/videos/walk-outside.mp4",
+    "poster": "/photos/opt/walk-outside-poster-960.webp",
+    "summary": "牵着小朋友走过栈桥和街口，三分半钟的日常。",
+    "body": [
+      "拿着 Pocket 4 随手拍的，镜头一直在往前走，没有目的地。",
+      "开头那段栈桥最好看，傍晚的光斜着打在木板上。后面进了街区，拍了些橱窗和路口。"
+    ],
+    "tags": ["日常", "孩子"]
+  },
+  {
+    "title": "Daily Life",
+    "slug": "daily-collage",
+    "date": "2026-12-09",
+    "type": "local",
+    "src": "/videos/daily-collage.mp4",
+    "poster": "/photos/opt/daily-collage-poster-960.webp",
+    "summary": "路上的车流、客厅里的小人、一桌没收拾的饭，拼成十九秒。",
+    "body": [
+      "三段素材拼在一起的短片：路上的车、家里的客厅、还有一桌没收拾的饭。",
+      "配乐和字幕都是后加的，凑一个 #Daily Life 的意思。"
+    ],
+    "tags": ["日常"]
+  },
+  {
+    "title": "傍晚的高架",
+    "slug": "evening-road",
+    "date": "2026-12-09",
+    "type": "local",
+    "src": "/videos/evening-road.mp4",
+    "poster": "/photos/opt/evening-road-poster-960.webp",
+    "summary": "车里拍的黄昏路况，一分钟。",
+    "body": [
+      "天还没全黑，前车尾灯一排排亮起来，中控屏上是正在放的那首歌。",
+      "原片带抖音水印，没做处理。"
+    ],
+    "tags": ["行车"]
+  },
+  {
+    "title": "湖边",
+    "slug": "lakeside",
+    "date": "2026-12-09",
+    "type": "local",
+    "src": "/videos/lakeside.mp4",
+    "poster": "/photos/opt/lakeside-poster-960.webp",
+    "summary": "栈道、树影和两个人的背影。",
+    "body": [
+      "Pieces of my life，一段在湖边走的记录。",
+      "竖屏，两边留了黑边。"
+    ],
+    "tags": ["日常", "风景"]
+  },
+  {
+    "title": "今天很 OK",
+    "slug": "today-ok",
+    "date": "2026-12-09",
+    "type": "local",
+    "src": "/videos/today-ok.mp4",
+    "poster": "/photos/opt/today-ok-poster-960.webp",
+    "summary": "四格拼贴，小朋友在家玩球。",
+    "body": [
+      "四段几秒的片段拼进一个圆形的画框里，中间写了四个大字。",
+      "小孩的精力是真的好。"
+    ],
+    "tags": ["日常", "孩子"]
+  },
+  {
+    "title": "热爱生活",
+    "slug": "love-life",
+    "date": "2026-12-09",
+    "type": "local",
+    "src": "/videos/love-life.mp4",
+    "poster": "/photos/opt/love-life-poster-960.webp",
+    "summary": "池塘、栈道和一片绿。",
+    "body": [
+      "一段以绿色为主的短片：池塘边的树、石板栈道，还有走在前面的两个人。",
+      "上下留了很宽的绿边，标题就压在上面。"
+    ],
+    "tags": ["风景"]
+  },
+  {
+    "title": "日常 Vlog",
+    "slug": "daily-vlog",
+    "date": "2026-12-09",
+    "type": "local",
+    "src": "/videos/daily-vlog.mp4",
+    "poster": "/photos/opt/daily-vlog-poster-960.webp",
+    "summary": "亭子、湖面和跑在前面的孩子。",
+    "body": [
+      "秋天的太阳很好，亭子下面有风。",
+      "小孩一路跑，镜头一路跟。"
+    ],
+    "tags": ["日常", "孩子"]
+  },
+  {
     "title": "一段示例影片",
     "slug": "flower",
     "date": "2026-12-07",
@@ -15,4 +113,3 @@
     "tags": ["短片"]
   }
 ]
-

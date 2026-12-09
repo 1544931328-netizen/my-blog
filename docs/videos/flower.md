@@ -37,7 +37,7 @@ next: false
 
 
 <nav class="detail-nav" aria-label="条目导航">
-  <span class="detail-nav-link is-disabled" aria-hidden="true">← 上一条</span>
+  <a class="detail-nav-link" href="/videos/daily-vlog" aria-label="上一条">← 上一条</a>
   <a class="detail-nav-link detail-nav-index" href="/videos/">回到视频</a>
   <span class="detail-nav-link is-disabled" aria-hidden="true">下一条 →</span>
 </nav>

@@ -43,7 +43,7 @@ next: false
 
 
 <nav class="detail-nav" aria-label="条目导航">
-  <span class="detail-nav-link is-disabled" aria-hidden="true">← 上一条</span>
+  <a class="detail-nav-link" href="/picks/mijia-pressure-cooker-5l" aria-label="上一条">← 上一条</a>
   <a class="detail-nav-link detail-nav-index" href="/picks/">回到品推</a>
   <a class="detail-nav-link" href="/picks/earbuds" aria-label="下一条">下一条 →</a>
 </nav>

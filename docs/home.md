@@ -34,7 +34,7 @@ lastUpdated: false
   <a class="now-strip reveal" href="/now">
     <span class="now-label">此刻</span>
     <span class="now-text">在写《长篇仙侠》 卷二 · 在读《仙剑神曲》</span>
-    <span class="now-meta">更新于 12.08 <i aria-hidden="true">→</i></span>
+    <span class="now-meta">更新于 12.09 <i aria-hidden="true">→</i></span>
   </a>
 
   <section class="module-section" id="modules">
@@ -48,7 +48,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Journal</span>
-            <span class="tile-count">1 篇</span>
+            <span class="tile-count">2 篇</span>
           </div>
           <h3 class="tile-title">日志</h3>
           <p class="tile-desc">长文、随笔、过程记录。想到什么写什么，不按题材分类。</p>
@@ -59,7 +59,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Images</span>
-            <span class="tile-count">5 张</span>
+            <span class="tile-count">28 张</span>
           </div>
           <h3 class="tile-title">图片</h3>
           <p class="tile-desc">认真拍的和随手记的，都放一处。点开看原图。</p>
@@ -70,7 +70,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Video</span>
-            <span class="tile-count">1 段</span>
+            <span class="tile-count">8 段</span>
           </div>
           <h3 class="tile-title">视频</h3>
           <p class="tile-desc">自己拍、自己剪的短片，也收几段觉得值得反复看的。</p>
@@ -81,7 +81,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Picks</span>
-            <span class="tile-count">3 件</span>
+            <span class="tile-count">4 件</span>
           </div>
           <h3 class="tile-title">品推</h3>
           <p class="tile-desc">用得久了才敢推荐。写优点，也写它不适合谁。</p>
@@ -134,6 +134,13 @@ lastUpdated: false
       <a class="btn btn-text" href="/journal/">全部日志 <i aria-hidden="true">→</i></a>
     </div>
     <ol class="post-list">
+      <li class="post-row reveal">
+        <time class="post-row-date">2026-12-09</time>
+        <a class="post-row-main" href="/journal/2026-12-09-qiushi-elevated-road">
+          <span class="post-row-title">六点半的秋石高架</span>
+          <span class="post-row-sum">降温的早上六点半，雨里的秋石高架上，一场加塞和一次急刹。</span>
+        </a>
+      </li>
       <li class="post-row reveal">
         <time class="post-row-date">2026-12-07</time>
         <a class="post-row-main" href="/journal/2026-12-07-how-this-blog-works">

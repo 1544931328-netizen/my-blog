@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-08",
-  "week": 15,
+  "updated": "2026-12-09",
+  "week": 45,
   "counts": {
-    "posts": 1,
-    "images": 5,
-    "videos": 1,
-    "picks": 3
+    "posts": 2,
+    "images": 28,
+    "videos": 8,
+    "picks": 4
   },
   "latest": {
-    "date": "2026-12-08",
-    "title": "光",
-    "href": "/images/",
-    "kind": "图片"
+    "date": "2026-12-09",
+    "title": "六点半的秋石高架",
+    "href": "/journal/2026-12-09-qiushi-elevated-road",
+    "kind": "日志"
   },
   "writing": "长篇仙侠",
   "writingPct": 38,
