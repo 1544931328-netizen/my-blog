@@ -1,12 +1,12 @@
 ---
-title: 美学笔记
+title: 美学
 description: 留白、比例、光线、材质。看见好的，记一笔。
 aside: false
 outline: false
 lastUpdated: false
 ---
 
-<h1 class="page-title">美学笔记</h1>
+<h1 class="page-title">美学</h1>
 <p class="page-lead">留白、比例、光线、材质。看见好的，记一笔。</p>
 
 <script setup>

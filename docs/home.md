@@ -73,13 +73,13 @@ lastUpdated: false
     </div>
     <div class="tile-grid tile-grid-secondary">
       <a class="tile reveal" href="/aesthetics/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-aesthetics-960.webp" srcset="/photos/opt/tile-aesthetics-480.webp 480w, /photos/opt/tile-aesthetics-960.webp 960w, /photos/opt/tile-aesthetics-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="美学笔记" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-aesthetics-960.webp" srcset="/photos/opt/tile-aesthetics-480.webp 480w, /photos/opt/tile-aesthetics-960.webp 960w, /photos/opt/tile-aesthetics-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="美学" loading="lazy" decoding="async"></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Aesthetics</span>
             <span class="tile-count">进入</span>
           </div>
-          <h3 class="tile-title">美学笔记</h3>
+          <h3 class="tile-title">美学</h3>
           <p class="tile-desc">留白、比例、光线、材质。看见好的，记一笔。</p>
         </div>
       </a>

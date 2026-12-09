@@ -200,7 +200,7 @@ layout: false
       <a href="${url('/journal/')}">日志</a>
       <a href="${url('/images/')}">影像</a>
       <a href="${url('/works')}">作品</a>
-      <a href="${url('/about')}">关于</a>
+      <a href="${url('/about')}">简介</a>
     </nav>
   </header>
 

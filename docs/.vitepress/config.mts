@@ -137,14 +137,9 @@ export default defineConfig({
       { text: '影像', link: '/images/' },
       { text: '品推', link: '/picks/' },
       { text: '作品', link: '/works' },
-      {
-        text: '更多',
-        items: [
-          { text: '美学笔记', link: '/aesthetics/' },
-          { text: '菜艺', link: '/recipes/' }
-        ]
-      },
-      { text: '关于', link: '/about' }
+      { text: '美学', link: '/aesthetics/' },
+      { text: '菜艺', link: '/recipes/' },
+      { text: '简介', link: '/about' }
     ],
     sidebar: false,
     outline: false,

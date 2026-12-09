@@ -1170,6 +1170,45 @@ body:has(.splash) {
   color: var(--ink);
 }
 
+/* =========================================================
+   简介页 · 作品四行（书名 + 副标 + 规格）
+   ========================================================= */
+
+.work-lines {
+  margin: 26px 0 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.vp-doc .work-line {
+  padding: 18px 0 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.vp-doc .work-line-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.vp-doc .work-line-sub {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.vp-doc .work-line-meta {
+  margin: 0;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+
 .post-meta {
   margin: -10px 0 38px;
   font-family: var(--vp-font-family-mono);
