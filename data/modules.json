@@ -13,8 +13,8 @@
     "name": "影像",
     "en": "Images",
     "subtitle": "拍的与留下的",
-    "desc": "认真拍的和随手记的，都放一处。点开看原图。",
-    "kind": "gallery",
+    "desc": "按日子排。点开看大图。",
+    "kind": "timeline",
     "data": "images",
     "route": "/images/"
   },
@@ -48,5 +48,16 @@
     "kind": "gallery",
     "data": "recipes",
     "route": "/recipes/"
+  },
+  {
+    "key": "music",
+    "name": "音乐",
+    "en": "Music",
+    "subtitle": "在听的",
+    "desc": "网易云上循环的几首。点一下就能听。",
+    "unit": "首",
+    "kind": "music",
+    "data": "music",
+    "route": "/music/"
   }
 ]

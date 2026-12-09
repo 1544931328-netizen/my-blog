@@ -6,7 +6,8 @@ const props = defineProps({
   items: { type: Array, default: () => [] },
   hint: { type: String, default: '' },
   base: { type: String, default: '' },
-  prefix: { type: String, default: '/' }
+  prefix: { type: String, default: '/' },
+  cover: { type: String, default: '' }
 })
 
 const activeTag = ref('')
@@ -18,6 +19,11 @@ const titleOf = (it) => it.title || it.name || (it.text ? it.text.slice(0, 24) :
 
 const join = (p) => props.prefix.replace(/\/+$/, '') + p
 
+/* 空态题图 */
+const coverUrl = computed(() =>
+  props.cover ? join(`/photos/opt/${props.cover}-1440.webp`) : ''
+)
+
 /* 本地图片走优化后的多尺寸 webp，列表里只拉小图 */
 const isLocalPhoto = (file) => typeof file === 'string' && file.startsWith('/photos/')
 const optUrl = (file, w) => {
@@ -28,6 +34,9 @@ const optUrl = (file, w) => {
 const srcSetOf = (file) =>
   isLocalPhoto(file) ? `${optUrl(file, 480)} 480w, ${optUrl(file, 960)} 960w` : ''
 const srcOf = (file) => (isLocalPhoto(file) ? optUrl(file, 960) : file)
+
+/* 灯箱只拉 1440 压缩图，不拉原图 */
+const lbSrc = (file) => (isLocalPhoto(file) ? optUrl(file, 1440) : file)
 
 const detailLink = (it) => {
   if (it.link) return join(it.link)
@@ -110,9 +119,13 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
       </button>
     </div>
 
-    <div v-if="!rows().length" class="ml-empty">
-      <p class="ml-empty-title">这里还空着</p>
-      <p v-if="hint" class="ml-empty-hint">{{ hint }}</p>
+    <div v-if="!rows().length" class="ml-empty" :class="{ 'has-cover': coverUrl }">
+      <img v-if="coverUrl" class="ml-empty-cover" :src="coverUrl" alt="" loading="lazy" decoding="async" />
+      <span v-if="coverUrl" class="ml-empty-veil" aria-hidden="true" />
+      <div class="ml-empty-panel">
+        <p class="ml-empty-title">这里还空着</p>
+        <p v-if="hint" class="ml-empty-hint">{{ hint }}</p>
+      </div>
     </div>
 
     <!-- 列表：美学笔记 -->
@@ -200,7 +213,7 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
         </div>
         <button type="button" class="lb-step lb-prev" aria-label="上一张" @click="step(-1)">←</button>
         <figure class="lb-stage">
-          <img class="lb-img" :src="lbItem.file" :alt="lbItem.title || ''" />
+          <img class="lb-img" :src="lbSrc(lbItem.file)" :alt="lbItem.title || ''" decoding="async" />
           <figcaption class="lb-cap">
             <span class="lb-title">{{ lbItem.title }}</span>
             <span class="lb-meta"><time v-if="lbItem.date">{{ lbItem.date }}</time><template v-if="lbItem.place"> · {{ lbItem.place }}</template></span>

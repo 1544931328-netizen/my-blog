@@ -13,4 +13,4 @@ lastUpdated: false
 import items from '../../data/recipes.json'
 </script>
 
-<ModuleList kind="gallery" :items="items" base="/recipes" prefix="/" hint="还没有菜。" />
+<ModuleList kind="gallery" :items="items" base="/recipes" prefix="/" cover="tile-recipes" hint="还没有菜。" />

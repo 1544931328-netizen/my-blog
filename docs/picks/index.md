@@ -13,4 +13,4 @@ lastUpdated: false
 import items from '../../data/picks.json'
 </script>
 
-<ModuleList kind="grid" :items="items" base="/picks" prefix="/" hint="还没有写品推。用得久了才会写。" />
+<ModuleList kind="grid" :items="items" base="/picks" prefix="/" cover="tile-picks" hint="还没有写品推。用得久了才会写。" />

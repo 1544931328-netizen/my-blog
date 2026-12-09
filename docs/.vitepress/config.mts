@@ -47,21 +47,6 @@ export default defineConfig({
     ],
     ['meta', { name: 'author', content: site.author || '' }],
     ['meta', { name: 'theme-color', content: '#faf9f6' }],
-    ['link', { rel: 'preconnect', href: 'https://cdn.jsdelivr.net', crossorigin: '' }],
-    [
-      'link',
-      {
-        rel: 'stylesheet',
-        href: 'https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.1/400.css'
-      }
-    ],
-    [
-      'link',
-      {
-        rel: 'stylesheet',
-        href: 'https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.1/500.css'
-      }
-    ],
     [
       'script',
       { type: 'application/ld+json' },
@@ -139,6 +124,7 @@ export default defineConfig({
       { text: '作品', link: '/works' },
       { text: '美学', link: '/aesthetics/' },
       { text: '菜艺', link: '/recipes/' },
+      { text: '音乐', link: '/music/' },
       { text: '简介', link: '/about' }
     ],
     sidebar: false,

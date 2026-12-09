@@ -49,14 +49,14 @@ lastUpdated: false
         </div>
       </a>
       <a class="tile reveal" href="/images/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-images-960.webp" srcset="/photos/opt/tile-images-480.webp 480w, /photos/opt/tile-images-960.webp 960w, /photos/opt/tile-images-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="影像" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><img class="tile-img" src="/photos/opt/autumn-pond-960.webp" srcset="/photos/opt/autumn-pond-480.webp 480w, /photos/opt/autumn-pond-960.webp 960w, /photos/opt/autumn-pond-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="影像" loading="lazy" decoding="async"></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Images</span>
             <span class="tile-count">23 张</span>
           </div>
           <h3 class="tile-title">影像</h3>
-          <p class="tile-desc">认真拍的和随手记的，都放一处。点开看原图。</p>
+          <p class="tile-desc">按日子排。点开看大图。</p>
         </div>
       </a>
       <a class="tile reveal" href="/picks/">
@@ -92,6 +92,17 @@ lastUpdated: false
           </div>
           <h3 class="tile-title">菜艺</h3>
           <p class="tile-desc">私房菜的方子、火候和翻车记录。想吃了，照着做。</p>
+        </div>
+      </a>
+      <a class="tile reveal is-wide" href="/music/">
+        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-music-960.webp" srcset="/photos/opt/tile-music-480.webp 480w, /photos/opt/tile-music-960.webp 960w, /photos/opt/tile-music-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 56vw" alt="音乐" loading="lazy" decoding="async"></figure>
+        <div class="tile-body">
+          <div class="tile-meta">
+            <span class="tile-en">Music</span>
+            <span class="tile-count">进入</span>
+          </div>
+          <h3 class="tile-title">音乐</h3>
+          <p class="tile-desc">网易云上循环的几首。点一下就能听。</p>
         </div>
       </a>
     </div>

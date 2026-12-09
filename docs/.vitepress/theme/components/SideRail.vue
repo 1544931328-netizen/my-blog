@@ -188,6 +188,7 @@ const quickLinks = [
   { text: '作品', link: '/works' },
   { text: '美学', link: '/aesthetics/' },
   { text: '菜艺', link: '/recipes/' },
+  { text: '音乐', link: '/music/' },
   { text: '标签', link: '/tags/' },
   { text: '简介', link: '/about' }
 ]

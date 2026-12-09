@@ -14,14 +14,15 @@ const posts = readPosts(path.join(root, 'docs/journal')).filter((p) => !p.draft)
 const BASE = (process.env.BLOG_BASE || '/').replace(/\/+$/, '/')
 const url = (p) => (BASE === '/' ? p : BASE.replace(/\/$/, '') + p)
 
-const UNIT = { posts: '篇', gallery: '张', cards: '件', grid: '件' }
+const UNIT = { posts: '篇', gallery: '张', cards: '件', grid: '件', timeline: '张', music: '首' }
 
 const TILE_IMG = {
   journal: 'tile-journal',
-  images: 'tile-images',
+  images: 'autumn-pond', // 用自己拍的秋日池塘当封面，影像页本来就是这些照片
   picks: 'tile-picks',
   recipes: 'tile-recipes',
-  aesthetics: 'tile-aesthetics'
+  aesthetics: 'tile-aesthetics',
+  music: 'tile-music'
 }
 
 const optSet = (base, sizes) => {
@@ -44,7 +45,7 @@ const primaryKeys = new Set(['journal', 'images', 'picks'])
 const primaryModules = homeModules.filter((m) => primaryKeys.has(m.key))
 const secondaryModules = homeModules.filter((m) => !primaryKeys.has(m.key))
 
-const renderCard = (m, sizes) => {
+const renderCard = (m, sizes, extra = '') => {
   const n = countOf(m)
   const unit = m.unit || UNIT[m.kind] || '项'
   const base = TILE_IMG[m.key]
@@ -52,7 +53,7 @@ const renderCard = (m, sizes) => {
     ? `<figure class="tile-media"><img class="tile-img" ${optSet(base, sizes)} alt="${m.name}" loading="lazy" decoding="async"></figure>`
     : ''
   const countText = n > 0 ? `${n} ${unit}` : '进入'
-  return `<a class="tile reveal" href="${url(m.route)}">
+  return `<a class="tile reveal${extra}" href="${url(m.route)}">
         ${media}
         <div class="tile-body">
           <div class="tile-meta">
@@ -69,8 +70,16 @@ const primaryCards = primaryModules
   .map((m) => renderCard(m, '(max-width: 860px) 92vw, 30vw'))
   .join('\n      ')
 
+// 次级卡片数量为奇数时，最后一张横跨整行，避免留一个孤零零的空格
 const secondaryCards = secondaryModules
-  .map((m) => renderCard(m, '(max-width: 860px) 92vw, 46vw'))
+  .map((m, i) => {
+    const isLastOdd = secondaryModules.length % 2 === 1 && i === secondaryModules.length - 1
+    return renderCard(
+      m,
+      isLastOdd ? '(max-width: 860px) 92vw, 56vw' : '(max-width: 860px) 92vw, 46vw',
+      isLastOdd ? ' is-wide' : ''
+    )
+  })
   .join('\n      ')
 
 const latest = posts.slice(0, 4)
@@ -200,13 +209,14 @@ layout: false
       <a href="${url('/journal/')}">日志</a>
       <a href="${url('/images/')}">影像</a>
       <a href="${url('/works')}">作品</a>
+      <a href="${url('/music/')}">音乐</a>
       <a href="${url('/about')}">简介</a>
     </nav>
   </header>
 
   <div class="splash-copy">
     <h1 class="splash-mark">川屹<span class="splash-seal">C/Y</span></h1>
-    <p class="splash-tag">裘维瀚的影像、文字与器物档案</p>
+    <p class="splash-tag">川流不息 · 屹立不倒</p>
     <a class="splash-enter" href="${url('/home/')}">寻迹进入 <i aria-hidden="true">→</i></a>
   </div>
 </div>

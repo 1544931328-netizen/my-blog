@@ -9,6 +9,21 @@ outline: false
 
 <p class="page-chips"><a class="chip" href="/works">作品</a><a class="chip" href="/journal/">日志</a><a class="chip" href="/images/">影像</a><a class="chip" href="/tags/">标签</a></p>
 
+<figure class="page-hero reveal">
+  <img
+    src="/photos/opt/about-desk-1440.webp"
+    srcset="/photos/opt/about-desk-480.webp 480w, /photos/opt/about-desk-960.webp 960w, /photos/opt/about-desk-1440.webp 1440w"
+    sizes="(max-width: 900px) 92vw, 784px"
+    alt="旧木书桌上的笔记本、钢笔、粗陶茶杯和一台胶片相机"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="page-hero-cap">
+    <span class="page-hero-eyebrow">裘维瀚 · 杭州</span>
+    <span class="page-hero-text">写书、盯质量、拍照片，三条线并行。</span>
+  </figcaption>
+</figure>
+
 ## 个人生平
 
 裘维瀚，杭州人。
@@ -108,9 +123,10 @@ outline: false
 ## 怎么读
 
 - **日志**：长一点的、想清楚的事
-- **影像**：拍的与留下的，点开看原图
+- **影像**：拍的与留下的，按日子排，点开看大图
 - **品推**：用得够久才敢写
 - **菜艺**：自己烧的菜，方子和火候都写在里面
 - **美学**：关于好看这件事的零碎观察
+- **音乐**：网易云上循环的几首，点一下就能听
 
 也可以通过 [RSS](/feed.xml) 订阅更新。
