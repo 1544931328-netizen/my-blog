@@ -17,7 +17,7 @@ next: false
 <p class="detail-lead">路上的车流、客厅里的小人、一桌没收拾的饭，拼成十九秒。</p>
 
 <div class="detail-media is-video">
-  <video src="/videos/daily-collage.mp4" poster="/photos/opt/daily-collage-poster-960.webp" controls preload="metadata"></video>
+  <video src="/videos/daily-collage.mp4" poster="/photos/opt/daily-collage-poster-960.webp" controls playsinline preload="none"></video>
 </div>
 
 <div class="detail-body">

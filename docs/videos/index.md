@@ -13,4 +13,4 @@ lastUpdated: false
 import items from '../../data/videos.json'
 </script>
 
-<ModuleList kind="media" :items="items" base="/videos" prefix="/" hint="视频的字段：`title`、`date`、`type`（`bilibili`/`youtube`/`local`）、`id` 或 `src`、`poster`、`summary`。数据在 `data/videos.json`。" />
+<ModuleList kind="media" :items="items" base="/videos" prefix="/" hint="还没有视频。" />

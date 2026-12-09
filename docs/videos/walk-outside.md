@@ -17,7 +17,7 @@ next: false
 <p class="detail-lead">牵着小朋友走过栈桥和街口，三分半钟的日常。</p>
 
 <div class="detail-media is-video">
-  <video src="/videos/walk-outside.mp4" poster="/photos/opt/walk-outside-poster-960.webp" controls preload="metadata"></video>
+  <video src="/videos/walk-outside.mp4" poster="/photos/opt/walk-outside-poster-960.webp" controls playsinline preload="none"></video>
 </div>
 
 <div class="detail-body">

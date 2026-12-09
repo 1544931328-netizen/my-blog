@@ -13,4 +13,4 @@ lastUpdated: false
 import items from '../../data/aesthetics.json'
 </script>
 
-<ModuleList kind="list" :items="items" base="/aesthetics" prefix="/" hint="美学笔记的字段：`title`、`date`、`summary`、`tags`。数据在 `data/aesthetics.json`。" />
+<ModuleList kind="list" :items="items" base="/aesthetics" prefix="/" hint="还没有笔记。看到好的会记一笔。" />

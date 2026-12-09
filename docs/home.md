@@ -48,7 +48,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Journal</span>
-            <span class="tile-count">2 篇</span>
+            <span class="tile-count">1 篇</span>
           </div>
           <h3 class="tile-title">日志</h3>
           <p class="tile-desc">长文、随笔、过程记录。想到什么写什么，不按题材分类。</p>
@@ -59,7 +59,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Images</span>
-            <span class="tile-count">28 张</span>
+            <span class="tile-count">23 张</span>
           </div>
           <h3 class="tile-title">图片</h3>
           <p class="tile-desc">认真拍的和随手记的，都放一处。点开看原图。</p>
@@ -70,7 +70,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Video</span>
-            <span class="tile-count">8 段</span>
+            <span class="tile-count">7 段</span>
           </div>
           <h3 class="tile-title">视频</h3>
           <p class="tile-desc">自己拍、自己剪的短片，也收几段觉得值得反复看的。</p>
@@ -81,7 +81,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Picks</span>
-            <span class="tile-count">4 件</span>
+            <span class="tile-count">1 件</span>
           </div>
           <h3 class="tile-title">品推</h3>
           <p class="tile-desc">用得久了才敢推荐。写优点，也写它不适合谁。</p>
@@ -94,7 +94,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Aesthetics</span>
-            <span class="tile-count">3 项</span>
+            <span class="tile-count">进入</span>
           </div>
           <h3 class="tile-title">美学笔记</h3>
           <p class="tile-desc">留白、比例、光线、材质。看见好的，记一笔。</p>
@@ -105,7 +105,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Library</span>
-            <span class="tile-count">4 项</span>
+            <span class="tile-count">进入</span>
           </div>
           <h3 class="tile-title">知识库</h3>
           <p class="tile-desc">踩过的坑、查过的资料、能复用的做法。按主题归档。</p>
@@ -116,7 +116,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Kitchen</span>
-            <span class="tile-count">3 道</span>
+            <span class="tile-count">进入</span>
           </div>
           <h3 class="tile-title">菜艺</h3>
           <p class="tile-desc">私房菜的方子、火候和翻车记录。想吃了，照着做。</p>
@@ -139,13 +139,6 @@ lastUpdated: false
         <a class="post-row-main" href="/journal/2026-12-09-qiushi-elevated-road">
           <span class="post-row-title">六点半的秋石高架</span>
           <span class="post-row-sum">降温的早上六点半，雨里的秋石高架上，一场加塞和一次急刹。</span>
-        </a>
-      </li>
-      <li class="post-row reveal">
-        <time class="post-row-date">2026-12-07</time>
-        <a class="post-row-main" href="/journal/2026-12-07-how-this-blog-works">
-          <span class="post-row-title">这个博客是怎么搭起来的</span>
-          <span class="post-row-sum">内容存 GitHub、VitePress 构建、GitHub Pages 托管在 ballonecuan.com，智能体通过接口直接发文。</span>
         </a>
       </li>
     </ol>

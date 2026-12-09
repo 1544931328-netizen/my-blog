@@ -17,7 +17,7 @@ next: false
 <p class="detail-lead">栈道、树影和两个人的背影。</p>
 
 <div class="detail-media is-video">
-  <video src="/videos/lakeside.mp4" poster="/photos/opt/lakeside-poster-960.webp" controls preload="metadata"></video>
+  <video src="/videos/lakeside.mp4" poster="/photos/opt/lakeside-poster-960.webp" controls playsinline preload="none"></video>
 </div>
 
 <div class="detail-body">

@@ -17,7 +17,7 @@ next: false
 <p class="detail-lead">四格拼贴，小朋友在家玩球。</p>
 
 <div class="detail-media is-video">
-  <video src="/videos/today-ok.mp4" poster="/photos/opt/today-ok-poster-960.webp" controls preload="metadata"></video>
+  <video src="/videos/today-ok.mp4" poster="/photos/opt/today-ok-poster-960.webp" controls playsinline preload="none"></video>
 </div>
 
 <div class="detail-body">

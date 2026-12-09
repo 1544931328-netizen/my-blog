@@ -7,13 +7,12 @@ next: false
 ---
 
 <h1 class="page-title">归档</h1>
-<p class="page-lead">共 2 篇，按年份倒序列出，点标题进原文。</p>
+<p class="page-lead">共 1 篇，按年份倒序列出，点标题进原文。</p>
 
 <section class="tl-year-block">
-<div class="tl-year">2026<span class="tl-year-count">2</span></div>
+<div class="tl-year">2026<span class="tl-year-count">1</span></div>
 <div class="tl-rows">
 <a class="tl-row" href="/journal/2026-12-09-qiushi-elevated-road"><time>12-09</time><span>六点半的秋石高架</span></a>
-<a class="tl-row" href="/journal/2026-12-07-how-this-blog-works"><time>12-07</time><span>这个博客是怎么搭起来的</span></a>
 </div>
 </section>
 

@@ -179,6 +179,7 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
             :poster="v.poster || undefined"
             :preload="v.poster ? 'none' : 'metadata'"
             controls
+            playsinline
           ></video>
           <iframe
             v-else

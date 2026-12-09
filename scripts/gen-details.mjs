@@ -63,7 +63,7 @@ const heroMedia = (it, kind) => {
       return `<div class="detail-media is-audio">\n  <audio src="${url(mediaSrc(it))}" controls preload="metadata"></audio>\n</div>`
     }
     if (it.type === 'local') {
-      return `<div class="detail-media is-video">\n  <video src="${url(mediaSrc(it))}"${it.poster ? ` poster="${url(it.poster)}"` : ''} controls preload="metadata"></video>\n</div>`
+      return `<div class="detail-media is-video">\n  <video src="${url(mediaSrc(it))}"${it.poster ? ` poster="${url(it.poster)}"` : ''} controls playsinline preload="none"></video>\n</div>`
     }
     return `<div class="detail-media is-video">\n  <iframe src="${mediaSrc(it)}" loading="lazy" frameborder="0" allowfullscreen></iframe>\n</div>`
   }

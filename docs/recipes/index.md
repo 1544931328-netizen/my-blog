@@ -13,4 +13,4 @@ lastUpdated: false
 import items from '../../data/recipes.json'
 </script>
 
-<ModuleList kind="gallery" :items="items" base="/recipes" prefix="/" hint="菜艺的字段：`file`（路径）、`title`、`date`、`place`、`note`（一句话做法）、`tags`。图片放 `docs/public/photos/`，数据在 `data/recipes.json`。" />
+<ModuleList kind="gallery" :items="items" base="/recipes" prefix="/" hint="还没有菜。" />

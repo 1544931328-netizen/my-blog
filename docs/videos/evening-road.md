@@ -17,7 +17,7 @@ next: false
 <p class="detail-lead">车里拍的黄昏路况，一分钟。</p>
 
 <div class="detail-media is-video">
-  <video src="/videos/evening-road.mp4" poster="/photos/opt/evening-road-poster-960.webp" controls preload="metadata"></video>
+  <video src="/videos/evening-road.mp4" poster="/photos/opt/evening-road-poster-960.webp" controls playsinline preload="none"></video>
 </div>
 
 <div class="detail-body">

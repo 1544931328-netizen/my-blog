@@ -17,7 +17,7 @@ next: false
 <p class="detail-lead">池塘、栈道和一片绿。</p>
 
 <div class="detail-media is-video">
-  <video src="/videos/love-life.mp4" poster="/photos/opt/love-life-poster-960.webp" controls preload="metadata"></video>
+  <video src="/videos/love-life.mp4" poster="/photos/opt/love-life-poster-960.webp" controls playsinline preload="none"></video>
 </div>
 
 <div class="detail-body">
