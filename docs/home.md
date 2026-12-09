@@ -31,12 +31,6 @@ lastUpdated: false
     </div>
   </section>
 
-  <a class="now-strip reveal" href="/now">
-    <span class="now-label">此刻</span>
-    <span class="now-text">在写《长篇仙侠》 卷二 · 在读《仙剑神曲》</span>
-    <span class="now-meta">更新于 12.09 <i aria-hidden="true">→</i></span>
-  </a>
-
   <section class="module-section" id="modules">
     <div class="section-head reveal">
       <p class="section-eyebrow">Index</p>
@@ -44,7 +38,7 @@ lastUpdated: false
     </div>
     <div class="tile-grid tile-grid-primary">
       <a class="tile reveal" href="/journal/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-journal-960.webp" srcset="/photos/opt/tile-journal-480.webp 480w, /photos/opt/tile-journal-960.webp 960w, /photos/opt/tile-journal-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="日志" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-journal-960.webp" srcset="/photos/opt/tile-journal-480.webp 480w, /photos/opt/tile-journal-960.webp 960w, /photos/opt/tile-journal-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="日志" loading="lazy" decoding="async"></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Journal</span>
@@ -55,29 +49,18 @@ lastUpdated: false
         </div>
       </a>
       <a class="tile reveal" href="/images/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-images-960.webp" srcset="/photos/opt/tile-images-480.webp 480w, /photos/opt/tile-images-960.webp 960w, /photos/opt/tile-images-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="图片" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-images-960.webp" srcset="/photos/opt/tile-images-480.webp 480w, /photos/opt/tile-images-960.webp 960w, /photos/opt/tile-images-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="影像" loading="lazy" decoding="async"></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Images</span>
             <span class="tile-count">23 张</span>
           </div>
-          <h3 class="tile-title">图片</h3>
+          <h3 class="tile-title">影像</h3>
           <p class="tile-desc">认真拍的和随手记的，都放一处。点开看原图。</p>
         </div>
       </a>
-      <a class="tile reveal" href="/videos/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-videos-960.webp" srcset="/photos/opt/tile-videos-480.webp 480w, /photos/opt/tile-videos-960.webp 960w, /photos/opt/tile-videos-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="视频" loading="lazy" decoding="async"></figure>
-        <div class="tile-body">
-          <div class="tile-meta">
-            <span class="tile-en">Video</span>
-            <span class="tile-count">7 段</span>
-          </div>
-          <h3 class="tile-title">视频</h3>
-          <p class="tile-desc">自己拍、自己剪的短片，也收几段觉得值得反复看的。</p>
-        </div>
-      </a>
       <a class="tile reveal" href="/picks/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-picks-960.webp" srcset="/photos/opt/tile-picks-480.webp 480w, /photos/opt/tile-picks-960.webp 960w, /photos/opt/tile-picks-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="品推" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-picks-960.webp" srcset="/photos/opt/tile-picks-480.webp 480w, /photos/opt/tile-picks-960.webp 960w, /photos/opt/tile-picks-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="品推" loading="lazy" decoding="async"></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Picks</span>
@@ -90,7 +73,7 @@ lastUpdated: false
     </div>
     <div class="tile-grid tile-grid-secondary">
       <a class="tile reveal" href="/aesthetics/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-aesthetics-960.webp" srcset="/photos/opt/tile-aesthetics-480.webp 480w, /photos/opt/tile-aesthetics-960.webp 960w, /photos/opt/tile-aesthetics-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="美学笔记" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-aesthetics-960.webp" srcset="/photos/opt/tile-aesthetics-480.webp 480w, /photos/opt/tile-aesthetics-960.webp 960w, /photos/opt/tile-aesthetics-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="美学笔记" loading="lazy" decoding="async"></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Aesthetics</span>
@@ -100,19 +83,8 @@ lastUpdated: false
           <p class="tile-desc">留白、比例、光线、材质。看见好的，记一笔。</p>
         </div>
       </a>
-      <a class="tile reveal" href="/wiki/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-wiki-960.webp" srcset="/photos/opt/tile-wiki-480.webp 480w, /photos/opt/tile-wiki-960.webp 960w, /photos/opt/tile-wiki-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="知识库" loading="lazy" decoding="async"></figure>
-        <div class="tile-body">
-          <div class="tile-meta">
-            <span class="tile-en">Library</span>
-            <span class="tile-count">进入</span>
-          </div>
-          <h3 class="tile-title">知识库</h3>
-          <p class="tile-desc">踩过的坑、查过的资料、能复用的做法。按主题归档。</p>
-        </div>
-      </a>
       <a class="tile reveal" href="/recipes/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-recipes-960.webp" srcset="/photos/opt/tile-recipes-480.webp 480w, /photos/opt/tile-recipes-960.webp 960w, /photos/opt/tile-recipes-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="菜艺" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-recipes-960.webp" srcset="/photos/opt/tile-recipes-480.webp 480w, /photos/opt/tile-recipes-960.webp 960w, /photos/opt/tile-recipes-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="菜艺" loading="lazy" decoding="async"></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Kitchen</span>
@@ -149,8 +121,8 @@ lastUpdated: false
       <p class="section-eyebrow">Colophon</p>
       <p class="statement-quote">不追热点，不迎合算法。<br>只放真正想留下来的东西。</p>
       <div class="statement-actions">
-        <a class="btn btn-solid" href="/now">现在在做什么</a>
-        <a class="btn btn-text" href="/archive/">看全部归档 <i aria-hidden="true">→</i></a>
+        <a class="btn btn-solid" href="/works">看我的作品</a>
+        <a class="btn btn-text" href="/about">关于我 <i aria-hidden="true">→</i></a>
       </div>
     </div>
     <figure class="statement-media">

@@ -7,7 +7,7 @@ outline: false
 <h1 class="page-title">关于</h1>
 <p class="page-lead">裘维瀚。写小说，做产品安全，也拍照、修东西。</p>
 
-<p class="page-chips"><a class="chip" href="/works/">作品</a><a class="chip" href="/now">现在</a><a class="chip" href="/archive/">归档</a><a class="chip" href="/tags/">标签</a><a class="chip" href="/contact">联系</a></p>
+<p class="page-chips"><a class="chip" href="/works">作品</a><a class="chip" href="/journal/">日志</a><a class="chip" href="/images/">影像</a><a class="chip" href="/tags/">标签</a></p>
 
 ## 简介
 
@@ -50,7 +50,7 @@ outline: false
 
 ## 写作之外
 
-- **影像**：拍照片，剪短片。喜欢清晨的光、桌面上的影子、器物上落的那层灰。
+- **影像**：拍照片。喜欢清晨的光、桌面上的影子、器物上落的那层灰。
 - **器物**：用得够久才敢推荐，优点缺点一起写。
 - **专栏**：精品咖啡、全品类酒饮、香水，以及时政科技和 A 股的吐槽。
 - **建站**：这套版式、这些组件、图片处理和发布流水线，都是自己一行行写的。
@@ -62,10 +62,9 @@ outline: false
 ## 怎么读
 
 - **日志**：长一点的、想清楚的事
-- **图片 / 视频**：拍的、剪的，按风景、光影、日常分好了
+- **影像**：拍的与留下的，点开看原图
 - **品推**：用得够久才敢写
 - **菜艺**：自己烧的菜，方子和火候都写在里面
 - **美学笔记**：关于好看这件事的零碎观察
-- **知识库**：踩过的坑和能复用的做法
 
-也可以只订阅：[RSS](/feed.xml)，或者[找到我](/contact)。
+也可以通过 [RSS](/feed.xml) 订阅更新。

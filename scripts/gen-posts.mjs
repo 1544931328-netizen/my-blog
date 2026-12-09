@@ -47,47 +47,11 @@ next: false
 
 <h1 class="page-title">日志</h1>
 <p class="page-lead">共 ${posts.length} 篇，按时间倒序。按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 可全文搜索。</p>
-<p class="page-chips"><a class="chip" href="${BASE}archive/">归档</a><a class="chip" href="${BASE}tags/">标签</a></p>
+<p class="page-chips"><a class="chip" href="${BASE}tags/">标签</a></p>
 
 ${archiveSections || '<p>还没有日志，发布第一篇吧。</p>'}
 `
 fs.writeFileSync(path.join(postsDir, 'index.md'), archiveMd, 'utf-8')
-
-// ---------- 归档（按年月的时间线） ----------
-const archiveDir = path.join(docsDir, 'archive')
-fs.mkdirSync(archiveDir, { recursive: true })
-
-const timeline = years
-  .map(
-    (y) => `<section class="tl-year-block">
-<div class="tl-year">${y.year}<span class="tl-year-count">${y.posts.length}</span></div>
-<div class="tl-rows">
-${y.posts
-  .map(
-    (p) => `<a class="tl-row" href="${BASE}${p.link.replace(/^\//, '')}"><time>${String(p.date || '').slice(5)}</time><span>${escapeHtml(p.title)}</span></a>`
-  )
-  .join('\n')}
-</div>
-</section>`
-  )
-  .join('\n')
-
-const archivePageMd = `---
-title: 归档
-aside: false
-outline: false
-prev: false
-next: false
----
-
-<h1 class="page-title">归档</h1>
-<p class="page-lead">共 ${posts.length} 篇，按年份倒序列出，点标题进原文。</p>
-
-${timeline || '<p>还没有日志。</p>'}
-
-<p class="page-chips"><a class="chip" href="${BASE}journal/">按时间读</a><a class="chip" href="${BASE}tags/">按标签读</a></p>
-`
-fs.writeFileSync(path.join(archiveDir, 'index.md'), archivePageMd, 'utf-8')
 
 // ---------- 标签总览 ----------
 const tagCloud = tags

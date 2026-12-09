@@ -16,14 +16,6 @@ const sortByDate = (arr) =>
 
 const titleOf = (it) => it.title || it.name || (it.text ? it.text.slice(0, 24) : '无题')
 
-const mediaSrc = (v) => {
-  if (v.type === 'bilibili') return `https://player.bilibili.com/player.html?bvid=${v.id}&page=1&high_quality=1&autoplay=0`
-  if (v.type === 'youtube') return `https://www.youtube.com/embed/${v.id}`
-  return v.src || ''
-}
-
-const isAudio = (v) => v.type === 'audio' || /\.(mp3|wav|m4a|ogg|flac)$/i.test(v.src || '')
-
 const join = (p) => props.prefix.replace(/\/+$/, '') + p
 
 /* 本地图片走优化后的多尺寸 webp，列表里只拉小图 */
@@ -123,7 +115,7 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
       <p v-if="hint" class="ml-empty-hint">{{ hint }}</p>
     </div>
 
-    <!-- 列表：美学笔记、知识库 -->
+    <!-- 列表：美学笔记 -->
     <div v-else-if="kind === 'list'" class="ml-list">
       <article v-for="(it, i) in rows()" :key="i" class="ml-row reveal">
         <div class="ml-row-body">
@@ -164,44 +156,6 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
           <span v-if="p.note" class="ml-cap-note">{{ p.note }}</span>
         </figcaption>
       </figure>
-    </div>
-
-    <!-- 视频 -->
-    <div v-else-if="kind === 'media'" class="ml-media">
-      <article v-for="(v, i) in rows()" :key="i" class="ml-media-item reveal">
-        <div v-if="isAudio(v)" class="ml-sound">
-          <audio :src="mediaSrc(v)" controls preload="metadata"></audio>
-        </div>
-        <div v-else class="ml-frame">
-          <video
-            v-if="v.type === 'local'"
-            :src="mediaSrc(v)"
-            :poster="v.poster || undefined"
-            :preload="v.poster ? 'none' : 'metadata'"
-            controls
-            playsinline
-          ></video>
-          <iframe
-            v-else
-            :src="mediaSrc(v)"
-            loading="lazy"
-            scrolling="no"
-            frameborder="0"
-            allowfullscreen
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          ></iframe>
-        </div>
-        <div class="ml-media-body">
-          <h3 class="ml-row-title">
-            <a v-if="detailLink(v)" :href="detailLink(v)">{{ v.title }}</a>
-            <template v-else>{{ v.title }}</template>
-          </h3>
-          <p class="ml-meta">
-            <time v-if="v.date">{{ v.date }}</time>
-            <template v-if="v.summary"> · {{ v.summary }}</template>
-          </p>
-        </div>
-      </article>
     </div>
 
     <!-- 卡片：品推 -->

@@ -11,24 +11,17 @@ const site = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'ut
 const modules = JSON.parse(fs.readFileSync(path.join(root, 'data', 'modules.json'), 'utf-8'))
 const posts = readPosts(path.join(root, 'docs/journal')).filter((p) => !p.draft)
 
-const manualStatusPath = path.join(root, 'data', 'status.json')
-const manualStatus = fs.existsSync(manualStatusPath)
-  ? JSON.parse(fs.readFileSync(manualStatusPath, 'utf-8'))
-  : {}
-
 const BASE = (process.env.BLOG_BASE || '/').replace(/\/+$/, '/')
 const url = (p) => (BASE === '/' ? p : BASE.replace(/\/$/, '') + p)
 
-const UNIT = { posts: '篇', gallery: '张', media: '段', cards: '件', grid: '件' }
+const UNIT = { posts: '篇', gallery: '张', cards: '件', grid: '件' }
 
 const TILE_IMG = {
   journal: 'tile-journal',
   images: 'tile-images',
-  videos: 'tile-videos',
   picks: 'tile-picks',
   recipes: 'tile-recipes',
-  aesthetics: 'tile-aesthetics',
-  wiki: 'tile-wiki'
+  aesthetics: 'tile-aesthetics'
 }
 
 const optSet = (base, sizes) => {
@@ -36,27 +29,18 @@ const optSet = (base, sizes) => {
   return `src="${p(960)}" srcset="${p(480)} 480w, ${p(960)} 960w, ${p(1440)} 1440w" sizes="${sizes}"`
 }
 
-const allDates = posts.map((p) => p.date).filter(Boolean)
-
 const countOf = (m) => {
   if (m.kind === 'posts') return posts.length
   try {
     const arr = JSON.parse(fs.readFileSync(path.join(root, 'data', `${m.data}.json`), 'utf-8'))
-    if (Array.isArray(arr)) {
-      for (const it of arr) {
-        if (it && it.date) allDates.push(it.date)
-      }
-      return arr.length
-    }
-    return 0
+    return Array.isArray(arr) ? arr.length : 0
   } catch {
     return 0
   }
 }
 
-// 模块页只放内容板块，联系方式不进这个页面
-const homeModules = modules.filter((m) => m.key !== 'contact')
-const primaryKeys = new Set(['journal', 'images', 'videos', 'picks'])
+const homeModules = modules.filter((m) => m.kind !== 'page')
+const primaryKeys = new Set(['journal', 'images', 'picks'])
 const primaryModules = homeModules.filter((m) => primaryKeys.has(m.key))
 const secondaryModules = homeModules.filter((m) => !primaryKeys.has(m.key))
 
@@ -82,28 +66,12 @@ const renderCard = (m, sizes) => {
 }
 
 const primaryCards = primaryModules
-  .map((m) => renderCard(m, '(max-width: 860px) 92vw, 46vw'))
-  .join('\n      ')
-
-const secondaryCards = secondaryModules
   .map((m) => renderCard(m, '(max-width: 860px) 92vw, 30vw'))
   .join('\n      ')
 
-const latestDate = allDates.sort().pop() || ''
-const mmdd = latestDate ? latestDate.slice(5).replace('-', '.') : ''
-
-const nowParts = []
-if (manualStatus.writing) {
-  const activeVol = Array.isArray(manualStatus.writingVolumes)
-    ? manualStatus.writingVolumes[manualStatus.writingVolumes.length - 1]
-    : null
-  const volNote = activeVol && activeVol.name ? ` ${activeVol.name}` : ''
-  nowParts.push(`在写《${manualStatus.writing}》${volNote}`)
-}
-if (manualStatus.reading) {
-  nowParts.push(`在读${manualStatus.reading}`)
-}
-const nowSummary = nowParts.join(' · ') || '静默写作与影像归档中'
+const secondaryCards = secondaryModules
+  .map((m) => renderCard(m, '(max-width: 860px) 92vw, 46vw'))
+  .join('\n      ')
 
 const latest = posts.slice(0, 4)
 const latestHtml = latest.length
@@ -155,12 +123,6 @@ lastUpdated: false
     </div>
   </section>
 
-  <a class="now-strip reveal" href="${url('/now')}">
-    <span class="now-label">此刻</span>
-    <span class="now-text">${nowSummary}</span>
-    <span class="now-meta">${mmdd ? `更新于 ${mmdd}` : '现在'} <i aria-hidden="true">→</i></span>
-  </a>
-
   <section class="module-section" id="modules">
     <div class="section-head reveal">
       <p class="section-eyebrow">Index</p>
@@ -192,8 +154,8 @@ lastUpdated: false
       <p class="section-eyebrow">Colophon</p>
       <p class="statement-quote">不追热点，不迎合算法。<br>只放真正想留下来的东西。</p>
       <div class="statement-actions">
-        <a class="btn btn-solid" href="${url('/now')}">现在在做什么</a>
-        <a class="btn btn-text" href="${url('/archive/')}">看全部归档 <i aria-hidden="true">→</i></a>
+        <a class="btn btn-solid" href="${url('/works')}">看我的作品</a>
+        <a class="btn btn-text" href="${url('/about')}">关于我 <i aria-hidden="true">→</i></a>
       </div>
     </div>
     <figure class="statement-media">

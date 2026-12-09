@@ -1,5 +1,5 @@
 /**
- * 构建前生成模块页（日志以外的六个去处）
+ * 构建前生成模块页（日志以外的板块）
  * 由 npm run build / npm run dev 自动触发
  */
 import fs from 'node:fs'
@@ -14,11 +14,9 @@ const BASE = (process.env.BLOG_BASE || '/').replace(/\/+$/, '/')
 
 // 每个模块的空态提示（只说人话，不暴露字段说明）
 const HINTS = {
-  images: '还没有图片。',
-  videos: '还没有视频。',
+  images: '还没有影像。',
   picks: '还没有写品推。用得久了才会写。',
   aesthetics: '还没有笔记。看到好的会记一笔。',
-  wiki: '还没有条目。踩过的坑会整理进来。',
   recipes: '还没有菜。'
 }
 

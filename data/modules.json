@@ -10,23 +10,13 @@
   },
   {
     "key": "images",
-    "name": "图片",
+    "name": "影像",
     "en": "Images",
     "subtitle": "拍的与留下的",
     "desc": "认真拍的和随手记的，都放一处。点开看原图。",
     "kind": "gallery",
     "data": "images",
     "route": "/images/"
-  },
-  {
-    "key": "videos",
-    "name": "视频",
-    "en": "Video",
-    "subtitle": "会动的片段",
-    "desc": "自己拍、自己剪的短片，也收几段觉得值得反复看的。",
-    "kind": "media",
-    "data": "videos",
-    "route": "/videos/"
   },
   {
     "key": "picks",
@@ -49,16 +39,6 @@
     "route": "/aesthetics/"
   },
   {
-    "key": "wiki",
-    "name": "知识库",
-    "en": "Library",
-    "subtitle": "整理过的答案",
-    "desc": "踩过的坑、查过的资料、能复用的做法。按主题归档。",
-    "kind": "list",
-    "data": "wiki",
-    "route": "/wiki/"
-  },
-  {
     "key": "recipes",
     "name": "菜艺",
     "en": "Kitchen",
@@ -68,14 +48,5 @@
     "kind": "gallery",
     "data": "recipes",
     "route": "/recipes/"
-  },
-  {
-    "key": "contact",
-    "name": "联系方式",
-    "en": "Contact",
-    "subtitle": "找到我",
-    "desc": "微信、邮箱、GitHub。约片、聊事，或者只是说句话。",
-    "kind": "page",
-    "route": "/contact"
   }
 ]

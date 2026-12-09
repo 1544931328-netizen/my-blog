@@ -50,6 +50,6 @@ const total = computed(() =>
       </article>
     </div>
 
-    <p class="works-foot reveal">日常更新在<a :href="withBase('/journal/')">日志</a>，写坏的段落留在<a :href="withBase('/now')">现在</a>。</p>
+    <p class="works-foot reveal">日常更新在<a :href="withBase('/journal/')">日志</a>，更多介绍见<a :href="withBase('/about')">关于</a>。</p>
   </div>
 </template>

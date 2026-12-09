@@ -134,25 +134,14 @@ export default defineConfig({
     status,
     nav: [
       { text: '日志', link: '/journal/' },
-      {
-        text: '影像',
-        items: [
-          { text: '图片', link: '/images/' },
-          { text: '视频', link: '/videos/' }
-        ]
-      },
+      { text: '影像', link: '/images/' },
       { text: '品推', link: '/picks/' },
       { text: '作品', link: '/works' },
       {
         text: '更多',
         items: [
           { text: '美学笔记', link: '/aesthetics/' },
-          { text: '菜艺', link: '/recipes/' },
-          { text: '知识库', link: '/wiki/' },
-          { text: '头条', link: '/desk' },
-          { text: '现在', link: '/now' },
-          { text: '归档', link: '/archive/' },
-          { text: '联系', link: '/contact' }
+          { text: '菜艺', link: '/recipes/' }
         ]
       },
       { text: '关于', link: '/about' }
