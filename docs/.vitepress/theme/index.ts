@@ -48,7 +48,20 @@ export default {
           .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
           .then(() => navigator.serviceWorker.ready)
           .then((reg) => {
-            if (reg?.active) reg.active.postMessage({ type: 'warm' })
+            if (!reg?.active) return
+            const canWarm = () => {
+              const c = (navigator as any).connection
+              if (!c) return true
+              if (c.saveData) return false
+              return c.effectiveType !== 'slow-2g' && c.effectiveType !== '2g'
+            }
+            const go = () => {
+              setTimeout(() => {
+                if (canWarm()) reg.active?.postMessage({ type: 'warm' })
+              }, 1200)
+            }
+            if (document.readyState === 'complete') go()
+            else window.addEventListener('load', go, { once: true })
           })
           .catch(() => {})
       }

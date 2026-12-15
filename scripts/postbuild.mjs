@@ -169,11 +169,25 @@ const splashHtml = `<!doctype html>
   var base = ${JSON.stringify(BASE)};
   function boot() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register(base + 'sw.js', { scope: base }).then(function () {
-        return navigator.serviceWorker.ready;
-      }).then(function (reg) {
-        // SW 接管后，让它在后台按 480 → 960 → 1440 预热相册图，不阻塞页面
-        if (reg && reg.active) reg.active.postMessage({ type: 'warm' });
+      navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(function () {});
+      // 页面加载完成并空闲后，再让 SW 按 480 → 960 → 1440 在后台预热相册图，不抢首屏带宽
+      navigator.serviceWorker.ready.then(function (reg) {
+        if (!reg || !reg.active) return;
+        function canWarm() {
+          try {
+            var c = navigator.connection;
+            if (!c) return true;
+            if (c.saveData) return false;
+            return c.effectiveType !== 'slow-2g' && c.effectiveType !== '2g';
+          } catch (e) { return true; }
+        }
+        function go() {
+          setTimeout(function () {
+            if (canWarm()) reg.active.postMessage({ type: 'warm' });
+          }, 1200);
+        }
+        if (document.readyState === 'complete') go();
+        else window.addEventListener('load', go, { once: true });
       }).catch(function () {});
     }
     // Service Worker 不可用 / 尚未接管时，也先把首页文档与样式脚本拉进浏览器缓存
@@ -261,14 +275,30 @@ const BASE = ${JSON.stringify(BASE)};
 const PRECACHE = ${JSON.stringify(precache)};
 const WARM = ${JSON.stringify(warmPhotos)};
 
+async function fetchWithTimeout(url, options, ms) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms);
+  try {
+    return await fetch(url, Object.assign({}, options, { signal: ctl.signal }));
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await Promise.allSettled(PRECACHE.map(async (u) => {
-      try {
-        const res = await fetch(u, { cache: 'reload' });
-        if (res && res.ok) await cache.put(u, res.clone());
-      } catch (e) {}
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          // 慢网/丢包时不能因为个别资源挂起而卡住整个 SW 安装
+          const res = await fetchWithTimeout(u, { cache: 'reload' }, attempt === 0 ? 9000 : 7000);
+          if (res && res.ok) {
+            await cache.put(u, res.clone());
+            return;
+          }
+        } catch (e) {}
+      }
     }));
     await self.skipWaiting();
   })());
@@ -360,7 +390,7 @@ async function warmPhotos() {
         const u = WARM[i++];
         if (await cache.match(u)) continue;
         try {
-          const res = await fetch(u);
+          const res = await fetchWithTimeout(u, {}, 20000);
           if (res && res.ok) await cache.put(u, res.clone());
         } catch (e) {}
       }
