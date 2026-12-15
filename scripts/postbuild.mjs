@@ -178,8 +178,9 @@ const splashHtml = `<!doctype html>
       document.head.appendChild(l);
     }
   }
-  if (document.readyState === 'complete') setTimeout(boot, 300);
-  else window.addEventListener('load', function () { setTimeout(boot, 300); });
+  // 尽早注册：点击进入首页时缓存通常已经就绪
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>

@@ -44,11 +44,9 @@ export default {
       })
       // Service Worker：缓存已访问页面与资源，站内跳转 / 再次打开走本地缓存
       if ('serviceWorker' in navigator && import.meta.env.PROD) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker
-            .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
-            .catch(() => {})
-        })
+        navigator.serviceWorker
+          .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
+          .catch(() => {})
       }
     }
   }
