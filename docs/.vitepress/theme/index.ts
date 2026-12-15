@@ -53,7 +53,10 @@ export default {
               const c = (navigator as any).connection
               if (!c) return true
               if (c.saveData) return false
-              return c.effectiveType !== 'slow-2g' && c.effectiveType !== '2g'
+              if (c.effectiveType === 'slow-2g' || c.effectiveType === '2g') return false
+              const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+              if (nav && (nav.responseStart > 2500 || nav.duration > 5000)) return false
+              return true
             }
             const go = () => {
               setTimeout(() => {

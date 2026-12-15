@@ -178,7 +178,10 @@ const splashHtml = `<!doctype html>
             var c = navigator.connection;
             if (!c) return true;
             if (c.saveData) return false;
-            return c.effectiveType !== 'slow-2g' && c.effectiveType !== '2g';
+            if (c.effectiveType === 'slow-2g' || c.effectiveType === '2g') return false;
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (nav && (nav.responseStart > 2500 || nav.duration > 5000)) return false;
+            return true;
           } catch (e) { return true; }
         }
         function go() {
