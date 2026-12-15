@@ -42,7 +42,7 @@ lastUpdated: false
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Journal</span>
-            <span class="tile-count">1 篇</span>
+            <span class="tile-count">3 篇</span>
           </div>
           <h3 class="tile-title">日志</h3>
           <p class="tile-desc">长文、随笔、过程记录。想到什么写什么，不按题材分类。</p>
@@ -117,6 +117,20 @@ lastUpdated: false
       <a class="btn btn-text" href="/journal/">全部日志 <i aria-hidden="true">→</i></a>
     </div>
     <ol class="post-list">
+      <li class="post-row reveal">
+        <time class="post-row-date">2026-12-14</time>
+        <a class="post-row-main" href="/journal/2026-12-14-night-gap-004">
+          <span class="post-row-title">十二月十四夜，差零点零四</span>
+          <span class="post-row-sum">DeepSeek V4.1 Flash 1214 更新夜，与榜单前列只差 0.04 分；跑分是别人的，活儿是自己的。</span>
+        </a>
+      </li>
+      <li class="post-row reveal">
+        <time class="post-row-date">2026-12-12</time>
+        <a class="post-row-main" href="/journal/2026-12-12-singularity">
+          <span class="post-row-title">十二月十二日的奇点</span>
+          <span class="post-row-sum">ChatGPT 6.3 Astra 发布那天，头一回觉得 AGI 时代的奇点落到了键盘旁边。</span>
+        </a>
+      </li>
       <li class="post-row reveal">
         <time class="post-row-date">2026-12-09</time>
         <a class="post-row-main" href="/journal/2026-12-09-qiushi-elevated-road">

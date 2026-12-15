@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-14",
   "counts": {
-    "posts": 1,
+    "posts": 3,
     "images": 23,
     "picks": 1,
     "works": 4,
@@ -9,6 +9,16 @@
     "recipes": 0
   },
   "recentPosts": [
+    {
+      "title": "十二月十四夜，差零点零四",
+      "date": "2026-12-14",
+      "link": "/journal/2026-12-14-night-gap-004"
+    },
+    {
+      "title": "十二月十二日的奇点",
+      "date": "2026-12-12",
+      "link": "/journal/2026-12-12-singularity"
+    },
     {
       "title": "六点半的秋石高架",
       "date": "2026-12-09",
@@ -19,7 +29,12 @@
     {
       "tag": "随笔",
       "slug": "随笔",
-      "count": 1
+      "count": 3
+    },
+    {
+      "tag": "AI",
+      "slug": "ai",
+      "count": 2
     },
     {
       "tag": "通勤",
