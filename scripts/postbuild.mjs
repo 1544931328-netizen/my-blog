@@ -169,7 +169,12 @@ const splashHtml = `<!doctype html>
   var base = ${JSON.stringify(BASE)};
   function boot() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(function () {});
+      navigator.serviceWorker.register(base + 'sw.js', { scope: base }).then(function () {
+        return navigator.serviceWorker.ready;
+      }).then(function (reg) {
+        // SW 接管后，让它在后台按 480 → 960 → 1440 预热相册图，不阻塞页面
+        if (reg && reg.active) reg.active.postMessage({ type: 'warm' });
+      }).catch(function () {});
     }
     // Service Worker 不可用 / 尚未接管时，也先把首页文档与样式脚本拉进浏览器缓存
     if (!('serviceWorker' in navigator)) {
@@ -227,6 +232,14 @@ const keyPhotos = [
 
 const precache = [...new Set([...htmlRoutes, ...assetFiles, ...rootCss, ...keyPhotos])]
 
+// 首屏空闲后由页面触发：按 480 → 960 → 1440 的顺序在后台把 AVIF 相册预热进缓存
+// （不阻塞 SW 安装与首屏；全部命中缓存后几乎零开销）
+const warmPhotos = walk(path.join(dist, 'photos', 'opt'))
+  .filter((f) => f.endsWith('.avif'))
+  .map((f) => ({ rel: path.relative(dist, f).split(path.sep).join('/'), width: Number((f.match(/-(\d+)\.avif$/) || [])[1] || 0) }))
+  .sort((a, b) => a.width - b.width || a.rel.localeCompare(b.rel))
+  .map((x) => url('/' + x.rel))
+
 // 用内容哈希做缓存版本：任何页面 / 脚本 / 样式 / 首图变更都会触发新缓存
 const hash = crypto.createHash('sha1')
 for (const u of precache) {
@@ -246,6 +259,7 @@ const VERSION = ${JSON.stringify(version)};
 const CACHE = 'blog-' + VERSION;
 const BASE = ${JSON.stringify(BASE)};
 const PRECACHE = ${JSON.stringify(precache)};
+const WARM = ${JSON.stringify(warmPhotos)};
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -332,6 +346,33 @@ self.addEventListener('fetch', (event) => {
       return Response.error();
     }
   })());
+});
+
+let warming = false;
+async function warmPhotos() {
+  if (warming) return;
+  warming = true;
+  try {
+    const cache = await caches.open(CACHE);
+    let i = 0;
+    const worker = async () => {
+      while (i < WARM.length) {
+        const u = WARM[i++];
+        if (await cache.match(u)) continue;
+        try {
+          const res = await fetch(u);
+          if (res && res.ok) await cache.put(u, res.clone());
+        } catch (e) {}
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+  } finally {
+    warming = false;
+  }
+}
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'warm') event.waitUntil(warmPhotos());
 });
 `
 

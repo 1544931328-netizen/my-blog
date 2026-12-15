@@ -46,6 +46,10 @@ export default {
       if ('serviceWorker' in navigator && import.meta.env.PROD) {
         navigator.serviceWorker
           .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
+          .then(() => navigator.serviceWorker.ready)
+          .then((reg) => {
+            if (reg?.active) reg.active.postMessage({ type: 'warm' })
+          })
           .catch(() => {})
       }
     }
