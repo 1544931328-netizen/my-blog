@@ -385,14 +385,22 @@ async function warmPhotos() {
   try {
     const cache = await caches.open(CACHE);
     let i = 0;
+    let failures = 0;
     const worker = async () => {
-      while (i < WARM.length) {
+      while (i < WARM.length && failures < 5) {
         const u = WARM[i++];
         if (await cache.match(u)) continue;
         try {
-          const res = await fetchWithTimeout(u, {}, 20000);
-          if (res && res.ok) await cache.put(u, res.clone());
-        } catch (e) {}
+          const res = await fetchWithTimeout(u, {}, 15000);
+          if (res && res.ok) {
+            await cache.put(u, res.clone());
+            failures = 0;
+          } else {
+            failures++;
+          }
+        } catch (e) {
+          failures++;
+        }
       }
     };
     await Promise.all([worker(), worker(), worker(), worker()]);
