@@ -5,6 +5,8 @@ import works from '../../../../data/works.json'
 
 const coverOf = (file) =>
   withBase(file.replace(/^\/photos\//, '/photos/opt/').replace(/\.(jpe?g|png)$/i, '-480.webp'))
+const coverAvifOf = (file) =>
+  withBase(file.replace(/^\/photos\//, '/photos/opt/').replace(/\.(jpe?g|png)$/i, '-480.avif'))
 
 const total = computed(() =>
   Math.round(
@@ -34,7 +36,10 @@ const total = computed(() =>
     <div class="work-list">
       <article v-for="w in works" :key="w.key" class="work-card reveal">
         <a class="work-cover" :href="w.href" target="_blank" rel="noopener">
-          <img :src="coverOf(w.cover)" :alt="`《${w.title}》封面`" loading="eager" decoding="async" />
+          <picture>
+            <source type="image/avif" :srcset="coverAvifOf(w.cover)" />
+            <img :src="coverOf(w.cover)" :alt="`《${w.title}》封面`" loading="eager" decoding="async" />
+          </picture>
         </a>
         <div class="work-body">
           <p class="work-genre">{{ w.genre }} · {{ w.platform }}</p>

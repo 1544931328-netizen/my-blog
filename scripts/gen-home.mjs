@@ -25,9 +25,15 @@ const TILE_IMG = {
   music: 'tile-music'
 }
 
-const optSet = (base, sizes) => {
-  const p = (w) => url(`/photos/opt/${base}-${w}.webp`)
-  return `src="${p(960)}" srcset="${p(480)} 480w, ${p(960)} 960w, ${p(1440)} 1440w" sizes="${sizes}"`
+const opt = (base, ext, w) => url(`/photos/opt/${base}-${w}.${ext}`)
+const srcSet = (base, ext, widths) =>
+  widths.map((w) => `${opt(base, ext, w)} ${w}w`).join(', ')
+const WIDTHS = [480, 960, 1440]
+
+// 优先 AVIF，不支持时回退 WebP；图片尺寸 / 懒加载 / 优先级由调用方指定
+const picture = ({ base, sizes, alt = '', cls = '', loading = 'lazy', priority = '', widths = WIDTHS, srcW = 960 }) => {
+  const img = `<img${cls ? ` class="${cls}"` : ''} src="${opt(base, 'webp', srcW)}" srcset="${srcSet(base, 'webp', widths)}" sizes="${sizes}" alt="${alt}" loading="${loading}"${priority ? ` fetchpriority="${priority}"` : ''} decoding="async">`
+  return `<picture><source type="image/avif" srcset="${srcSet(base, 'avif', widths)}" sizes="${sizes}">${img}</picture>`
 }
 
 const countOf = (m) => {
@@ -50,7 +56,7 @@ const renderCard = (m, sizes, extra = '') => {
   const unit = m.unit || UNIT[m.kind] || '项'
   const base = TILE_IMG[m.key]
   const media = base
-    ? `<figure class="tile-media"><img class="tile-img" ${optSet(base, sizes)} alt="${m.name}" loading="lazy" decoding="async"></figure>`
+    ? `<figure class="tile-media">${picture({ base, sizes, alt: m.name, cls: 'tile-img' })}</figure>`
     : ''
   const countText = n > 0 ? `${n} ${unit}` : '进入'
   return `<a class="tile reveal${extra}" href="${url(m.route)}">
@@ -111,15 +117,14 @@ lastUpdated: false
 
   <section class="hero">
     <figure class="hero-media reveal">
-      <img
-        src="${url(`${imageBase}-1440.webp`)}"
-        srcset="${url(`${imageBase}-480.webp`)} 480w, ${url(`${imageBase}-960.webp`)} 960w, ${url(`${imageBase}-1440.webp`)} 1440w"
-        sizes="(max-width: 900px) 100vw, 680px"
-        alt="山间日式民宿里，坐在沙发上看书的女性"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
+      ${picture({
+        base: 'hero',
+        sizes: '(max-width: 900px) 100vw, 680px',
+        alt: '山间日式民宿里，坐在沙发上看书的女性',
+        loading: 'eager',
+        priority: 'high',
+        srcW: 1440
+      })}
     </figure>
     <div class="hero-copy">
       <p class="hero-eyebrow reveal">${site.tagline || ''}</p>
@@ -168,14 +173,11 @@ lastUpdated: false
       </div>
     </div>
     <figure class="statement-media">
-      <img
-        src="${url('/photos/opt/statement-960.webp')}"
-        srcset="${url('/photos/opt/statement-480.webp')} 480w, ${url('/photos/opt/statement-960.webp')} 960w, ${url('/photos/opt/statement-1440.webp')} 1440w"
-        sizes="(max-width: 900px) 92vw, 560px"
-        alt="秋日木桌与枝叶光影"
-        loading="lazy"
-        decoding="async"
-      />
+      ${picture({
+        base: 'statement',
+        sizes: '(max-width: 900px) 92vw, 560px',
+        alt: '秋日木桌与枝叶光影'
+      })}
     </figure>
   </section>
 
@@ -187,21 +189,21 @@ layout: false
 ---
 
 <div class="splash">
-  <a class="splash-stage" href="${url('/home/')}" aria-label="进入 ${site.title}">
-    <img
-      class="splash-bg"
-      src="${url('/photos/opt/splash-1440.webp')}"
-      srcset="${url('/photos/opt/splash-960.webp')} 960w, ${url('/photos/opt/splash-1440.webp')} 1440w"
-      sizes="100vw"
-      alt=""
-      fetchpriority="high"
-      decoding="async"
-    />
+  <a class="splash-stage" href="${url('/home')}" aria-label="进入 ${site.title}">
+    ${picture({
+      base: 'splash',
+      sizes: '100vw',
+      loading: 'eager',
+      priority: 'high',
+      widths: [960, 1440],
+      srcW: 1440,
+      cls: 'splash-bg'
+    })}
     <span class="splash-veil" aria-hidden="true"></span>
   </a>
 
   <header class="splash-nav" aria-label="快捷导航">
-    <a class="splash-brand" href="${url('/home/')}">
+    <a class="splash-brand" href="${url('/home')}">
       <img src="${url('/favicon.svg')}" alt="" width="20" height="20" />
       <span>川屹</span>
     </a>
@@ -217,7 +219,7 @@ layout: false
   <div class="splash-copy">
     <h1 class="splash-mark">川屹<span class="splash-seal">C/Y</span></h1>
     <p class="splash-tag">川流不息 · 屹立不倒</p>
-    <a class="splash-enter" href="${url('/home/')}">寻迹进入 <i aria-hidden="true">→</i></a>
+    <a class="splash-enter" href="${url('/home')}">寻迹进入 <i aria-hidden="true">→</i></a>
   </div>
 </div>
 `

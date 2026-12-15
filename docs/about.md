@@ -10,14 +10,22 @@ outline: false
 <p class="page-chips"><a class="chip" href="/works">作品</a><a class="chip" href="/journal/">日志</a><a class="chip" href="/images/">影像</a><a class="chip" href="/tags/">标签</a></p>
 
 <figure class="page-hero reveal">
-  <img
-    src="/photos/opt/about-desk-1440.webp"
-    srcset="/photos/opt/about-desk-480.webp 480w, /photos/opt/about-desk-960.webp 960w, /photos/opt/about-desk-1440.webp 1440w"
-    sizes="(max-width: 900px) 92vw, 784px"
-    alt="旧木书桌上的笔记本、钢笔、粗陶茶杯和一台胶片相机"
-    loading="lazy"
-    decoding="async"
-  />
+  <picture>
+    <source
+      type="image/avif"
+      srcset="/photos/opt/about-desk-480.avif 480w, /photos/opt/about-desk-960.avif 960w, /photos/opt/about-desk-1440.avif 1440w"
+      sizes="(max-width: 900px) 92vw, 784px"
+    />
+    <img
+      src="/photos/opt/about-desk-960.webp"
+      srcset="/photos/opt/about-desk-480.webp 480w, /photos/opt/about-desk-960.webp 960w, /photos/opt/about-desk-1440.webp 1440w"
+      sizes="(max-width: 900px) 92vw, 784px"
+      alt="旧木书桌上的笔记本、钢笔、粗陶茶杯和一台胶片相机"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
   <figcaption class="page-hero-cap">
     <span class="page-hero-eyebrow">裘维瀚 · 杭州</span>
     <span class="page-hero-text">写书、盯质量、拍照片，三条线并行。</span>

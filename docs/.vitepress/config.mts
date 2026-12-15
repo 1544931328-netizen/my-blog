@@ -83,8 +83,9 @@ export default defineConfig({
         {
           rel: 'preload',
           as: 'image',
-          href: `${base}photos/opt/splash-1440.webp`,
-          imagesrcset: `${base}photos/opt/splash-960.webp 960w, ${base}photos/opt/splash-1440.webp 1440w`,
+          type: 'image/avif',
+          href: `${base}photos/opt/splash-1440.avif`,
+          imagesrcset: `${base}photos/opt/splash-960.avif 960w, ${base}photos/opt/splash-1440.avif 1440w`,
           imagesizes: '100vw',
           fetchpriority: 'high'
         }
@@ -96,9 +97,10 @@ export default defineConfig({
         {
           rel: 'preload',
           as: 'image',
-          href: `${base}photos/opt/hero-1440.webp`,
-          imagesrcset: `${base}photos/opt/hero-960.webp 960w, ${base}photos/opt/hero-1440.webp 1440w`,
-          imagesizes: '(max-width: 900px) 100vw, 52vw',
+          type: 'image/avif',
+          href: `${base}photos/opt/hero-1440.avif`,
+          imagesrcset: `${base}photos/opt/hero-960.avif 960w, ${base}photos/opt/hero-1440.avif 1440w`,
+          imagesizes: '(max-width: 900px) 100vw, 680px',
           fetchpriority: 'high'
         }
       ])

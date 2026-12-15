@@ -17,7 +17,7 @@ next: false
 <p class="detail-lead">从灶上的老式高压锅，到苏泊尔，再到这台。盖子好洗、不留残渣，接进米家也省事。</p>
 
 <figure class="detail-media is-wide">
-  <img src="/photos/mijia-pressure-cooker.jpg" alt="米家智能电压力锅 5L" />
+  <picture><source type="image/avif" srcset="/photos/opt/mijia-pressure-cooker-480.avif 480w, /photos/opt/mijia-pressure-cooker-960.avif 960w" sizes="(max-width: 900px) 92vw, 820px"><img src="/photos/opt/mijia-pressure-cooker-960.webp" srcset="/photos/opt/mijia-pressure-cooker-480.webp 480w, /photos/opt/mijia-pressure-cooker-960.webp 960w" sizes="(max-width: 900px) 92vw, 820px" alt="米家智能电压力锅 5L" loading="eager" fetchpriority="high" decoding="async" /></picture>
 </figure>
 
 <div class="detail-body">

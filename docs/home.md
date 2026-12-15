@@ -10,15 +10,7 @@ lastUpdated: false
 
   <section class="hero">
     <figure class="hero-media reveal">
-      <img
-        src="/photos/opt/hero-1440.webp"
-        srcset="/photos/opt/hero-480.webp 480w, /photos/opt/hero-960.webp 960w, /photos/opt/hero-1440.webp 1440w"
-        sizes="(max-width: 900px) 100vw, 680px"
-        alt="山间日式民宿里，坐在沙发上看书的女性"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
+      <picture><source type="image/avif" srcset="/photos/opt/hero-480.avif 480w, /photos/opt/hero-960.avif 960w, /photos/opt/hero-1440.avif 1440w" sizes="(max-width: 900px) 100vw, 680px"><img src="/photos/opt/hero-1440.webp" srcset="/photos/opt/hero-480.webp 480w, /photos/opt/hero-960.webp 960w, /photos/opt/hero-1440.webp 1440w" sizes="(max-width: 900px) 100vw, 680px" alt="山间日式民宿里，坐在沙发上看书的女性" loading="eager" fetchpriority="high" decoding="async"></picture>
     </figure>
     <div class="hero-copy">
       <p class="hero-eyebrow reveal">影像 · 文字 · 器物</p>
@@ -38,7 +30,7 @@ lastUpdated: false
     </div>
     <div class="tile-grid tile-grid-primary">
       <a class="tile reveal" href="/journal/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-journal-960.webp" srcset="/photos/opt/tile-journal-480.webp 480w, /photos/opt/tile-journal-960.webp 960w, /photos/opt/tile-journal-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="日志" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><picture><source type="image/avif" srcset="/photos/opt/tile-journal-480.avif 480w, /photos/opt/tile-journal-960.avif 960w, /photos/opt/tile-journal-1440.avif 1440w" sizes="(max-width: 860px) 92vw, 30vw"><img class="tile-img" src="/photos/opt/tile-journal-960.webp" srcset="/photos/opt/tile-journal-480.webp 480w, /photos/opt/tile-journal-960.webp 960w, /photos/opt/tile-journal-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="日志" loading="lazy" decoding="async"></picture></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Journal</span>
@@ -49,7 +41,7 @@ lastUpdated: false
         </div>
       </a>
       <a class="tile reveal" href="/images/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/autumn-pond-960.webp" srcset="/photos/opt/autumn-pond-480.webp 480w, /photos/opt/autumn-pond-960.webp 960w, /photos/opt/autumn-pond-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="影像" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><picture><source type="image/avif" srcset="/photos/opt/autumn-pond-480.avif 480w, /photos/opt/autumn-pond-960.avif 960w, /photos/opt/autumn-pond-1440.avif 1440w" sizes="(max-width: 860px) 92vw, 30vw"><img class="tile-img" src="/photos/opt/autumn-pond-960.webp" srcset="/photos/opt/autumn-pond-480.webp 480w, /photos/opt/autumn-pond-960.webp 960w, /photos/opt/autumn-pond-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="影像" loading="lazy" decoding="async"></picture></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Images</span>
@@ -60,7 +52,7 @@ lastUpdated: false
         </div>
       </a>
       <a class="tile reveal" href="/picks/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-picks-960.webp" srcset="/photos/opt/tile-picks-480.webp 480w, /photos/opt/tile-picks-960.webp 960w, /photos/opt/tile-picks-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="品推" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><picture><source type="image/avif" srcset="/photos/opt/tile-picks-480.avif 480w, /photos/opt/tile-picks-960.avif 960w, /photos/opt/tile-picks-1440.avif 1440w" sizes="(max-width: 860px) 92vw, 30vw"><img class="tile-img" src="/photos/opt/tile-picks-960.webp" srcset="/photos/opt/tile-picks-480.webp 480w, /photos/opt/tile-picks-960.webp 960w, /photos/opt/tile-picks-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 30vw" alt="品推" loading="lazy" decoding="async"></picture></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Picks</span>
@@ -73,7 +65,7 @@ lastUpdated: false
     </div>
     <div class="tile-grid tile-grid-secondary">
       <a class="tile reveal" href="/aesthetics/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-aesthetics-960.webp" srcset="/photos/opt/tile-aesthetics-480.webp 480w, /photos/opt/tile-aesthetics-960.webp 960w, /photos/opt/tile-aesthetics-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="美学" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><picture><source type="image/avif" srcset="/photos/opt/tile-aesthetics-480.avif 480w, /photos/opt/tile-aesthetics-960.avif 960w, /photos/opt/tile-aesthetics-1440.avif 1440w" sizes="(max-width: 860px) 92vw, 46vw"><img class="tile-img" src="/photos/opt/tile-aesthetics-960.webp" srcset="/photos/opt/tile-aesthetics-480.webp 480w, /photos/opt/tile-aesthetics-960.webp 960w, /photos/opt/tile-aesthetics-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="美学" loading="lazy" decoding="async"></picture></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Aesthetics</span>
@@ -84,7 +76,7 @@ lastUpdated: false
         </div>
       </a>
       <a class="tile reveal" href="/recipes/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-recipes-960.webp" srcset="/photos/opt/tile-recipes-480.webp 480w, /photos/opt/tile-recipes-960.webp 960w, /photos/opt/tile-recipes-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="菜艺" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><picture><source type="image/avif" srcset="/photos/opt/tile-recipes-480.avif 480w, /photos/opt/tile-recipes-960.avif 960w, /photos/opt/tile-recipes-1440.avif 1440w" sizes="(max-width: 860px) 92vw, 46vw"><img class="tile-img" src="/photos/opt/tile-recipes-960.webp" srcset="/photos/opt/tile-recipes-480.webp 480w, /photos/opt/tile-recipes-960.webp 960w, /photos/opt/tile-recipes-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" alt="菜艺" loading="lazy" decoding="async"></picture></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Kitchen</span>
@@ -95,7 +87,7 @@ lastUpdated: false
         </div>
       </a>
       <a class="tile reveal is-wide" href="/music/">
-        <figure class="tile-media"><img class="tile-img" src="/photos/opt/tile-music-960.webp" srcset="/photos/opt/tile-music-480.webp 480w, /photos/opt/tile-music-960.webp 960w, /photos/opt/tile-music-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 56vw" alt="音乐" loading="lazy" decoding="async"></figure>
+        <figure class="tile-media"><picture><source type="image/avif" srcset="/photos/opt/tile-music-480.avif 480w, /photos/opt/tile-music-960.avif 960w, /photos/opt/tile-music-1440.avif 1440w" sizes="(max-width: 860px) 92vw, 56vw"><img class="tile-img" src="/photos/opt/tile-music-960.webp" srcset="/photos/opt/tile-music-480.webp 480w, /photos/opt/tile-music-960.webp 960w, /photos/opt/tile-music-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 56vw" alt="音乐" loading="lazy" decoding="async"></picture></figure>
         <div class="tile-body">
           <div class="tile-meta">
             <span class="tile-en">Music</span>
@@ -151,14 +143,7 @@ lastUpdated: false
       </div>
     </div>
     <figure class="statement-media">
-      <img
-        src="/photos/opt/statement-960.webp"
-        srcset="/photos/opt/statement-480.webp 480w, /photos/opt/statement-960.webp 960w, /photos/opt/statement-1440.webp 1440w"
-        sizes="(max-width: 900px) 92vw, 560px"
-        alt="秋日木桌与枝叶光影"
-        loading="lazy"
-        decoding="async"
-      />
+      <picture><source type="image/avif" srcset="/photos/opt/statement-480.avif 480w, /photos/opt/statement-960.avif 960w, /photos/opt/statement-1440.avif 1440w" sizes="(max-width: 900px) 92vw, 560px"><img src="/photos/opt/statement-960.webp" srcset="/photos/opt/statement-480.webp 480w, /photos/opt/statement-960.webp 960w, /photos/opt/statement-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 560px" alt="秋日木桌与枝叶光影" loading="lazy" decoding="async"></picture>
     </figure>
   </section>
 

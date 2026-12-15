@@ -9,6 +9,14 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const docsDir = path.join(root, 'docs')
 const modules = JSON.parse(fs.readFileSync(path.join(root, 'data/modules.json'), 'utf-8'))
+let photoManifest = {}
+try {
+  photoManifest = JSON.parse(
+    fs.readFileSync(path.join(root, 'data/photos-manifest.json'), 'utf-8')
+  )
+} catch {
+  photoManifest = {}
+}
 
 const BASE = (process.env.BLOG_BASE || '/').replace(/\/+$/, '/')
 const url = (p) => (BASE === '/' ? p : BASE.replace(/\/$/, '') + p)
@@ -29,6 +37,19 @@ const mediaSrc = (v) => {
 const isAudio = (v) => v.type === 'audio' || /\.(mp3|wav|m4a|ogg|flac)$/i.test(v.src || '')
 
 const inline = (s = '') => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>')
+
+/** 本地照片：AVIF 优先 + WebP 回退，按清单里的实际宽度生成 srcset */
+const photoTag = (file, { alt = '', sizes = '(max-width: 900px) 92vw, 820px', loading = 'eager', priority = 'high' } = {}) => {
+  if (typeof file !== 'string' || !file.startsWith('/photos/')) {
+    return `<img src="${url(file)}" alt="${esc(alt)}" loading="${loading}"${priority ? ` fetchpriority="${priority}"` : ''} decoding="async" />`
+  }
+  const base = file.replace(/^\/photos\//, '').replace(/\.(jpe?g|png)$/i, '')
+  const widths = photoManifest[file]?.widths?.length ? photoManifest[file].widths : [480, 960, 1440]
+  const p = (ext, w) => url(`/photos/opt/${base}-${w}.${ext}`)
+  const set = (ext) => widths.map((w) => `${p(ext, w)} ${w}w`).join(', ')
+  const srcW = widths.includes(960) ? 960 : widths[widths.length - 1]
+  return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img src="${p('webp', srcW)}" srcset="${set('webp')}" sizes="${sizes}" alt="${esc(alt)}" loading="${loading}"${priority ? ` fetchpriority="${priority}"` : ''} decoding="async" /></picture>`
+}
 
 /** 段落区 */
 const bodyBlock = (it) => {
@@ -56,7 +77,7 @@ const tagBlock = (it) => {
 /** 主媒体 */
 const heroMedia = (it, kind) => {
   if (kind === 'grid' && it.image) {
-    return `<figure class="detail-media is-${it.imageRatio || 'wide'}">\n  <img src="${url(it.image)}" alt="${esc(titleOf(it))}" />\n</figure>`
+    return `<figure class="detail-media is-${it.imageRatio || 'wide'}">\n  ${photoTag(it.image, { alt: titleOf(it) })}\n</figure>`
   }
   if (kind === 'media') {
     if (isAudio(it)) {
@@ -65,7 +86,8 @@ const heroMedia = (it, kind) => {
     if (it.type === 'local') {
       return `<div class="detail-media is-video">\n  <video src="${url(mediaSrc(it))}"${it.poster ? ` poster="${url(it.poster)}"` : ''} controls playsinline preload="none"></video>\n</div>`
     }
-    return `<div class="detail-media is-video">\n  <iframe src="${mediaSrc(it)}" loading="lazy" frameborder="0" allowfullscreen></iframe>\n</div>`
+    // 外链视频（B 站 / YouTube）：先显示封面按钮，点击后才加载第三方播放器 iframe
+    return `<div class="detail-media is-video is-facade" data-embed="${esc(mediaSrc(it))}">\n  <button type="button" class="video-facade" aria-label="播放视频：${esc(titleOf(it))}">${it.poster ? `<img src="${url(it.poster)}" alt="" loading="lazy" decoding="async" />` : ''}<span class="video-facade-play" aria-hidden="true">▶</span><span class="video-facade-text">播放视频</span></button>\n</div>`
   }
   return ''
 }

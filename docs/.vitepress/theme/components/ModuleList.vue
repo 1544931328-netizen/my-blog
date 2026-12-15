@@ -31,12 +31,20 @@ const optUrl = (file, w) => {
   const base = file.replace(/^\/photos\//, '').replace(/\.(jpe?g|png)$/i, '')
   return `/photos/opt/${base}-${w}.webp`
 }
+const avifUrl = (file, w) => {
+  if (!isLocalPhoto(file)) return file
+  const base = file.replace(/^\/photos\//, '').replace(/\.(jpe?g|png)$/i, '')
+  return `/photos/opt/${base}-${w}.avif`
+}
 const srcSetOf = (file) =>
   isLocalPhoto(file) ? `${optUrl(file, 480)} 480w, ${optUrl(file, 960)} 960w` : ''
+const avifSrcSetOf = (file) =>
+  isLocalPhoto(file) ? `${avifUrl(file, 480)} 480w, ${avifUrl(file, 960)} 960w` : ''
 const srcOf = (file) => (isLocalPhoto(file) ? optUrl(file, 960) : file)
 
 /* 灯箱只拉 1440 压缩图，不拉原图 */
 const lbSrc = (file) => (isLocalPhoto(file) ? optUrl(file, 1440) : file)
+const lbAvif = (file) => (isLocalPhoto(file) ? avifUrl(file, 1440) : '')
 
 const detailLink = (it) => {
   if (it.link) return join(it.link)
@@ -120,7 +128,10 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
     </div>
 
     <div v-if="!rows().length" class="ml-empty" :class="{ 'has-cover': coverUrl }">
-      <img v-if="coverUrl" class="ml-empty-cover" :src="coverUrl" alt="" loading="lazy" decoding="async" />
+      <picture v-if="coverUrl">
+        <source type="image/avif" :srcset="coverUrl.replace(/\.webp$/, '.avif')" />
+        <img class="ml-empty-cover" :src="coverUrl" alt="" loading="lazy" decoding="async" />
+      </picture>
       <span v-if="coverUrl" class="ml-empty-veil" aria-hidden="true" />
       <div class="ml-empty-panel">
         <p class="ml-empty-title">这里还空着</p>
@@ -150,15 +161,23 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
     <!-- 图片墙（点击开灯箱） -->
     <div v-else-if="kind === 'gallery'" class="ml-gallery">
       <figure v-for="(p, i) in rows()" :key="i" class="ml-figure reveal">
-        <a :href="p.file" class="ml-figure-link" @click.prevent="openLb(i)">
-          <img
-            :src="srcOf(p.file)"
-            :srcset="srcSetOf(p.file) || undefined"
-            sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 360px"
-            :alt="p.title || ''"
-            loading="lazy"
-            decoding="async"
-          />
+        <a :href="lbSrc(p.file)" class="ml-figure-link" @click.prevent="openLb(i)">
+          <picture>
+            <source
+              v-if="avifSrcSetOf(p.file)"
+              type="image/avif"
+              :srcset="avifSrcSetOf(p.file)"
+              sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 360px"
+            />
+            <img
+              :src="srcOf(p.file)"
+              :srcset="srcSetOf(p.file) || undefined"
+              sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 360px"
+              :alt="p.title || ''"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </a>
         <figcaption class="ml-cap">
           <span class="ml-cap-title">{{ p.title }}</span>
@@ -175,14 +194,22 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
     <div v-else class="ml-grid">
       <article v-for="(it, i) in rows()" :key="i" class="ml-card reveal">
         <a v-if="it.image" class="ml-card-media" :href="detailLink(it) || it.image">
-          <img
-            :src="srcOf(it.image)"
-            :srcset="srcSetOf(it.image) || undefined"
-            sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 540px"
-            :alt="titleOf(it)"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              v-if="avifSrcSetOf(it.image)"
+              type="image/avif"
+              :srcset="avifSrcSetOf(it.image)"
+              sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 540px"
+            />
+            <img
+              :src="srcOf(it.image)"
+              :srcset="srcSetOf(it.image) || undefined"
+              sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 540px"
+              :alt="titleOf(it)"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </a>
         <div class="ml-card-body">
           <div class="ml-card-head">
@@ -213,7 +240,10 @@ const lbItem = computed(() => (lbIndex.value === null ? null : galleryItems.valu
         </div>
         <button type="button" class="lb-step lb-prev" aria-label="上一张" @click="step(-1)">←</button>
         <figure class="lb-stage">
-          <img class="lb-img" :src="lbSrc(lbItem.file)" :alt="lbItem.title || ''" decoding="async" />
+          <picture>
+            <source v-if="lbAvif(lbItem.file)" type="image/avif" :srcset="lbAvif(lbItem.file)" />
+            <img class="lb-img" :src="lbSrc(lbItem.file)" :alt="lbItem.title || ''" decoding="async" />
+          </picture>
           <figcaption class="lb-cap">
             <span class="lb-title">{{ lbItem.title }}</span>
             <span class="lb-meta"><time v-if="lbItem.date">{{ lbItem.date }}</time><template v-if="lbItem.place"> · {{ lbItem.place }}</template></span>

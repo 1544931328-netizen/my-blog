@@ -24,6 +24,7 @@ const base = computed(() => props.prefix.replace(/\/+$/, ''))
 // 空态题图用大图，卡片封面用小图
 const emptyCover = computed(() => (props.cover ? `${base.value}/photos/opt/${props.cover}-1440.webp` : ''))
 const coverUrl = (name) => (name ? `${base.value}/photos/opt/${name}-480.webp` : '')
+const coverAvif = (name) => (name ? `${base.value}/photos/opt/${name}-480.avif` : '')
 
 const LABELS = { netease: '网易云', qq: 'QQ 音乐' }
 
@@ -70,7 +71,10 @@ const toggle = (it) => {
 <template>
   <div class="mw">
     <div v-if="!rows.length" class="mw-empty" :class="{ 'has-cover': emptyCover }">
-      <img v-if="emptyCover" class="mw-empty-cover" :src="emptyCover" alt="" loading="lazy" decoding="async" />
+      <picture v-if="emptyCover">
+        <source type="image/avif" :srcset="emptyCover.replace(/\.webp$/, '.avif')" />
+        <img class="mw-empty-cover" :src="emptyCover" alt="" loading="lazy" decoding="async" />
+      </picture>
       <span v-if="emptyCover" class="mw-empty-veil" aria-hidden="true" />
       <div class="mw-empty-panel">
         <p class="mw-empty-title">这里还空着</p>
@@ -87,16 +91,18 @@ const toggle = (it) => {
       >
         <div class="mw-head">
           <span class="mw-index">{{ String(i + 1).padStart(2, '0') }}</span>
-          <img
-            v-if="coverUrl(it.cover)"
-            class="mw-cover"
-            :src="coverUrl(it.cover)"
-            :alt="`${it.title || '歌曲'} 封面`"
-            width="56"
-            height="56"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture v-if="coverUrl(it.cover)">
+            <source type="image/avif" :srcset="coverAvif(it.cover)" />
+            <img
+              class="mw-cover"
+              :src="coverUrl(it.cover)"
+              :alt="`${it.title || '歌曲'} 封面`"
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="mw-meta">
             <p class="mw-title">{{ it.title || it._r.label }}</p>
             <p class="mw-sub">

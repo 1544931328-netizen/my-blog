@@ -11,9 +11,6 @@ import SideRail from './components/SideRail.vue'
 import BackToTop from './components/BackToTop.vue'
 import './custom.css'
 import './layers.css'
-// 衬线中文字体自托管：不再走 jsdelivr，首屏少一次跨域往返，国内访问也稳
-import '@fontsource/noto-serif-sc/400.css'
-import '@fontsource/noto-serif-sc/500.css'
 
 export default {
   extends: DefaultTheme,
@@ -28,5 +25,31 @@ export default {
     app.component('PhotoTimeline', PhotoTimeline)
     app.component('MusicWall', MusicWall)
     app.component('WorkGrid', WorkGrid)
+    if (typeof window !== 'undefined') {
+      // 外链视频（B 站 / YouTube）点击后才挂 iframe，首屏不加载第三方播放器
+      window.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null
+        const btn = target?.closest?.('.video-facade')
+        if (!btn) return
+        const box = btn.closest('.is-facade') as HTMLElement | null
+        const src = box?.dataset?.embed
+        if (!box || !src) return
+        const iframe = document.createElement('iframe')
+        iframe.src = src
+        iframe.title = '视频'
+        iframe.setAttribute('frameborder', '0')
+        iframe.setAttribute('allowfullscreen', '')
+        iframe.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture')
+        box.replaceChildren(iframe)
+      })
+      // Service Worker：缓存已访问页面与资源，站内跳转 / 再次打开走本地缓存
+      if ('serviceWorker' in navigator && import.meta.env.PROD) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
+            .catch(() => {})
+        })
+      }
+    }
   }
 } satisfies Theme

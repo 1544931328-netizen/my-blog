@@ -29,17 +29,28 @@ const optUrl = (file, w) => {
   if (!isLocal(file)) return file
   return `/photos/opt/${base(file)}-${w}.webp`
 }
+const avifUrl = (file, w) => {
+  if (!isLocal(file)) return file
+  return `/photos/opt/${base(file)}-${w}.avif`
+}
+const pickW = (file, w) => {
+  const m = meta(file)
+  return m.widths.includes(w) ? w : m.widths[m.widths.length - 1] || 960
+}
 
 const srcOf = (file, w = 960) => {
-  const m = meta(file)
-  const use = m.widths.includes(w) ? w : m.widths[m.widths.length - 1] || 960
-  return optUrl(file, use)
+  return optUrl(file, pickW(file, w))
 }
 
 const srcSetOf = (file) => {
   if (!isLocal(file)) return ''
   const m = meta(file)
   return m.widths.map((w) => `${optUrl(file, w)} ${w}w`).join(', ')
+}
+const avifSrcSetOf = (file) => {
+  if (!isLocal(file)) return ''
+  const m = meta(file)
+  return m.widths.map((w) => `${avifUrl(file, w)} ${w}w`).join(', ')
 }
 
 const ratioOf = (file) => {
@@ -130,7 +141,7 @@ const preload = (i) => {
   if (!item || preloaded.has(item.file)) return
   preloaded.add(item.file)
   const img = new Image()
-  img.src = srcOf(item.file, 1440)
+  img.src = isLocal(item.file) ? avifUrl(item.file, pickW(item.file, 1440)) : item.file
 }
 
 const onKey = (e) => {
@@ -172,7 +183,10 @@ onMounted(() => {
 <template>
   <div class="pt">
     <div v-if="!total" class="pt-empty" :class="{ 'has-cover': coverUrl }">
-      <img v-if="coverUrl" class="pt-empty-cover" :src="coverUrl" alt="" loading="lazy" decoding="async" />
+      <picture v-if="coverUrl">
+        <source type="image/avif" :srcset="coverUrl.replace(/\.webp$/, '.avif')" />
+        <img class="pt-empty-cover" :src="coverUrl" alt="" loading="lazy" decoding="async" />
+      </picture>
       <span v-if="coverUrl" class="pt-empty-veil" aria-hidden="true" />
       <div class="pt-empty-panel">
         <p class="pt-empty-title">这里还空着</p>
@@ -210,19 +224,27 @@ onMounted(() => {
                   backgroundImage: blurOf(p.file) ? `url(${blurOf(p.file)})` : undefined
                 }"
               >
-                <img
-                  class="pt-img"
-                  :data-file="p.file"
-                  :src="srcOf(p.file, 960)"
-                  :srcset="srcSetOf(p.file) || undefined"
-                  sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 360px"
-                  :alt="p.title || ''"
-                  :style="{ objectPosition: focalOf(p.file) }"
-                  :loading="di === 0 && i < 3 ? 'eager' : 'lazy'"
-                  :fetchpriority="di === 0 && i === 0 ? 'high' : undefined"
-                  decoding="async"
-                  @load="onLoad(p.file)"
-                />
+                <picture>
+                  <source
+                    v-if="avifSrcSetOf(p.file)"
+                    type="image/avif"
+                    :srcset="avifSrcSetOf(p.file)"
+                    sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 360px"
+                  />
+                  <img
+                    class="pt-img"
+                    :data-file="p.file"
+                    :src="srcOf(p.file, 960)"
+                    :srcset="srcSetOf(p.file) || undefined"
+                    sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 360px"
+                    :alt="p.title || ''"
+                    :style="{ objectPosition: focalOf(p.file) }"
+                    :loading="di === 0 && i < 3 ? 'eager' : 'lazy'"
+                    :fetchpriority="di === 0 && i === 0 ? 'high' : undefined"
+                    decoding="async"
+                    @load="onLoad(p.file)"
+                  />
+                </picture>
                 <span class="pt-zoom" aria-hidden="true">大图 ↗</span>
               </span>
             </button>
@@ -246,7 +268,10 @@ onMounted(() => {
           </div>
           <button type="button" class="lb-step lb-prev" aria-label="上一张" @click="step(-1)">←</button>
           <figure class="lb-stage">
-            <img class="lb-img" :src="srcOf(lbItem.file, 1440)" :alt="lbItem.title || ''" decoding="async" />
+            <picture>
+              <source v-if="isLocal(lbItem.file)" type="image/avif" :srcset="avifUrl(lbItem.file, pickW(lbItem.file, 1440))" />
+              <img class="lb-img" :src="srcOf(lbItem.file, 1440)" :alt="lbItem.title || ''" decoding="async" />
+            </picture>
             <figcaption class="lb-cap">
               <span class="lb-title">{{ lbItem.title }}</span>
               <span class="lb-meta">
